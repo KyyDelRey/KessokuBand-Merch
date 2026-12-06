@@ -5,28 +5,30 @@
       class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
     >
       <div>
-        <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-2">
+        <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-2" style="color: var(--text-main);">
           <NuxtLink
             to="/"
-            class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+            class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] hover:text-[#0D0D11] transition-colors"
+            style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
           >
             HOME
           </NuxtLink>
           <span>/</span>
-          <span class="bg-[#38BDF8] border-2 border-[#0F0F0F] px-2.5 py-0.5">
+          <span class="bg-[#38BDF8] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
             BAND MERCH CATALOG
           </span>
         </nav>
-        <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">
+        <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight" style="color: var(--text-main);">
           KESSOKU//MERCH ARCHIVE
         </h1>
       </div>
 
       <div
-        class="font-mono text-xs font-bold bg-white border-[3px] border-[#0F0F0F] shadow-[3px_3px_0px_#0F0F0F] px-4 py-2"
+        class="font-mono text-xs font-bold border-[3px] px-4 py-2"
+        style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 3px 3px 0px var(--shadow-btn);"
       >
         SHOWING
-        <span class="bg-[#FFE600] px-1.5 border border-[#0F0F0F]">{{
+        <span class="bg-[#FFE600] px-1.5 border" style="color: #0D0D11; border-color: var(--border-main);">{{
           products.length
         }}</span>
         ITEMS
@@ -37,11 +39,13 @@
       <!-- Sidebar Filter -->
       <aside class="w-full lg:w-72 flex-shrink-0 nb-card p-5 h-fit space-y-6">
         <div
-          class="flex items-center justify-between pb-3 border-b-[3px] border-[#0F0F0F]"
+          class="flex items-center justify-between pb-3 border-b-[3px]"
+          style="border-color: var(--border-main);"
         >
           <div class="flex items-center gap-2">
             <span
-              class="w-3 h-5 bg-[#FF5D8F] border-2 border-[#0F0F0F] inline-block"
+              class="w-3 h-5 bg-[#FF5D8F] border-2 inline-block"
+              style="border-color: var(--border-main);"
             ></span>
             <h2 class="font-display text-sm uppercase tracking-wider">
               Filter Panel
@@ -93,11 +97,12 @@
               type="button"
               @click="selectCategory('')"
               :class="[
-                'w-full text-left py-2 px-3 border-2 border-[#0F0F0F] font-bold uppercase transition-colors flex items-center justify-between',
+                'w-full text-left py-2 px-3 border-2 font-bold uppercase transition-colors flex items-center justify-between',
                 selectedCategory === ''
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[var(--bg-muted)]',
               ]"
+              :style="selectedCategory === '' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
             >
               <span>All Drops</span>
               <span v-if="selectedCategory === ''" class="font-mono">✓</span>
@@ -108,11 +113,12 @@
               type="button"
               @click="selectCategory(String(cat.id))"
               :class="[
-                'w-full text-left py-2 px-3 border-2 border-[#0F0F0F] font-bold uppercase transition-colors flex items-center justify-between',
+                'w-full text-left py-2 px-3 border-2 font-bold uppercase transition-colors flex items-center justify-between',
                 selectedCategory === String(cat.id)
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[var(--bg-muted)]',
               ]"
+              :style="selectedCategory === String(cat.id) ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
             >
               <span class="truncate">{{ cat.name }}</span>
               <span v-if="selectedCategory === String(cat.id)" class="font-mono"
@@ -173,11 +179,12 @@
               type="button"
               @click="changeSort('latest')"
               :class="[
-                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'latest'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#FFE600]',
               ]"
+              :style="sortOption === 'latest' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Latest
             </button>
@@ -185,11 +192,12 @@
               type="button"
               @click="changeSort('popular')"
               :class="[
-                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'popular'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#FFE600]',
               ]"
+              :style="sortOption === 'popular' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Popular
             </button>
@@ -197,11 +205,12 @@
               type="button"
               @click="changeSort('price_asc')"
               :class="[
-                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'price_asc'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#FFE600]',
               ]"
+              :style="sortOption === 'price_asc' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Price: Low → High
             </button>
@@ -209,11 +218,12 @@
               type="button"
               @click="changeSort('price_desc')"
               :class="[
-                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'price_desc'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#FFE600]',
               ]"
+              :style="sortOption === 'price_desc' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Price: High → Low
             </button>

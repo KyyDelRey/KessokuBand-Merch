@@ -1,6 +1,7 @@
 <template>
   <div
-    class="min-h-screen bg-[#F4F3EE] text-[#0F0F0F] flex flex-col justify-between"
+    class="min-h-screen flex flex-col justify-between"
+    style="background-color: var(--bg-canvas); color: var(--text-main);"
   >
     <TheHeader />
     <main class="flex-1">

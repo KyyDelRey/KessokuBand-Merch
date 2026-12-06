@@ -1,15 +1,16 @@
 <template>
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full">
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-6">
+    <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-6" style="color: var(--text-main);">
       <NuxtLink
         to="/"
-        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         HOME
       </NuxtLink>
       <span>/</span>
-      <span class="bg-[#FFE600] border-2 border-[#0F0F0F] px-2.5 py-0.5">
+      <span class="bg-[#FFE600] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
         SHOPPING BAG
       </span>
     </nav>
@@ -89,7 +90,8 @@
           <div class="flex items-center gap-4 flex-1 min-w-0">
             <NuxtLink
               :to="`/products/${item.product.id}`"
-              class="w-20 h-20 bg-[#F4F3EE] border-[3px] border-[#0F0F0F] p-1 flex-shrink-0 flex items-center justify-center overflow-hidden"
+              class="w-20 h-20 border-[3px] p-1 flex-shrink-0 flex items-center justify-center overflow-hidden"
+              style="background-color: var(--bg-muted); border-color: var(--border-main);"
             >
               <img
                 :src="item.product.image_url"
@@ -104,13 +106,15 @@
             </NuxtLink>
             <div class="min-w-0 space-y-1">
               <span
-                class="inline-block bg-[#38BDF8] border border-[#0F0F0F] font-mono text-[10px] font-bold uppercase px-1.5 py-0.5"
+                class="inline-block bg-[#38BDF8] border font-mono text-[10px] font-bold uppercase px-1.5 py-0.5"
+                style="color: #0D0D11; border-color: var(--border-main);"
               >
                 {{ item.product.category?.name || "MERCH" }}
               </span>
               <NuxtLink
                 :to="`/products/${item.product.id}`"
-                class="font-bold text-sm text-[#0F0F0F] hover:underline block truncate"
+                class="font-bold text-sm hover:underline block truncate"
+                style="color: var(--text-main);"
               >
                 {{ item.product.name }}
               </NuxtLink>
@@ -129,18 +133,20 @@
 
           <div class="flex items-center justify-between sm:justify-end gap-4">
             <div
-              class="flex items-center border-[3px] border-[#0F0F0F] bg-white shadow-[2px_2px_0px_#0F0F0F]"
+              class="flex items-center border-[3px] shadow-[2px_2px_0px_var(--shadow-btn)]"
+              style="border-color: var(--border-main); background-color: var(--bg-surface);"
             >
               <button
                 type="button"
                 @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
                 :disabled="item.quantity <= 1"
                 aria-label="Decrease quantity"
-                class="px-3 py-1.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-r-[3px] border-[#0F0F0F] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                class="px-3 py-1.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
                 -
               </button>
-              <span class="w-10 text-center font-mono text-xs font-bold">{{
+              <span class="w-10 text-center font-mono text-xs font-bold" style="color: var(--text-main);">{{
                 item.quantity
               }}</span>
               <button
@@ -148,7 +154,8 @@
                 @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
                 :disabled="item.quantity >= item.product.stock"
                 aria-label="Increase quantity"
-                class="px-3 py-1.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-l-[3px] border-[#0F0F0F] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                class="px-3 py-1.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
                 +
               </button>
@@ -180,40 +187,39 @@
       </div>
 
       <!-- Receipt Summary -->
-      <aside class="lg:col-span-4 nb-card bg-white p-6 space-y-5">
+      <aside class="lg:col-span-4 nb-card p-6 space-y-5">
         <div
-          class="pb-3 border-b-[3px] border-[#0F0F0F] flex items-center justify-between"
+          class="pb-3 border-b-[3px] flex items-center justify-between"
+          style="border-color: var(--border-main);"
         >
-          <h2 class="font-display text-base uppercase">ORDER MANIFEST</h2>
-          <span class="nb-sticker bg-[#FF5D8F]">STARRY</span>
+          <h2 class="font-display text-base uppercase" style="color: var(--text-main);">ORDER MANIFEST</h2>
+          <span class="nb-sticker bg-[#FF5D8F]" style="color: #0D0D11;">STARRY</span>
         </div>
 
         <div
-          class="space-y-2.5 font-mono text-xs border-b-[3px] border-dashed border-[#0F0F0F]/40 pb-4"
+          class="space-y-2.5 font-mono text-xs border-b-[3px] border-dashed pb-4"
+          style="border-color: var(--border-soft); color: var(--text-main);"
         >
           <div class="flex justify-between">
-            <span class="text-neutral-600">TOTAL ITEMS</span>
+            <span style="color: var(--text-muted);">TOTAL ITEMS</span>
             <span class="font-bold">{{ cartStore.totalCount }} PCS</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-neutral-600">MERCH SUBTOTAL</span>
-            <span class="font-bold">{{
-              formatRupiah(cartStore.totalAmount)
-            }}</span>
+            <span style="color: var(--text-muted);">MERCH SUBTOTAL</span>
+            <span class="font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-neutral-600">BONUS</span>
-            <span class="font-bold text-[#0F0F0F]">CABLE-TIE WRISTBAND</span>
+            <span style="color: var(--text-muted);">BONUS</span>
+            <span class="font-bold" style="color: var(--text-main);">CABLE-TIE WRISTBAND</span>
           </div>
         </div>
 
         <div
-          class="bg-[#FFE600] border-[3px] border-[#0F0F0F] p-4 flex items-center justify-between"
+          class="bg-[#FFE600] border-[3px] p-4 flex items-center justify-between"
+          style="color: #0D0D11; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
         >
           <span class="font-display text-xs uppercase">EST. SUBTOTAL</span>
-          <span class="font-mono text-xl font-bold">{{
-            formatRupiah(cartStore.totalAmount)
-          }}</span>
+          <span class="font-mono text-xl font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
         </div>
 
         <button

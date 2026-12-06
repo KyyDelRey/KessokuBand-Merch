@@ -6,30 +6,34 @@
         <!-- Left Hero Panel (Bocchi Pink) -->
         <div
           class="lg:col-span-7 nb-card bg-[#FF5D8F] p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden"
+          style="color: #0D0D11;"
         >
           <div class="space-y-4 z-10">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="nb-sticker bg-[#FFE600] text-[#0F0F0F] -rotate-1">
+              <span class="nb-sticker bg-[#FFE600] -rotate-1" style="color: #0D0D11;">
                 OFFICIAL BAND MERCH
               </span>
-              <span class="nb-sticker bg-white text-[#0F0F0F]">
+              <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">
                 SHIMOKITAZAWA STARRY
               </span>
             </div>
 
             <h1
-              class="font-display text-3xl sm:text-5xl xl:text-6xl uppercase tracking-tight leading-[0.95] text-[#0F0F0F]"
+              class="font-display text-3xl sm:text-5xl xl:text-6xl uppercase tracking-tight leading-[0.95]"
+              style="color: #0D0D11;"
             >
               KESSOKU//BAND
               <span
-                class="block bg-white border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] px-3 py-1 mt-2 w-fit"
+                class="block border-[3px] px-3 py-1 mt-2 w-fit"
+                style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
               >
                 LIVE DROP VOL. 01
               </span>
             </h1>
 
             <p
-              class="text-sm sm:text-base font-bold text-[#0F0F0F] max-w-xl leading-relaxed bg-[#F4F3EE] border-[3px] border-[#0F0F0F] p-4 shadow-[4px_4px_0px_#0F0F0F]"
+              class="text-sm sm:text-base font-bold max-w-xl leading-relaxed border-[3px] p-4"
+              style="color: var(--text-main); background-color: var(--bg-surface); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
             >
               Debut album vinyl pressings, heavyweight STARRY stagewear, and
               signature member guitar picks straight from Shimokitazawa's
@@ -60,7 +64,8 @@
           class="lg:col-span-5 nb-card bg-[#38BDF8] p-6 flex flex-col justify-between"
         >
           <div
-            class="flex items-center justify-between gap-2 pb-3 border-b-[3px] border-[#0F0F0F]"
+            class="flex items-center justify-between gap-2 pb-3 border-b-[3px]"
+            style="border-color: var(--border-main);"
           >
             <span class="nb-sticker bg-[#FFE600] text-[#0F0F0F]">
               HEADLINER PIECE
@@ -76,10 +81,12 @@
           <div
             v-if="headlinerProduct"
             @click="navigateTo(`/products/${headlinerProduct.id}`)"
-            class="my-4 bg-white border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] p-4 cursor-pointer group flex-1 flex flex-col justify-between"
+            class="my-4 border-[3px] p-4 cursor-pointer group flex-1 flex flex-col justify-between"
+            style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
           >
             <div
-              class="aspect-[4/3] w-full bg-[#F4F3EE] border-2 border-[#0F0F0F] overflow-hidden mb-3"
+              class="aspect-[4/3] w-full border-2 overflow-hidden mb-3"
+              style="background-color: var(--bg-muted); border-color: var(--border-main);"
             >
               <img
                 :src="headlinerProduct.image_url"
@@ -110,7 +117,7 @@
               <span class="font-mono text-[10px] font-bold uppercase block"
                 >DROP PRICE</span
               >
-              <span class="font-mono text-2xl font-bold text-[#0F0F0F]">
+              <span class="font-mono text-2xl font-bold" style="color: var(--text-main);">
                 {{
                   formatRupiah(
                     headlinerProduct.discount_price > 0
@@ -142,7 +149,7 @@
             >
             <strong class="font-display text-sm uppercase">HITORI GOTOH</strong>
           </div>
-          <span class="nb-sticker bg-white">PINK</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">PINK</span>
         </div>
         <div class="nb-card bg-[#FFE600] p-4 flex items-center justify-between">
           <div>
@@ -153,7 +160,7 @@
               >NIJIKA IJICHI</strong
             >
           </div>
-          <span class="nb-sticker bg-white">YELLOW</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">YELLOW</span>
         </div>
         <div class="nb-card bg-[#38BDF8] p-4 flex items-center justify-between">
           <div>
@@ -162,7 +169,7 @@
             >
             <strong class="font-display text-sm uppercase">RYO YAMADA</strong>
           </div>
-          <span class="nb-sticker bg-white">CYAN</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">CYAN</span>
         </div>
         <div class="nb-card bg-[#FF4D4D] p-4 flex items-center justify-between">
           <div>
@@ -171,7 +178,7 @@
             >
             <strong class="font-display text-sm uppercase">IKUYO KITA</strong>
           </div>
-          <span class="nb-sticker bg-white">RED</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">RED</span>
         </div>
       </div>
     </section>
@@ -183,11 +190,13 @@
     >
       <div class="nb-card p-6 sm:p-8">
         <div
-          class="flex flex-col md:flex-row md:items-center justify-between pb-5 mb-6 border-b-[3px] border-[#0F0F0F] gap-4"
+          class="flex flex-col md:flex-row md:items-center justify-between pb-5 mb-6 border-b-[3px] gap-4"
+          style="border-color: var(--border-main);"
         >
           <div class="flex items-center gap-3">
             <span
-              class="w-4 h-8 bg-[#FF5D8F] border-2 border-[#0F0F0F] inline-block"
+              class="w-4 h-8 bg-[#FF5D8F] border-2 inline-block"
+              style="border-color: var(--border-main);"
             ></span>
             <div>
               <h2
@@ -195,7 +204,7 @@
               >
                 BAND MERCH CATALOG
               </h2>
-              <p class="font-mono text-[11px] font-bold text-neutral-600">
+              <p class="font-mono text-[11px] font-bold" style="color: var(--text-muted);">
                 APPAREL // VINYL // PICKS // STARRY POSTERS
               </p>
             </div>
@@ -207,11 +216,12 @@
               type="button"
               @click="activeCategoryId = null"
               :class="[
-                'px-3.5 py-2 border-2 border-[#0F0F0F] uppercase transition-all',
+                'px-3.5 py-2 border-2 uppercase transition-all',
                 activeCategoryId === null
-                  ? 'bg-[#38BDF8] shadow-[3px_3px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#FFE600]',
               ]"
+              :style="activeCategoryId === null ? 'color: #0D0D11; border-color: var(--border-main);' : 'color: var(--text-main); background-color: var(--bg-muted); border-color: var(--border-main);'"
             >
               All Drops
             </button>
@@ -221,11 +231,12 @@
               type="button"
               @click="activeCategoryId = cat.id"
               :class="[
-                'px-3.5 py-2 border-2 border-[#0F0F0F] uppercase transition-all',
+                'px-3.5 py-2 border-2 uppercase transition-all',
                 activeCategoryId === cat.id
-                  ? 'bg-[#38BDF8] shadow-[3px_3px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#FFE600]',
               ]"
+              :style="activeCategoryId === cat.id ? 'color: #0D0D11; border-color: var(--border-main);' : 'color: var(--text-main); background-color: var(--bg-muted); border-color: var(--border-main);'"
             >
               {{ cat.name }}
             </button>
@@ -253,13 +264,15 @@
 
         <div
           v-else
-          class="py-14 text-center font-mono text-xs font-bold text-neutral-500"
+          class="py-14 text-center font-mono text-xs font-bold"
+          style="color: var(--text-muted);"
         >
           No merch items found in this category yet.
         </div>
 
         <div
-          class="text-center mt-8 pt-6 border-t-[3px] border-dashed border-[#0F0F0F]/30"
+          class="text-center mt-8 pt-6 border-t-[3px] border-dashed"
+          style="border-color: var(--border-soft);"
         >
           <NuxtLink
             to="/products"

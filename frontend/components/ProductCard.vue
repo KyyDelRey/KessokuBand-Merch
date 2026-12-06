@@ -7,17 +7,19 @@
     <div class="flex items-center justify-between gap-2 mb-2.5 z-10">
       <span
         v-if="isOutOfStock"
-        class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F] -rotate-2"
+        class="nb-sticker bg-[#FF4D4D] -rotate-2"
+        style="color: #0D0D11;"
       >
         SOLD OUT
       </span>
       <span
         v-else-if="discountPercent > 0"
-        class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F] -rotate-2"
+        class="nb-sticker bg-[#FF4D4D] -rotate-2"
+        style="color: #0D0D11;"
       >
         -{{ discountPercent }}%
       </span>
-      <span v-else class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F] -rotate-1">
+      <span v-else class="nb-sticker bg-[#FF5D8F] -rotate-1" style="color: #0D0D11;">
         LIMITED DROP
       </span>
 
@@ -25,18 +27,15 @@
       <button
         type="button"
         @click.stop="toggleWishlist"
-        class="w-8 h-8 flex items-center justify-center border-2 border-[#0F0F0F] shadow-[2px_2px_0px_#0F0F0F] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
-        :class="
-          isWishlisted
-            ? 'bg-[#FF5D8F] text-[#0F0F0F]'
-            : 'bg-white text-[#0F0F0F] hover:bg-[#FFE600]'
-        "
+        class="w-8 h-8 flex items-center justify-center border-2 shadow-[2px_2px_0px_var(--shadow-btn)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+        :class="isWishlisted ? 'bg-[#FF5D8F]' : ''"
+        :style="isWishlisted ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
         :title="isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'"
         :aria-label="isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'"
       >
         <svg
           class="w-4 h-4"
-          :class="isWishlisted ? 'fill-[#0F0F0F]' : 'fill-none stroke-current'"
+          :class="isWishlisted ? 'fill-[#0D0D11]' : 'fill-none stroke-current'"
           viewBox="0 0 24 24"
           stroke-width="2.5"
         >
@@ -51,7 +50,8 @@
 
     <!-- Product Image Frame (4:5 ratio) -->
     <div
-      class="relative w-full aspect-[4/5] bg-[#F4F3EE] border-[3px] border-[#0F0F0F] overflow-hidden flex items-center justify-center mb-3"
+      class="relative w-full aspect-[4/5] border-[3px] overflow-hidden flex items-center justify-center mb-3"
+      style="background-color: var(--bg-muted); border-color: var(--border-main);"
     >
       <img
         :src="product.image_url"
@@ -69,7 +69,8 @@
       <!-- Low Stock Badge (Kita Red) -->
       <span
         v-if="!isOutOfStock && product.stock <= 10"
-        class="absolute bottom-2 left-2 bg-[#FF4D4D] text-[#0F0F0F] border-2 border-[#0F0F0F] font-mono text-[10px] font-bold px-2 py-0.5 uppercase"
+        class="absolute bottom-2 left-2 bg-[#FF4D4D] border-2 font-mono text-[10px] font-bold px-2 py-0.5 uppercase"
+        style="color: #0D0D11; border-color: var(--border-main);"
       >
         LOW STOCK: {{ product.stock }}
       </span>
@@ -79,21 +80,24 @@
     <div class="flex-1 flex flex-col justify-between">
       <div>
         <div
-          class="inline-block bg-[#38BDF8] border-2 border-[#0F0F0F] text-[#0F0F0F] font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 mb-1.5"
+          class="inline-block bg-[#38BDF8] border-2 font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 mb-1.5"
+          style="color: #0D0D11; border-color: var(--border-main);"
         >
           {{ product.category?.name || "MERCH" }}
         </div>
         <h3
-          class="text-sm font-bold text-[#0F0F0F] line-clamp-2 leading-snug group-hover:underline decoration-2 underline-offset-2"
+          class="text-sm font-bold line-clamp-2 leading-snug group-hover:underline decoration-2 underline-offset-2"
+          style="color: var(--text-main);"
         >
           {{ product.name }}
         </h3>
       </div>
 
       <!-- SKU, Price & CTA -->
-      <div class="mt-3 pt-2.5 border-t-2 border-dashed border-[#0F0F0F]/30">
+      <div class="mt-3 pt-2.5 border-t-2 border-dashed" style="border-color: var(--border-soft);">
         <div
-          class="flex items-center justify-between mb-1.5 font-mono text-[10px] text-neutral-600 font-bold"
+          class="flex items-center justify-between mb-1.5 font-mono text-[10px] font-bold"
+          style="color: var(--text-muted);"
         >
           <span>SKU: KB-{{ String(product.id).padStart(3, "0") }}</span>
           <span>{{ product.sold_count || 0 }} SOLD</span>
@@ -101,7 +105,7 @@
 
         <!-- Prices -->
         <div class="flex items-baseline gap-2 flex-wrap">
-          <span class="font-mono text-base font-bold text-[#0F0F0F]">
+          <span class="font-mono text-base font-bold" style="color: var(--text-main);">
             {{ formatRupiah(currentPrice) }}
           </span>
           <span
@@ -109,7 +113,8 @@
               product.discount_price > 0 &&
               product.price > product.discount_price
             "
-            class="font-mono text-[11px] text-neutral-500 line-through"
+            class="font-mono text-[11px] line-through"
+            style="color: var(--text-muted);"
           >
             {{ formatRupiah(product.price) }}
           </span>
@@ -120,12 +125,9 @@
           type="button"
           @click.stop="quickAddToCart"
           :disabled="isOutOfStock"
-          class="w-full mt-3 py-2 px-3 text-xs flex items-center justify-center gap-1.5"
-          :class="
-            isOutOfStock
-              ? 'bg-neutral-200 text-neutral-500 border-[3px] border-[#0F0F0F] font-bold uppercase cursor-not-allowed'
-              : 'nb-btn-yellow hover:bg-[#FF5D8F]'
-          "
+          class="w-full mt-3 py-2 px-3 text-xs flex items-center justify-center gap-1.5 border-[3px]"
+          :class="isOutOfStock ? 'cursor-not-allowed' : 'nb-btn-yellow hover:bg-[#FF5D8F]'"
+          :style="isOutOfStock ? 'background-color: var(--bg-muted); color: var(--text-muted); border-color: var(--border-main); font-weight: 700; text-transform: uppercase;' : ''"
         >
           <span>{{ isOutOfStock ? "SOLD OUT" : "+ BAG" }}</span>
         </button>

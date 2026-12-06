@@ -2,13 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-canvas: #F4F3EE;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #E8E6DF;
+  --text-main: #0F0F0F;
+  --text-muted: #52525B;
+  --border-main: #0F0F0F;
+  --shadow-card: #0F0F0F;
+  --shadow-hover: #FF5D8F;
+  --shadow-btn: #0F0F0F;
+  --dot-color: #0F0F0F;
+  --border-soft: rgba(15, 15, 15, 0.28);
+}
+
+html.dark {
+  --bg-canvas: #0D0D11;
+  --bg-surface: #16161D;
+  --bg-muted: #22222C;
+  --text-main: #F4F3EE;
+  --text-muted: #A1A1AA;
+  --border-main: #F4F3EE;
+  --shadow-card: #F4F3EE;
+  --shadow-hover: #FF5D8F;
+  --shadow-btn: #F4F3EE;
+  --dot-color: #2A2A35;
+  --border-soft: rgba(244, 243, 238, 0.28);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-[#F4F3EE] text-[#0F0F0F] font-sans antialiased selection:bg-[#FFE600] selection:text-[#0F0F0F];
+    @apply font-sans antialiased;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
   }
 
   h1,
@@ -17,45 +47,133 @@
   .font-display {
     font-family: "Archivo Black", system-ui, sans-serif;
   }
+
+  ::selection {
+    background-color: #FFE600;
+    color: #0D0D11;
+  }
 }
 
 @layer components {
   .nb-card {
-    @apply bg-white border-[3px] border-[#0F0F0F] rounded-none shadow-[4px_4px_0px_#0F0F0F];
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    @apply border-[3px] rounded-none;
+    border-color: var(--border-main);
+    box-shadow: 4px 4px 0px var(--shadow-card);
   }
 
   .nb-card-hover {
-    @apply bg-white border-[3px] border-[#0F0F0F] rounded-none shadow-[4px_4px_0px_#0F0F0F] transition-transform duration-150 hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[6px_6px_0px_#0F0F0F];
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    @apply border-[3px] rounded-none transition-transform duration-150;
+    border-color: var(--border-main);
+    box-shadow: 4px 4px 0px var(--shadow-card);
+  }
+
+  .nb-card-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--shadow-hover);
   }
 
   .nb-btn-yellow {
-    @apply bg-[#FFE600] text-[#0F0F0F] border-[3px] border-[#0F0F0F] rounded-none font-bold uppercase tracking-wider shadow-[4px_4px_0px_#0F0F0F] transition-all duration-100 hover:bg-[#FFD000] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    @apply bg-[#FFE600] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    color: #0D0D11;
+    border-color: var(--border-main);
+    box-shadow: 4px 4px 0px var(--shadow-btn);
+  }
+
+  .nb-btn-yellow:hover {
+    background-color: #FFD000;
+  }
+
+  .nb-btn-yellow:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
   }
 
   .nb-btn-pink {
-    @apply bg-[#FF5D8F] text-[#0F0F0F] border-[3px] border-[#0F0F0F] rounded-none font-bold uppercase tracking-wider shadow-[4px_4px_0px_#0F0F0F] transition-all duration-100 hover:bg-[#FF427B] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    @apply bg-[#FF5D8F] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    color: #0D0D11;
+    border-color: var(--border-main);
+    box-shadow: 4px 4px 0px var(--shadow-btn);
+  }
+
+  .nb-btn-pink:hover {
+    background-color: #FF427B;
+  }
+
+  .nb-btn-pink:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
   }
 
   .nb-btn-cyan {
-    @apply bg-[#38BDF8] text-[#0F0F0F] border-[3px] border-[#0F0F0F] rounded-none font-bold uppercase tracking-wider shadow-[4px_4px_0px_#0F0F0F] transition-all duration-100 hover:bg-[#1FB2F6] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    @apply bg-[#38BDF8] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    color: #0D0D11;
+    border-color: var(--border-main);
+    box-shadow: 4px 4px 0px var(--shadow-btn);
+  }
+
+  .nb-btn-cyan:hover {
+    background-color: #1FB2F6;
+  }
+
+  .nb-btn-cyan:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
   }
 
   .nb-btn-white {
-    @apply bg-white text-[#0F0F0F] border-[3px] border-[#0F0F0F] rounded-none font-bold uppercase tracking-wider shadow-[4px_4px_0px_#0F0F0F] transition-all duration-100 hover:bg-[#F4F3EE] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    @apply border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    border-color: var(--border-main);
+    box-shadow: 4px 4px 0px var(--shadow-btn);
+  }
+
+  .nb-btn-white:hover {
+    background-color: var(--bg-muted);
+  }
+
+  .nb-btn-white:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
   }
 
   .nb-input {
-    @apply w-full bg-white text-[#0F0F0F] border-[3px] border-[#0F0F0F] rounded-none px-3.5 py-2.5 text-sm font-medium placeholder:text-neutral-400 focus:outline-none focus:bg-[#FFE600]/15 focus:shadow-[3px_3px_0px_#0F0F0F] transition-shadow;
+    width: 100%;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    @apply border-[3px] rounded-none px-3.5 py-2.5 text-sm font-medium focus:outline-none transition-shadow;
+    border-color: var(--border-main);
+  }
+
+  .nb-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.9;
+  }
+
+  .nb-input:focus {
+    background-color: color-mix(in srgb, #FFE600 15%, var(--bg-surface));
+    box-shadow: 3px 3px 0px var(--shadow-btn);
   }
 
   .nb-sticker {
-    @apply inline-block border-2 border-[#0F0F0F] rounded-none font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 shadow-[2px_2px_0px_#0F0F0F];
+    @apply inline-block border-2 rounded-none font-mono text-[11px] font-bold uppercase px-2.5 py-0.5;
+    border-color: var(--border-main);
+    color: #0D0D11;
+    box-shadow: 2px 2px 0px var(--shadow-btn);
+  }
+
+  .nb-divider {
+    border-color: var(--border-soft);
   }
 }
 
 .bg-halftone {
-  background-color: #f4f3ee;
-  background-image: radial-gradient(#0f0f0f 1.25px, transparent 1.25px);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
   background-size: 16px 16px;
 }
 
@@ -87,14 +205,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4f3ee;
-  border-left: 2px solid #0f0f0f;
+  background: var(--bg-canvas);
+  border-left: 2px solid var(--border-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: #0f0f0f;
+  background: var(--border-main);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff5d8f;
+  background: #FF5D8F;
 }
 
 .scrollbar-none::-webkit-scrollbar,

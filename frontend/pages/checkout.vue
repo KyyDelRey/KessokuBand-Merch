@@ -3,22 +3,24 @@
     class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full space-y-6"
   >
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 font-mono text-xs font-bold">
+    <nav class="flex items-center gap-2 font-mono text-xs font-bold" style="color: var(--text-main);">
       <NuxtLink
         to="/"
-        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         HOME
       </NuxtLink>
       <span>/</span>
       <NuxtLink
         to="/cart"
-        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         BAG
       </NuxtLink>
       <span>/</span>
-      <span class="bg-[#FFE600] border-2 border-[#0F0F0F] px-2.5 py-0.5">
+      <span class="bg-[#FFE600] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
         CHECKOUT
       </span>
     </nav>
@@ -249,42 +251,41 @@
           </div>
         </div>
 
-        <div class="nb-card bg-[#0F0F0F] text-[#F4F3EE] p-6 space-y-4">
+        <div class="nb-card p-6 space-y-4">
           <div
-            class="flex items-center justify-between pb-3 border-b-2 border-neutral-700"
+            class="flex items-center justify-between pb-3 border-b-2"
+            style="border-color: var(--border-soft);"
           >
-            <h2 class="font-display text-base uppercase text-[#FFE600]">
+            <h2 class="font-display text-base uppercase" style="color: var(--text-main);">
               PAYMENT SUMMARY
             </h2>
-            <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">IDR</span>
+            <span class="nb-sticker bg-[#FF5D8F]" style="color: #0D0D11;">IDR</span>
           </div>
 
           <div
-            class="space-y-2.5 font-mono text-xs border-b-2 border-dashed border-neutral-700 pb-4"
+            class="space-y-2.5 font-mono text-xs border-b-2 border-dashed pb-4"
+            style="border-color: var(--border-soft); color: var(--text-main);"
           >
             <div class="flex justify-between">
-              <span class="text-neutral-400">ITEMS SUBTOTAL</span>
-              <span class="font-bold">{{
-                formatRupiah(cartStore.totalAmount)
-              }}</span>
+              <span style="color: var(--text-muted);">ITEMS SUBTOTAL</span>
+              <span class="font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-400">SHIPPING COST</span>
+              <span style="color: var(--text-muted);">SHIPPING COST</span>
               <span class="font-bold">{{ formatRupiah(shippingCost) }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-400">SERVICE FEE</span>
+              <span style="color: var(--text-muted);">SERVICE FEE</span>
               <span class="font-bold">{{ formatRupiah(SERVICE_FEE) }}</span>
             </div>
           </div>
 
           <div
-            class="bg-[#FFE600] text-[#0F0F0F] border-[3px] border-white p-4 flex items-center justify-between"
+            class="bg-[#FFE600] border-[3px] p-4 flex items-center justify-between"
+            style="color: #0D0D11; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
           >
             <span class="font-display text-xs uppercase">GRAND TOTAL</span>
-            <span class="font-mono text-2xl font-bold">{{
-              formatRupiah(grandTotal)
-            }}</span>
+            <span class="font-mono text-2xl font-bold">{{ formatRupiah(grandTotal) }}</span>
           </div>
 
           <button
@@ -297,9 +298,8 @@
             <span v-else>PLACE ORDER NOW →</span>
           </button>
 
-          <p class="font-mono text-[10px] text-neutral-400 text-center">
-            By placing this order, you agree to Kessoku Band // STARRY Records
-            Terms.
+          <p class="font-mono text-[10px] text-center" style="color: var(--text-muted);">
+            By placing this order, you agree to Kessoku Band // STARRY Records Terms.
           </p>
         </div>
       </aside>

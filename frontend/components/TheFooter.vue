@@ -1,10 +1,11 @@
 <template>
   <footer
-    class="mt-16 border-t-[3px] border-[#0F0F0F] bg-[#0F0F0F] text-[#F4F3EE]"
+    class="mt-16 border-t-[3px] bg-[#0F0F0F] text-[#F4F3EE]" style="border-color: var(--border-main);"
   >
     <!-- Pre-Footer Newsletter Band -->
     <div
-      class="bg-[#FF5D8F] text-[#0F0F0F] border-b-[3px] border-[#0F0F0F] py-8"
+      class="bg-[#FF5D8F] text-[#0D0D11] border-b-[3px] py-8"
+      style="border-color: var(--border-main);"
     >
       <div
         class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
@@ -175,7 +176,7 @@
     </div>
 
     <!-- Bottom Bar -->
-    <div class="border-t-2 border-neutral-800 py-5">
+    <div class="border-t-2 py-5" style="border-color: #333;">
       <div
         class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono"
       >

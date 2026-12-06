@@ -3,24 +3,28 @@
     <!-- Breadcrumb -->
     <nav
       class="flex items-center flex-wrap gap-2 font-mono text-xs font-bold mb-6"
+      style="color: var(--text-main);"
     >
       <NuxtLink
         to="/"
-        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-1 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-1 hover:bg-[#FFE600] transition-colors"
+        style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         HOME
       </NuxtLink>
       <span>/</span>
       <NuxtLink
         to="/products"
-        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-1 hover:bg-[#38BDF8] transition-colors"
+        class="border-2 px-2.5 py-1 hover:bg-[#38BDF8] transition-colors"
+        style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         CATALOG
       </NuxtLink>
       <span>/</span>
       <NuxtLink
         :to="`/products?category_id=${product?.category_id}`"
-        class="bg-[#38BDF8] border-2 border-[#0F0F0F] px-2.5 py-1 uppercase"
+        class="bg-[#38BDF8] border-2 px-2.5 py-1 uppercase"
+        style="color: #0D0D11; border-color: var(--border-main);"
       >
         {{ product?.category?.name || "MERCH" }}
       </NuxtLink>
@@ -127,9 +131,10 @@
 
             <!-- Price Box -->
             <div
-              class="bg-[#FFE600] border-[3px] border-[#0F0F0F] p-4 shadow-[4px_4px_0px_#0F0F0F] flex items-baseline gap-3 flex-wrap"
+              class="bg-[#FFE600] border-[3px] p-4 flex items-baseline gap-3 flex-wrap"
+              style="border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn); color: #0D0D11;"
             >
-              <span class="font-mono text-3xl font-bold text-[#0F0F0F]">
+              <span class="font-mono text-3xl font-bold">
                 {{
                   formatRupiah(
                     product.discount_price > 0
@@ -143,7 +148,8 @@
                   product.discount_price > 0 &&
                   product.price > product.discount_price
                 "
-                class="font-mono text-base text-[#0F0F0F]/60 line-through"
+                class="font-mono text-base line-through"
+                style="opacity: 0.6;"
               >
                 {{ formatRupiah(product.price) }}
               </span>
@@ -152,11 +158,12 @@
             <!-- Size Selector (S / M / L / XL) -->
             <div class="pt-1">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-mono text-xs font-bold uppercase"
+                <span class="font-mono text-xs font-bold uppercase" style="color: var(--text-main);"
                   >SELECT SIZE / EDITION</span
                 >
                 <span
-                  class="font-mono text-[11px] font-bold bg-[#F4F3EE] border border-[#0F0F0F] px-2 py-0.5"
+                  class="font-mono text-[11px] font-bold border px-2 py-0.5"
+                  style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   SELECTED: {{ selectedSize }}
                 </span>
@@ -168,11 +175,12 @@
                   type="button"
                   @click="selectedSize = size"
                   :class="[
-                    'py-2.5 border-[3px] border-[#0F0F0F] font-mono text-xs font-bold uppercase transition-all',
+                    'py-2.5 border-[3px] font-mono text-xs font-bold uppercase transition-all',
                     selectedSize === size
-                      ? 'bg-[#FF5D8F] shadow-[3px_3px_0px_#0F0F0F]'
-                      : 'bg-white hover:bg-[#FFE600]',
+                      ? 'bg-[#FF5D8F] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                      : 'hover:bg-[#FFE600]',
                   ]"
+                  :style="selectedSize === size ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
                 >
                   {{ size }}
                 </button>
@@ -181,7 +189,8 @@
 
             <!-- Specifications -->
             <div
-              class="py-3 border-y-[3px] border-dashed border-[#0F0F0F]/30 text-xs font-medium space-y-2"
+              class="py-3 border-y-[3px] border-dashed text-xs font-medium space-y-2"
+              style="border-color: var(--border-soft); color: var(--text-main);"
             >
               <p class="flex items-center gap-2">
                 <span
@@ -231,13 +240,15 @@
             <!-- Quantity & + BAG -->
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <div
-                class="flex items-center border-[3px] border-[#0F0F0F] bg-white shadow-[3px_3px_0px_#0F0F0F]"
+                class="flex items-center border-[3px] shadow-[3px_3px_0px_var(--shadow-btn)]"
+                style="border-color: var(--border-main); background-color: var(--bg-surface);"
               >
                 <button
                   type="button"
                   @click="quantity > 1 ? quantity-- : null"
                   aria-label="Decrease quantity"
-                  class="px-4 py-2.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-r-[3px] border-[#0F0F0F] font-mono font-bold transition-colors"
+                  class="px-4 py-2.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold transition-colors"
+                  style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   -
                 </button>
@@ -247,13 +258,15 @@
                   min="1"
                   :max="product.stock"
                   aria-label="Quantity"
-                  class="w-16 text-center py-2.5 font-mono text-sm font-bold text-[#0F0F0F] focus:outline-none"
+                  class="w-16 text-center py-2.5 font-mono text-sm font-bold focus:outline-none"
+                  style="color: var(--text-main); background-color: var(--bg-surface);"
                 />
                 <button
                   type="button"
                   @click="quantity < product.stock ? quantity++ : null"
                   aria-label="Increase quantity"
-                  class="px-4 py-2.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-l-[3px] border-[#0F0F0F] font-mono font-bold transition-colors"
+                  class="px-4 py-2.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold transition-colors"
+                  style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   +
                 </button>

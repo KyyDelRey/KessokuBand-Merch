@@ -2,15 +2,16 @@
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full">
     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
       <div>
-        <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-2">
+        <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-2" style="color: var(--text-main);">
           <NuxtLink
             to="/"
-            class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+            class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] hover:text-[#0D0D11] transition-colors"
+            style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
           >
             HOME
           </NuxtLink>
           <span>/</span>
-          <span class="bg-[#38BDF8] border-2 border-[#0F0F0F] px-2.5 py-0.5">
+          <span class="bg-[#38BDF8] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
             ORDER MANIFEST
           </span>
         </nav>
@@ -31,11 +32,12 @@
         type="button"
         @click="changeTab(tab.value)"
         :class="[
-          'px-4 py-2 border-[3px] border-[#0F0F0F] font-bold text-xs uppercase transition-all whitespace-nowrap',
+          'px-4 py-2 border-[3px] font-bold text-xs uppercase transition-all whitespace-nowrap',
           activeTab === tab.value
-            ? 'bg-[#38BDF8] shadow-[3px_3px_0px_#0F0F0F]'
-            : 'bg-white hover:bg-[#FFE600]',
+            ? 'bg-[#38BDF8] shadow-[3px_3px_0px_var(--shadow-btn)]'
+            : 'hover:bg-[#FFE600] hover:text-[#0D0D11]',
         ]"
+        :style="activeTab === tab.value ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
       >
         {{ tab.label }}
       </button>
@@ -76,13 +78,14 @@
       >
         <!-- Ticket Header -->
         <div
-          class="bg-[#F4F3EE] px-5 py-3.5 border-b-[3px] border-[#0F0F0F] flex flex-wrap items-center justify-between gap-3"
+          class="px-5 py-3.5 border-b-[3px] flex flex-wrap items-center justify-between gap-3"
+          style="background-color: var(--bg-muted); border-color: var(--border-main);"
         >
           <div class="flex items-center gap-3 flex-wrap font-mono text-xs">
-            <span class="bg-[#0F0F0F] text-[#FFE600] px-2.5 py-0.5 font-bold">
+            <span class="px-2.5 py-0.5 font-bold" style="background-color: #0D0D11; color: #FFE600;">
               {{ order.invoice_number }}
             </span>
-            <span class="text-neutral-600 font-bold">{{
+            <span class="font-bold" style="color: var(--text-muted);">{{
               formatDate(order.created_at)
             }}</span>
           </div>
@@ -93,7 +96,7 @@
         </div>
 
         <!-- Items List -->
-        <div class="p-5 divide-y-2 divide-dashed divide-[#0F0F0F]/25 text-xs">
+        <div class="p-5 divide-y-2 divide-dashed text-xs" style="color: var(--text-main); border-color: var(--border-soft);">
           <div
             v-for="item in order.items"
             :key="item.id"
@@ -106,13 +109,14 @@
                   'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=200'
                 "
                 :alt="item.product_name"
-                class="w-14 h-14 object-cover bg-[#F4F3EE] border-2 border-[#0F0F0F] flex-shrink-0"
+                class="w-14 h-14 object-cover border-2 flex-shrink-0"
+                style="background-color: var(--bg-muted); border-color: var(--border-main);"
               />
               <div class="min-w-0">
                 <h3 class="font-bold text-sm truncate">
                   {{ item.product_name }}
                 </h3>
-                <p class="font-mono text-[11px] text-neutral-600 mt-0.5">
+                <p class="font-mono text-[11px] mt-0.5" style="color: var(--text-muted);">
                   QTY: {{ item.quantity }} ×
                   {{ formatRupiah(item.product_price) }}
                 </p>
@@ -126,28 +130,30 @@
 
         <!-- Ticket Footer -->
         <div
-          class="bg-[#F4F3EE] px-5 py-3.5 border-t-[3px] border-[#0F0F0F] flex flex-wrap items-center justify-between gap-4 text-xs"
+          class="px-5 py-3.5 border-t-[3px] flex flex-wrap items-center justify-between gap-4 text-xs"
+          style="background-color: var(--bg-surface); border-color: var(--border-main);"
         >
-          <div class="font-mono text-[11px] text-neutral-700 space-y-0.5">
+          <div class="font-mono text-[11px] space-y-0.5" style="color: var(--text-muted);">
             <div>
               COURIER:
-              <strong class="text-[#0F0F0F]">{{
+              <strong style="color: var(--text-main);">{{
                 order.shipping_method
               }}</strong>
             </div>
             <div>
               PAYMENT:
-              <strong class="text-[#0F0F0F]">{{ order.payment_method }}</strong>
+              <strong style="color: var(--text-main);">{{ order.payment_method }}</strong>
             </div>
           </div>
 
           <div class="flex items-center gap-4">
             <div class="text-right">
               <span
-                class="font-mono text-[10px] uppercase text-neutral-600 block"
+                class="font-mono text-[10px] uppercase block"
+                style="color: var(--text-muted);"
                 >GRAND TOTAL</span
               >
-              <span class="font-mono text-lg font-bold text-[#0F0F0F]">
+              <span class="font-mono text-lg font-bold" style="color: var(--text-main);">
                 {{ formatRupiah(order.grand_total) }}
               </span>
             </div>
@@ -174,13 +180,14 @@
         class="nb-card max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 text-xs"
       >
         <div
-          class="flex items-center justify-between pb-3 border-b-[3px] border-[#0F0F0F]"
+          class="flex items-center justify-between pb-3 border-b-[3px]"
+          style="border-color: var(--border-main);"
         >
           <div>
-            <h3 class="font-display text-lg uppercase">
+            <h3 class="font-display text-lg uppercase" style="color: var(--text-main);">
               STARRY DISPATCH TICKET
             </h3>
-            <p class="font-mono font-bold text-neutral-600">
+            <p class="font-mono font-bold" style="color: var(--text-muted);">
               {{ selectedOrder.invoice_number }}
             </p>
           </div>
@@ -188,7 +195,8 @@
             type="button"
             @click="selectedOrder = null"
             aria-label="Close ticket modal"
-            class="w-8 h-8 bg-[#F4F3EE] hover:bg-[#FF4D4D] border-2 border-[#0F0F0F] font-bold flex items-center justify-center"
+            class="w-8 h-8 border-2 font-bold flex items-center justify-center"
+            style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
           >
             ✕
           </button>
@@ -196,9 +204,10 @@
 
         <div class="space-y-4">
           <div
-            class="bg-[#F4F3EE] border-2 border-[#0F0F0F] p-3 flex justify-between items-center"
+            class="border-2 p-3 flex justify-between items-center"
+            style="background-color: var(--bg-muted); border-color: var(--border-main);"
           >
-            <span class="font-mono font-bold uppercase">STATUS</span>
+            <span class="font-mono font-bold uppercase" style="color: var(--text-main);">STATUS</span>
             <span
               class="nb-sticker"
               :class="getStatusBadgeClass(selectedOrder.status)"
@@ -212,7 +221,8 @@
               Shipping Destination
             </h4>
             <div
-              class="p-3 bg-[#F4F3EE] border-2 border-[#0F0F0F] leading-relaxed"
+              class="p-3 border-2 leading-relaxed"
+              style="background-color: var(--bg-muted); border-color: var(--border-main); color: var(--text-main);"
             >
               <p class="font-bold">
                 {{ selectedOrder.customer_name }} ({{
@@ -222,7 +232,8 @@
               <p>{{ selectedOrder.shipping_address }}</p>
               <p
                 v-if="selectedOrder.notes"
-                class="mt-1 font-mono text-[11px] text-neutral-600"
+                class="mt-1 font-mono text-[11px]"
+                style="color: var(--text-muted);"
               >
                 NOTE: "{{ selectedOrder.notes }}"
               </p>
@@ -232,20 +243,22 @@
           <div>
             <h4 class="font-mono font-bold uppercase mb-1.5">Items</h4>
             <div
-              class="divide-y-2 divide-[#0F0F0F]/20 border-2 border-[#0F0F0F]"
+              class="divide-y-2 border-2"
+              style="border-color: var(--border-main);"
             >
               <div
                 v-for="item in selectedOrder.items"
                 :key="item.id"
                 class="p-2.5 flex justify-between items-center"
+                style="border-color: var(--border-soft);"
               >
                 <div>
                   <p class="font-bold">{{ item.product_name }}</p>
-                  <p class="font-mono text-[10px] text-neutral-600">
+                  <p class="font-mono text-[10px]" style="color: var(--text-muted);">
                     {{ item.quantity }} × {{ formatRupiah(item.product_price) }}
                   </p>
                 </div>
-                <span class="font-mono font-bold">{{
+                <span class="font-mono font-bold" style="color: var(--text-main);">{{
                   formatRupiah(item.subtotal)
                 }}</span>
               </div>
@@ -253,7 +266,8 @@
           </div>
 
           <div
-            class="pt-3 border-t-[3px] border-[#0F0F0F] space-y-1.5 font-mono"
+            class="pt-3 border-t-[3px] space-y-1.5 font-mono"
+            style="border-color: var(--border-main); color: var(--text-main);"
           >
             <div class="flex justify-between">
               <span>PRODUCT SUBTOTAL:</span>
@@ -271,7 +285,8 @@
               <span>{{ formatRupiah(getServiceFee(selectedOrder)) }}</span>
             </div>
             <div
-              class="flex justify-between font-bold text-sm bg-[#FFE600] border-2 border-[#0F0F0F] p-2.5 mt-2"
+              class="flex justify-between font-bold text-sm bg-[#FFE600] border-2 p-2.5 mt-2"
+              style="color: #0D0D11; border-color: var(--border-main);"
             >
               <span>GRAND TOTAL:</span>
               <span>{{ formatRupiah(selectedOrder.grand_total) }}</span>
@@ -372,17 +387,17 @@ const getStatusLabel = (status: string) => {
 const getStatusBadgeClass = (status: string) => {
   switch (status) {
     case "pending":
-      return "bg-[#FFE600] text-[#0F0F0F]";
+      return "bg-[#FFE600] text-[#0D0D11]";
     case "processing":
-      return "bg-[#38BDF8] text-[#0F0F0F]";
+      return "bg-[#FF5D8F] text-[#0D0D11]";
     case "shipped":
-      return "bg-[#0F0F0F] text-[#38BDF8]";
+      return "bg-[#38BDF8] text-[#0D0D11]";
     case "completed":
-      return "bg-[#4ADE80] text-[#0F0F0F]";
+      return "bg-[#4ADE80] text-[#0D0D11]";
     case "cancelled":
-      return "bg-[#FF4D4D] text-[#0F0F0F]";
+      return "bg-[#FF4D4D] text-[#0D0D11]";
     default:
-      return "bg-white text-[#0F0F0F]";
+      return "bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)]";
   }
 };
 
