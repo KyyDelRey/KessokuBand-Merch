@@ -1,0 +1,256 @@
+<template>
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full">
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-6">
+      <NuxtLink
+        to="/"
+        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+      >
+        HOME
+      </NuxtLink>
+      <span>/</span>
+      <span class="bg-[#FFE600] border-2 border-[#0F0F0F] px-2.5 py-0.5">
+        SHOPPING BAG
+      </span>
+    </nav>
+
+    <!-- Not Logged In -->
+    <div
+      v-if="!authStore.isAuthenticated"
+      class="nb-card p-12 text-center space-y-4"
+    >
+      <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">AUTH REQUIRED</span>
+      <h1 class="font-display text-2xl uppercase">Sign In To View Your Bag</h1>
+      <p class="text-xs text-neutral-600 max-w-sm mx-auto">
+        Log in to your Kessoku Band Fan Club account to manage your saved merch
+        items and checkout.
+      </p>
+      <NuxtLink
+        to="/login"
+        class="nb-btn-yellow inline-block px-8 py-3 text-xs"
+      >
+        SIGN IN NOW →
+      </NuxtLink>
+    </div>
+
+    <!-- Empty Cart -->
+    <div
+      v-else-if="cartStore.items.length === 0"
+      class="nb-card p-12 text-center space-y-4"
+    >
+      <div
+        class="w-16 h-16 bg-[#FFE600] border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] flex items-center justify-center mx-auto"
+      >
+        <svg
+          class="w-8 h-8 stroke-[2.5]"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+          ></path>
+        </svg>
+      </div>
+      <h1 class="font-display text-2xl uppercase">Your Bag Is Empty</h1>
+      <p class="text-xs text-neutral-600 max-w-sm mx-auto">
+        Looks like you haven't copped any Kessoku Band merch drops yet!
+      </p>
+      <NuxtLink
+        to="/products"
+        class="nb-btn-yellow inline-block px-8 py-3 text-xs"
+      >
+        EXPLORE MERCH →
+      </NuxtLink>
+    </div>
+
+    <!-- Cart Items + Receipt Summary -->
+    <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex items-center justify-between">
+          <h1 class="font-display text-2xl uppercase tracking-tight">
+            YOUR BAG ({{ cartStore.totalCount }})
+          </h1>
+          <NuxtLink
+            to="/products"
+            class="font-mono text-xs font-bold underline hover:text-[#FF5D8F]"
+          >
+            + ADD MORE MERCH
+          </NuxtLink>
+        </div>
+
+        <div
+          v-for="item in cartStore.items"
+          :key="item.id"
+          class="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-4 flex-1 min-w-0">
+            <NuxtLink
+              :to="`/products/${item.product.id}`"
+              class="w-20 h-20 bg-[#F4F3EE] border-[3px] border-[#0F0F0F] p-1 flex-shrink-0 flex items-center justify-center overflow-hidden"
+            >
+              <img
+                :src="item.product.image_url"
+                :alt="item.product.name"
+                class="w-full h-full object-cover"
+                @error="
+                  (e: any) =>
+                    (e.target.src =
+                      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+                "
+              />
+            </NuxtLink>
+            <div class="min-w-0 space-y-1">
+              <span
+                class="inline-block bg-[#38BDF8] border border-[#0F0F0F] font-mono text-[10px] font-bold uppercase px-1.5 py-0.5"
+              >
+                {{ item.product.category?.name || "MERCH" }}
+              </span>
+              <NuxtLink
+                :to="`/products/${item.product.id}`"
+                class="font-bold text-sm text-[#0F0F0F] hover:underline block truncate"
+              >
+                {{ item.product.name }}
+              </NuxtLink>
+              <div class="font-mono text-xs text-neutral-600">
+                SKU: KB-{{ String(item.product.id).padStart(3, "0") }} •
+                {{
+                  formatRupiah(
+                    item.product.discount_price > 0
+                      ? item.product.discount_price
+                      : item.product.price,
+                  )
+                }}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-4">
+            <div
+              class="flex items-center border-[3px] border-[#0F0F0F] bg-white shadow-[2px_2px_0px_#0F0F0F]"
+            >
+              <button
+                type="button"
+                @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
+                :disabled="item.quantity <= 1"
+                aria-label="Decrease quantity"
+                class="px-3 py-1.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-r-[3px] border-[#0F0F0F] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+              >
+                -
+              </button>
+              <span class="w-10 text-center font-mono text-xs font-bold">{{
+                item.quantity
+              }}</span>
+              <button
+                type="button"
+                @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
+                :disabled="item.quantity >= item.product.stock"
+                aria-label="Increase quantity"
+                class="px-3 py-1.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-l-[3px] border-[#0F0F0F] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+              >
+                +
+              </button>
+            </div>
+
+            <div class="text-right min-w-[100px]">
+              <span class="font-mono text-sm font-bold block">
+                {{
+                  formatRupiah(
+                    (item.product.discount_price > 0
+                      ? item.product.discount_price
+                      : item.product.price) * item.quantity,
+                  )
+                }}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              @click="cartStore.removeItem(item.id)"
+              class="w-9 h-9 bg-white hover:bg-[#FF4D4D] border-2 border-[#0F0F0F] shadow-[2px_2px_0px_#0F0F0F] flex items-center justify-center font-bold text-xs transition-colors"
+              title="Remove Item"
+              aria-label="Remove item"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Receipt Summary -->
+      <aside class="lg:col-span-4 nb-card bg-white p-6 space-y-5">
+        <div
+          class="pb-3 border-b-[3px] border-[#0F0F0F] flex items-center justify-between"
+        >
+          <h2 class="font-display text-base uppercase">ORDER MANIFEST</h2>
+          <span class="nb-sticker bg-[#FF5D8F]">STARRY</span>
+        </div>
+
+        <div
+          class="space-y-2.5 font-mono text-xs border-b-[3px] border-dashed border-[#0F0F0F]/40 pb-4"
+        >
+          <div class="flex justify-between">
+            <span class="text-neutral-600">TOTAL ITEMS</span>
+            <span class="font-bold">{{ cartStore.totalCount }} PCS</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-600">MERCH SUBTOTAL</span>
+            <span class="font-bold">{{
+              formatRupiah(cartStore.totalAmount)
+            }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-600">BONUS</span>
+            <span class="font-bold text-[#0F0F0F]">CABLE-TIE WRISTBAND</span>
+          </div>
+        </div>
+
+        <div
+          class="bg-[#FFE600] border-[3px] border-[#0F0F0F] p-4 flex items-center justify-between"
+        >
+          <span class="font-display text-xs uppercase">EST. SUBTOTAL</span>
+          <span class="font-mono text-xl font-bold">{{
+            formatRupiah(cartStore.totalAmount)
+          }}</span>
+        </div>
+
+        <button
+          type="button"
+          @click="proceedToCheckout"
+          class="nb-btn-yellow w-full py-3.5 text-xs flex items-center justify-center gap-2"
+        >
+          <span>CHECKOUT</span>
+          <span>→</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useAuthStore } from "~/stores/auth";
+import { useCartStore } from "~/stores/cart";
+import { useFormat } from "~/composables/useFormat";
+import { useToast } from "~/composables/useToast";
+
+const authStore = useAuthStore();
+const cartStore = useCartStore();
+const { formatRupiah } = useFormat();
+const { showToast } = useToast();
+
+onMounted(async () => {
+  if (authStore.isAuthenticated) {
+    await cartStore.fetchCart();
+  }
+});
+
+const proceedToCheckout = () => {
+  if (cartStore.items.length === 0) {
+    showToast("Your bag is empty. Please select merch first.", "warning");
+    return;
+  }
+  navigateTo("/checkout");
+};
+</script>

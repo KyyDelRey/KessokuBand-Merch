@@ -1,0 +1,501 @@
+<template>
+  <div
+    class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full space-y-6"
+  >
+    <!-- Breadcrumb -->
+    <nav class="flex items-center gap-2 font-mono text-xs font-bold">
+      <NuxtLink
+        to="/"
+        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+      >
+        HOME
+      </NuxtLink>
+      <span>/</span>
+      <NuxtLink
+        to="/cart"
+        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+      >
+        BAG
+      </NuxtLink>
+      <span>/</span>
+      <span class="bg-[#FFE600] border-2 border-[#0F0F0F] px-2.5 py-0.5">
+        CHECKOUT
+      </span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- 1. Delivery & Shipping Address -->
+        <section class="nb-card p-6">
+          <div
+            class="flex items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[#0F0F0F]"
+          >
+            <span class="nb-sticker bg-[#38BDF8] text-[#0F0F0F]">STEP 01</span>
+            <h1 class="font-display text-base sm:text-lg uppercase">
+              Shipping Address &amp; Contact
+            </h1>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label
+                for="checkout-name"
+                class="block font-mono font-bold uppercase mb-1.5"
+              >
+                Recipient Full Name
+              </label>
+              <input
+                id="checkout-name"
+                v-model="customerName"
+                type="text"
+                placeholder="Enter recipient full name"
+                class="nb-input text-xs"
+              />
+            </div>
+            <div>
+              <label
+                for="checkout-phone"
+                class="block font-mono font-bold uppercase mb-1.5"
+              >
+                Phone / WhatsApp
+              </label>
+              <input
+                id="checkout-phone"
+                v-model="customerPhone"
+                type="text"
+                placeholder="e.g. 081234567890"
+                class="nb-input text-xs font-mono"
+              />
+            </div>
+            <div class="md:col-span-2">
+              <label
+                for="checkout-address"
+                class="block font-mono font-bold uppercase mb-1.5"
+              >
+                Full Delivery Address
+              </label>
+              <textarea
+                id="checkout-address"
+                v-model="shippingAddress"
+                rows="2"
+                placeholder="Street, Building, City, Postal Code"
+                class="nb-input text-xs"
+              ></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label
+                for="checkout-notes"
+                class="block font-mono font-bold uppercase mb-1.5"
+              >
+                Delivery Notes (Optional)
+              </label>
+              <input
+                id="checkout-notes"
+                v-model="notes"
+                type="text"
+                placeholder="e.g. Leave with security guard"
+                class="nb-input text-xs"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Shipping Courier Radio Cards -->
+        <section class="nb-card p-6">
+          <div
+            class="flex items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[#0F0F0F]"
+          >
+            <span class="nb-sticker bg-[#FFE600] text-[#0F0F0F]">STEP 02</span>
+            <h2 class="font-display text-base sm:text-lg uppercase">
+              Select Shipping Courier
+            </h2>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <label
+              v-for="c in courierOptions"
+              :key="c.id"
+              class="flex items-center justify-between p-4 border-[3px] border-[#0F0F0F] cursor-pointer transition-all"
+              :class="
+                selectedCourier === c.name
+                  ? 'bg-[#38BDF8] shadow-[4px_4px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-white'
+              "
+            >
+              <div class="flex items-center gap-3">
+                <input
+                  type="radio"
+                  name="shipping_courier"
+                  v-model="selectedCourier"
+                  :value="c.name"
+                  class="w-4 h-4 accent-[#0F0F0F]"
+                />
+                <div>
+                  <span class="font-bold text-sm text-[#0F0F0F] block">{{
+                    c.name
+                  }}</span>
+                  <span class="font-mono text-[11px] text-[#0F0F0F]/75"
+                    >ETA: {{ c.eta }}</span
+                  >
+                </div>
+              </div>
+              <span
+                class="font-mono font-bold text-sm bg-white border-2 border-[#0F0F0F] px-2.5 py-1"
+              >
+                {{ formatRupiah(c.cost) }}
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Payment Method Radio Cards -->
+        <section class="nb-card p-6">
+          <div
+            class="flex items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[#0F0F0F]"
+          >
+            <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">STEP 03</span>
+            <h2 class="font-display text-base sm:text-lg uppercase">
+              Select Payment Method
+            </h2>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <label
+              v-for="p in paymentMethods"
+              :key="p.id"
+              class="flex items-start gap-3 p-4 border-[3px] border-[#0F0F0F] cursor-pointer transition-all"
+              :class="
+                selectedPayment === p.name
+                  ? 'bg-[#FFE600] shadow-[4px_4px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-white'
+              "
+            >
+              <input
+                type="radio"
+                name="payment_method"
+                v-model="selectedPayment"
+                :value="p.name"
+                class="mt-1 w-4 h-4 accent-[#0F0F0F]"
+              />
+              <div>
+                <span class="font-bold text-sm text-[#0F0F0F] block">{{
+                  p.name
+                }}</span>
+                <span class="text-[11px] text-[#0F0F0F]/80 font-medium">{{
+                  p.desc
+                }}</span>
+              </div>
+            </label>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="nb-card p-5">
+          <h2
+            class="font-display text-sm uppercase pb-3 mb-3 border-b-[3px] border-[#0F0F0F]"
+          >
+            Items Manifest ({{ cartStore.totalCount }})
+          </h2>
+          <div
+            class="divide-y-2 divide-dashed divide-[#0F0F0F]/30 text-xs max-h-72 overflow-y-auto pr-1"
+          >
+            <div
+              v-for="item in cartStore.items"
+              :key="item.id"
+              class="py-3 flex items-center justify-between gap-3"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="w-12 h-12 bg-[#F4F3EE] border-2 border-[#0F0F0F] overflow-hidden flex-shrink-0"
+                >
+                  <img
+                    :src="item.product.image_url"
+                    :alt="item.product.name"
+                    class="w-full h-full object-cover"
+                    @error="
+                      (e: any) =>
+                        (e.target.src =
+                          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+                    "
+                  />
+                </div>
+                <div class="min-w-0">
+                  <p class="font-bold truncate">{{ item.product.name }}</p>
+                  <p class="font-mono text-[11px] text-neutral-600">
+                    {{ item.quantity }} x
+                    {{
+                      formatRupiah(
+                        item.product.discount_price > 0
+                          ? item.product.discount_price
+                          : item.product.price,
+                      )
+                    }}
+                  </p>
+                </div>
+              </div>
+              <span class="font-mono font-bold flex-shrink-0">
+                {{
+                  formatRupiah(
+                    (item.product.discount_price > 0
+                      ? item.product.discount_price
+                      : item.product.price) * item.quantity,
+                  )
+                }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nb-card bg-[#0F0F0F] text-[#F4F3EE] p-6 space-y-4">
+          <div
+            class="flex items-center justify-between pb-3 border-b-2 border-neutral-700"
+          >
+            <h2 class="font-display text-base uppercase text-[#FFE600]">
+              PAYMENT SUMMARY
+            </h2>
+            <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">IDR</span>
+          </div>
+
+          <div
+            class="space-y-2.5 font-mono text-xs border-b-2 border-dashed border-neutral-700 pb-4"
+          >
+            <div class="flex justify-between">
+              <span class="text-neutral-400">ITEMS SUBTOTAL</span>
+              <span class="font-bold">{{
+                formatRupiah(cartStore.totalAmount)
+              }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-400">SHIPPING COST</span>
+              <span class="font-bold">{{ formatRupiah(shippingCost) }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-400">SERVICE FEE</span>
+              <span class="font-bold">{{ formatRupiah(SERVICE_FEE) }}</span>
+            </div>
+          </div>
+
+          <div
+            class="bg-[#FFE600] text-[#0F0F0F] border-[3px] border-white p-4 flex items-center justify-between"
+          >
+            <span class="font-display text-xs uppercase">GRAND TOTAL</span>
+            <span class="font-mono text-2xl font-bold">{{
+              formatRupiah(grandTotal)
+            }}</span>
+          </div>
+
+          <button
+            type="button"
+            @click="submitOrder"
+            :disabled="processingOrder"
+            class="nb-btn-yellow w-full py-3.5 text-xs flex items-center justify-center gap-2"
+          >
+            <span v-if="processingOrder">PROCESSING ORDER...</span>
+            <span v-else>PLACE ORDER NOW →</span>
+          </button>
+
+          <p class="font-mono text-[10px] text-neutral-400 text-center">
+            By placing this order, you agree to Kessoku Band // STARRY Records
+            Terms.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useAuthStore } from "~/stores/auth";
+import { useCartStore } from "~/stores/cart";
+import { useFormat } from "~/composables/useFormat";
+import { useApi } from "~/composables/useApi";
+import { useToast } from "~/composables/useToast";
+
+const authStore = useAuthStore();
+const cartStore = useCartStore();
+const { apiFetch } = useApi();
+const { formatRupiah } = useFormat();
+const { showToast } = useToast();
+
+const SERVICE_FEE = 1000;
+
+const customerName = ref("");
+const customerPhone = ref("");
+const shippingAddress = ref("");
+const notes = ref("");
+const processingOrder = ref(false);
+
+const courierOptions = [
+  {
+    id: 1,
+    name: "Express Courier (J&T Express)",
+    cost: 15000,
+    eta: "1 - 2 business days",
+  },
+  {
+    id: 2,
+    name: "Standard Saver (SiCepat Halo)",
+    cost: 10000,
+    eta: "3 - 5 business days",
+  },
+  {
+    id: 3,
+    name: "Cargo & Heavy Freight (JNE Trucking)",
+    cost: 25000,
+    eta: "4 - 7 business days",
+  },
+];
+const selectedCourier = ref(courierOptions[0].name);
+
+const paymentMethods = [
+  {
+    id: 1,
+    name: "Bank Transfer / Virtual Account (BCA)",
+    desc: "Instant 24/7 automated payment verification",
+  },
+  {
+    id: 2,
+    name: "Credit / Debit Card (VISA / MasterCard)",
+    desc: "Secure 3D-secure encrypted checkout",
+  },
+  {
+    id: 3,
+    name: "E-Wallet / QRIS Instant Pay",
+    desc: "Scan and pay instantly from any mobile banking app",
+  },
+  {
+    id: 4,
+    name: "Cash on Delivery (COD)",
+    desc: "Pay in cash directly to delivery courier upon arrival",
+  },
+];
+const selectedPayment = ref(paymentMethods[0].name);
+
+const shippingCost = computed(() => {
+  const selected = courierOptions.find((c) => c.name === selectedCourier.value);
+  return selected ? selected.cost : 15000;
+});
+
+const grandTotal = computed(() => {
+  return cartStore.totalAmount + shippingCost.value + SERVICE_FEE;
+});
+
+watch(
+  () => authStore.user,
+  (u) => {
+    if (u) {
+      if (!customerName.value) customerName.value = u.name || "";
+      if (!customerPhone.value) customerPhone.value = u.phone || "";
+      if (!shippingAddress.value) shippingAddress.value = u.address || "";
+    }
+  },
+  { immediate: true },
+);
+
+onMounted(async () => {
+  if (!authStore.isAuthenticated) {
+    showToast(
+      "Please sign in to proceed with checkout",
+      "warning",
+      "Authentication Required",
+    );
+    navigateTo("/login");
+    return;
+  }
+
+  await cartStore.fetchCart();
+
+  if (cartStore.items.length === 0) {
+    showToast(
+      "Your bag is empty. Please add merch first.",
+      "warning",
+      "Bag Empty",
+    );
+    navigateTo("/cart");
+    return;
+  }
+
+  if (authStore.user) {
+    customerName.value = authStore.user.name || "";
+    customerPhone.value = authStore.user.phone || "";
+    shippingAddress.value = authStore.user.address || "";
+  }
+});
+
+const submitOrder = async () => {
+  if (!customerName.value.trim()) {
+    showToast(
+      "Please enter the recipient full name",
+      "warning",
+      "Required Field",
+    );
+    return;
+  }
+  if (!customerPhone.value.trim()) {
+    showToast(
+      "Please enter the contact phone number",
+      "warning",
+      "Required Field",
+    );
+    return;
+  }
+  if (!shippingAddress.value.trim()) {
+    showToast(
+      "Please enter the full shipping address",
+      "warning",
+      "Required Field",
+    );
+    return;
+  }
+
+  processingOrder.value = true;
+  try {
+    const payload = {
+      customer_name: customerName.value.trim(),
+      customer_phone: customerPhone.value.trim(),
+      shipping_address: shippingAddress.value.trim(),
+      shipping_method: selectedCourier.value,
+      payment_method: selectedPayment.value,
+      notes: notes.value.trim(),
+    };
+
+    const res: any = await apiFetch("/checkout", {
+      method: "POST",
+      body: payload,
+    });
+
+    if (res?.data) {
+      const invoiceNum =
+        res.data.invoice_number ||
+        res.data.invoice_code ||
+        `INV-${res.data.id}`;
+      showToast(
+        `Pesanan berhasil dibuat!\nNomor Invoice: ${invoiceNum}`,
+        "success",
+        "Checkout Berhasil",
+        6000,
+      );
+      await cartStore.fetchCart();
+      navigateTo("/orders");
+    } else {
+      showToast(
+        res?.message || "Failed to process order",
+        "error",
+        "Checkout Error",
+      );
+    }
+  } catch (err: any) {
+    console.error("Error creating order", err);
+    const errorMsg =
+      err.data?.error ||
+      err.data?.message ||
+      "Server error while creating order";
+    showToast(errorMsg, "error", "Checkout Failed");
+  } finally {
+    processingOrder.value = false;
+  }
+};
+</script>

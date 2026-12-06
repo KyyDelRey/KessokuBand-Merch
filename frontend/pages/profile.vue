@@ -1,0 +1,104 @@
+<template>
+  <div class="bg-halftone py-12 px-4 flex items-center justify-center">
+    <div v-if="!authStore.isAuthenticated" class="nb-card p-10 max-w-md w-full text-center space-y-4">
+      <span class="nb-sticker bg-[#FF5D8F]">AUTH REQUIRED</span>
+      <h1 class="font-display text-2xl uppercase">Sign In Required</h1>
+      <p class="text-xs text-[var(--text-muted)]">
+        Please sign in to view your Kessoku Band Fan Club profile.
+      </p>
+      <NuxtLink to="/login" class="nb-btn-yellow inline-block px-8 py-3 text-xs">
+        SIGN IN →
+      </NuxtLink>
+    </div>
+
+    <div v-else class="nb-card w-full max-w-lg overflow-hidden">
+      <!-- Header Banner -->
+      <div class="bg-[#38BDF8] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-6 py-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] flex items-center justify-center font-display text-2xl">
+            {{ authStore.user?.name?.charAt(0).toUpperCase() || "K" }}
+          </div>
+          <div>
+            <span class="nb-sticker bg-[var(--bg-surface)] text-[var(--text-main)] mb-1">
+              {{ authStore.isAdmin ? "STARRY STAFF" : "KESSOKU CREW" }}
+            </span>
+            <h1 class="font-display text-xl uppercase leading-tight">
+              {{ authStore.user?.name }}
+            </h1>
+          </div>
+        </div>
+        <span class="font-mono text-xs font-bold bg-[#0D0D11] text-[#FFE600] px-2.5 py-1">
+          ID #{{ authStore.user?.id }}
+        </span>
+      </div>
+
+      <!-- Profile Details -->
+      <div class="p-6 space-y-4 text-xs">
+        <div class="grid grid-cols-1 gap-3 font-mono">
+          <div class="bg-[var(--bg-muted)] border-2 border-[var(--border-main)] p-3">
+            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">EMAIL ADDRESS</span>
+            <span class="font-bold text-sm">{{ authStore.user?.email }}</span>
+          </div>
+          <div class="bg-[var(--bg-muted)] border-2 border-[var(--border-main)] p-3">
+            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">PHONE / WHATSAPP</span>
+            <span class="font-bold text-sm">{{ authStore.user?.phone || "-" }}</span>
+          </div>
+          <div class="bg-[var(--bg-muted)] border-2 border-[var(--border-main)] p-3">
+            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">DEFAULT SHIPPING ADDRESS</span>
+            <span class="font-bold text-sm">{{ authStore.user?.address || "-" }}</span>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+          <NuxtLink to="/orders" class="nb-btn-yellow py-2.5 text-center text-xs">
+            MY ORDERS
+          </NuxtLink>
+          <NuxtLink to="/wishlist" class="nb-btn-cyan py-2.5 text-center text-xs">
+            WISHLIST ({{ wishlistStore.totalCount }})
+          </NuxtLink>
+          <NuxtLink to="/cart" class="nb-btn-white py-2.5 text-center text-xs col-span-2 sm:col-span-1">
+            BAG ({{ cartStore.totalCount }})
+          </NuxtLink>
+        </div>
+
+        <div v-if="authStore.isAdmin" class="pt-2">
+          <NuxtLink to="/admin" class="nb-btn-pink w-full py-2.5 text-center block text-xs">
+            OPEN STARRY ADMIN PORTAL →
+          </NuxtLink>
+        </div>
+
+        <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-soft)] flex justify-end">
+          <button
+            type="button"
+            @click="handleLogout"
+            class="nb-btn-white px-5 py-2 text-xs hover:!bg-[#FF4D4D] hover:!text-[#0D0D11]"
+          >
+            SIGN OUT
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useAuthStore } from "~/stores/auth";
+import { useCartStore } from "~/stores/cart";
+import { useWishlistStore } from "~/stores/wishlist";
+
+const authStore = useAuthStore();
+const cartStore = useCartStore();
+const wishlistStore = useWishlistStore();
+
+onMounted(async () => {
+  if (authStore.token) {
+    await authStore.fetchMe();
+  }
+});
+
+const handleLogout = () => {
+  cartStore.clearCart();
+  authStore.logout();
+};
+</script>

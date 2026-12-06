@@ -1,0 +1,381 @@
+<template>
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 w-full">
+    <!-- Breadcrumb & Header -->
+    <div
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+    >
+      <div>
+        <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-2">
+          <NuxtLink
+            to="/"
+            class="bg-white border-2 border-[#0F0F0F] px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+          >
+            HOME
+          </NuxtLink>
+          <span>/</span>
+          <span class="bg-[#38BDF8] border-2 border-[#0F0F0F] px-2.5 py-0.5">
+            BAND MERCH CATALOG
+          </span>
+        </nav>
+        <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">
+          KESSOKU//MERCH ARCHIVE
+        </h1>
+      </div>
+
+      <div
+        class="font-mono text-xs font-bold bg-white border-[3px] border-[#0F0F0F] shadow-[3px_3px_0px_#0F0F0F] px-4 py-2"
+      >
+        SHOWING
+        <span class="bg-[#FFE600] px-1.5 border border-[#0F0F0F]">{{
+          products.length
+        }}</span>
+        ITEMS
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6">
+      <!-- Sidebar Filter -->
+      <aside class="w-full lg:w-72 flex-shrink-0 nb-card p-5 h-fit space-y-6">
+        <div
+          class="flex items-center justify-between pb-3 border-b-[3px] border-[#0F0F0F]"
+        >
+          <div class="flex items-center gap-2">
+            <span
+              class="w-3 h-5 bg-[#FF5D8F] border-2 border-[#0F0F0F] inline-block"
+            ></span>
+            <h2 class="font-display text-sm uppercase tracking-wider">
+              Filter Panel
+            </h2>
+          </div>
+          <button
+            type="button"
+            @click="resetFilters"
+            class="font-mono text-[11px] font-bold underline hover:text-[#FF4D4D]"
+          >
+            RESET
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div>
+          <label
+            for="catalog-search"
+            class="block font-mono text-[11px] font-bold uppercase mb-2"
+          >
+            Keyword Search
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="catalog-search"
+              v-model="searchQuery"
+              type="text"
+              placeholder="Hoodie, vinyl, pick..."
+              class="nb-input py-2 text-xs"
+              @keyup.enter="applyFilters"
+            />
+            <button
+              type="button"
+              @click="applyFilters"
+              class="nb-btn-yellow px-3 py-2 text-xs flex-shrink-0"
+            >
+              GO
+            </button>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h3 class="font-mono text-[11px] font-bold uppercase mb-2.5">
+            Categories
+          </h3>
+          <div class="space-y-1.5 text-xs max-h-64 overflow-y-auto pr-1">
+            <button
+              type="button"
+              @click="selectCategory('')"
+              :class="[
+                'w-full text-left py-2 px-3 border-2 border-[#0F0F0F] font-bold uppercase transition-colors flex items-center justify-between',
+                selectedCategory === ''
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+              ]"
+            >
+              <span>All Drops</span>
+              <span v-if="selectedCategory === ''" class="font-mono">✓</span>
+            </button>
+            <button
+              v-for="cat in categories"
+              :key="cat.id"
+              type="button"
+              @click="selectCategory(String(cat.id))"
+              :class="[
+                'w-full text-left py-2 px-3 border-2 border-[#0F0F0F] font-bold uppercase transition-colors flex items-center justify-between',
+                selectedCategory === String(cat.id)
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+              ]"
+            >
+              <span class="truncate">{{ cat.name }}</span>
+              <span v-if="selectedCategory === String(cat.id)" class="font-mono"
+                >✓</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <!-- Price Range -->
+        <div class="pt-4 border-t-[3px] border-dashed border-[#0F0F0F]/30">
+          <h3 class="font-mono text-[11px] font-bold uppercase mb-2.5">
+            Price Range (Rp)
+          </h3>
+          <div class="space-y-2.5">
+            <input
+              v-model="minPrice"
+              type="number"
+              placeholder="Min Rp"
+              aria-label="Minimum price"
+              class="nb-input py-2 text-xs font-mono"
+            />
+            <input
+              v-model="maxPrice"
+              type="number"
+              placeholder="Max Rp"
+              aria-label="Maximum price"
+              class="nb-input py-2 text-xs font-mono"
+            />
+            <button
+              type="button"
+              @click="applyFilters"
+              class="nb-btn-yellow w-full py-2.5 text-xs"
+            >
+              APPLY FILTER
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          @click="resetFilters"
+          class="nb-btn-white w-full py-2 text-xs"
+        >
+          CLEAR ALL FILTERS
+        </button>
+      </aside>
+
+      <!-- Product Area -->
+      <div class="flex-1 space-y-5">
+        <!-- Top Sort Bar -->
+        <div
+          class="nb-card p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
+        >
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-mono font-bold uppercase mr-1">Sort By:</span>
+            <button
+              type="button"
+              @click="changeSort('latest')"
+              :class="[
+                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                sortOption === 'latest'
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+              ]"
+            >
+              Latest
+            </button>
+            <button
+              type="button"
+              @click="changeSort('popular')"
+              :class="[
+                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                sortOption === 'popular'
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+              ]"
+            >
+              Popular
+            </button>
+            <button
+              type="button"
+              @click="changeSort('price_asc')"
+              :class="[
+                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                sortOption === 'price_asc'
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+              ]"
+            >
+              Price: Low → High
+            </button>
+            <button
+              type="button"
+              @click="changeSort('price_desc')"
+              :class="[
+                'px-3 py-1.5 border-2 border-[#0F0F0F] font-bold uppercase transition-colors',
+                sortOption === 'price_desc'
+                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_#0F0F0F]'
+                  : 'bg-[#F4F3EE] hover:bg-[#FFE600]',
+              ]"
+            >
+              Price: High → Low
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Query Info -->
+        <div
+          v-if="searchQuery"
+          class="nb-card bg-[#FFE600]/30 p-3 text-xs font-mono font-bold flex items-center justify-between"
+        >
+          <span>SEARCH RESULTS FOR: "{{ searchQuery }}"</span>
+          <button
+            type="button"
+            @click="
+              searchQuery = '';
+              applyFilters();
+            "
+            class="underline"
+          >
+            CLEAR
+          </button>
+        </div>
+
+        <!-- Loading -->
+        <div
+          v-if="loading"
+          class="nb-card p-16 text-center font-mono text-xs font-bold uppercase"
+        >
+          Loading Kessoku Band merch catalog...
+        </div>
+
+        <!-- Products Grid -->
+        <div
+          v-else-if="products.length > 0"
+          class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"
+        >
+          <ProductCard
+            v-for="product in products"
+            :key="product.id"
+            :product="product"
+          />
+        </div>
+
+        <!-- Empty -->
+        <div v-else class="nb-card p-14 text-center space-y-4">
+          <span class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F]">NO MATCHES</span>
+          <h3 class="font-display text-xl uppercase">No Merch Found</h3>
+          <p class="text-xs text-neutral-600 max-w-sm mx-auto">
+            Try searching with different keywords or reset your active filters.
+          </p>
+          <button
+            type="button"
+            @click="resetFilters"
+            class="nb-btn-yellow px-6 py-2.5 text-xs"
+          >
+            RESET FILTERS
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useApi } from "~/composables/useApi";
+import type { ProductItem } from "~/components/ProductCard.vue";
+import type { CategoryItem } from "~/components/CategoryGrid.vue";
+
+const route = useRoute();
+const router = useRouter();
+const api = useApi();
+
+const products = ref<ProductItem[]>([]);
+const categories = ref<CategoryItem[]>([]);
+const loading = ref(true);
+
+const searchQuery = ref(String(route.query.q || ""));
+const selectedCategory = ref(String(route.query.category_id || ""));
+const minPrice = ref(String(route.query.min_price || ""));
+const maxPrice = ref(String(route.query.max_price || ""));
+const sortOption = ref(String(route.query.sort || "latest"));
+
+const fetchCategories = async () => {
+  try {
+    const res: any = await api.get("/categories");
+    if (res?.data) {
+      categories.value = res.data;
+    }
+  } catch (err) {
+    console.error("Error fetching categories", err);
+  }
+};
+
+const fetchProducts = async () => {
+  loading.value = true;
+  try {
+    const queryParams: Record<string, string> = {};
+    if (searchQuery.value) queryParams.q = searchQuery.value;
+    if (selectedCategory.value)
+      queryParams.category_id = selectedCategory.value;
+    if (minPrice.value) queryParams.min_price = minPrice.value;
+    if (maxPrice.value) queryParams.max_price = maxPrice.value;
+    if (sortOption.value) queryParams.sort = sortOption.value;
+
+    const qs = new URLSearchParams(queryParams).toString();
+    const res: any = await api.get(`/products${qs ? "?" + qs : ""}`);
+    if (res?.data) {
+      products.value = res.data;
+    }
+  } catch (err) {
+    console.error("Error fetching products", err);
+  } finally {
+    loading.value = false;
+  }
+};
+
+watch(
+  () => route.query,
+  () => {
+    searchQuery.value = String(route.query.q || "");
+    selectedCategory.value = String(route.query.category_id || "");
+    minPrice.value = String(route.query.min_price || "");
+    maxPrice.value = String(route.query.max_price || "");
+    sortOption.value = String(route.query.sort || "latest");
+    fetchProducts();
+  },
+);
+
+const selectCategory = (catId: string) => {
+  selectedCategory.value = catId;
+  applyFilters();
+};
+
+const changeSort = (sort: string) => {
+  sortOption.value = sort;
+  applyFilters();
+};
+
+const applyFilters = () => {
+  const query: Record<string, string> = {};
+  if (searchQuery.value) query.q = searchQuery.value;
+  if (selectedCategory.value) query.category_id = selectedCategory.value;
+  if (minPrice.value) query.min_price = minPrice.value;
+  if (maxPrice.value) query.max_price = maxPrice.value;
+  if (sortOption.value && sortOption.value !== "latest")
+    query.sort = sortOption.value;
+
+  router.push({ path: "/products", query });
+};
+
+const resetFilters = () => {
+  searchQuery.value = "";
+  selectedCategory.value = "";
+  minPrice.value = "";
+  maxPrice.value = "";
+  sortOption.value = "latest";
+  router.push({ path: "/products" });
+};
+
+onMounted(() => {
+  fetchCategories();
+  fetchProducts();
+});
+</script>

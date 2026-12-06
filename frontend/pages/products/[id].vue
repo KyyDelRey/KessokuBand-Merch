@@ -1,0 +1,492 @@
+<template>
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 w-full">
+    <!-- Breadcrumb -->
+    <nav
+      class="flex items-center flex-wrap gap-2 font-mono text-xs font-bold mb-6"
+    >
+      <NuxtLink
+        to="/"
+        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-1 hover:bg-[#FFE600] transition-colors"
+      >
+        HOME
+      </NuxtLink>
+      <span>/</span>
+      <NuxtLink
+        to="/products"
+        class="bg-white border-2 border-[#0F0F0F] px-2.5 py-1 hover:bg-[#38BDF8] transition-colors"
+      >
+        CATALOG
+      </NuxtLink>
+      <span>/</span>
+      <NuxtLink
+        :to="`/products?category_id=${product?.category_id}`"
+        class="bg-[#38BDF8] border-2 border-[#0F0F0F] px-2.5 py-1 uppercase"
+      >
+        {{ product?.category?.name || "MERCH" }}
+      </NuxtLink>
+      <span>/</span>
+      <span class="truncate max-w-xs uppercase">{{ product?.name }}</span>
+    </nav>
+
+    <!-- Main Product Card -->
+    <div v-if="product" class="nb-card p-6 md:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left Column: Vertical Thumbnails + Main 4:5 Preview -->
+        <div class="lg:col-span-6 flex flex-col-reverse sm:flex-row gap-4">
+          <div class="flex sm:flex-col gap-3 flex-shrink-0">
+            <button
+              v-for="(img, idx) in galleryImages"
+              :key="idx"
+              type="button"
+              @click="selectedImage = img"
+              :class="[
+                'w-20 h-20 border-[3px] border-[#0F0F0F] p-1 bg-[#F4F3EE] overflow-hidden transition-all flex items-center justify-center',
+                selectedImage === img
+                  ? 'bg-[#FFE600] shadow-[3px_3px_0px_#0F0F0F]'
+                  : 'opacity-75 hover:opacity-100',
+              ]"
+            >
+              <img
+                :src="img"
+                :alt="product.name"
+                class="w-full h-full object-cover"
+                @error="
+                  (e: any) =>
+                    (e.target.src =
+                      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+                "
+              />
+            </button>
+          </div>
+
+          <div
+            class="flex-1 border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] bg-[#F4F3EE] flex items-center justify-center relative group aspect-[4/5] max-h-[520px] overflow-hidden"
+          >
+            <span
+              v-if="product.stock <= 0"
+              class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F] absolute top-4 left-4 -rotate-2 z-10"
+            >
+              SOLD OUT
+            </span>
+            <span
+              v-else-if="discountPercent > 0"
+              class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F] absolute top-4 left-4 -rotate-2 z-10"
+            >
+              -{{ discountPercent }}% DROP
+            </span>
+            <img
+              :src="selectedImage || product.image_url"
+              :alt="product.name"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              @error="
+                (e: any) =>
+                  (e.target.src =
+                    'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+              "
+            />
+          </div>
+        </div>
+
+        <!-- Right Column: Info & Actions -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="nb-sticker bg-[#38BDF8] text-[#0F0F0F]">
+                {{ product.category?.name || "OFFICIAL MERCH" }}
+              </span>
+              <span
+                class="font-mono text-xs font-bold bg-[#0F0F0F] text-[#FFE600] px-2.5 py-0.5"
+              >
+                SKU: KB-{{ String(product.id).padStart(3, "0") }}
+              </span>
+            </div>
+
+            <h1
+              class="font-display text-2xl sm:text-3xl text-[#0F0F0F] leading-tight uppercase"
+            >
+              {{ product.name }}
+            </h1>
+
+            <div class="flex items-center gap-3 font-mono text-xs font-bold">
+              <div class="flex">
+                <svg
+                  v-for="i in 5"
+                  :key="i"
+                  class="w-4 h-4 fill-[#FFE600] stroke-[#0F0F0F] stroke-[1.5]"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  ></path>
+                </svg>
+              </div>
+              <span>({{ (product.sold_count || 1) * 2 }} REVIEWS)</span>
+              <span>•</span>
+              <span>{{ product.sold_count || 0 }} SOLD</span>
+            </div>
+
+            <!-- Price Box -->
+            <div
+              class="bg-[#FFE600] border-[3px] border-[#0F0F0F] p-4 shadow-[4px_4px_0px_#0F0F0F] flex items-baseline gap-3 flex-wrap"
+            >
+              <span class="font-mono text-3xl font-bold text-[#0F0F0F]">
+                {{
+                  formatRupiah(
+                    product.discount_price > 0
+                      ? product.discount_price
+                      : product.price,
+                  )
+                }}
+              </span>
+              <span
+                v-if="
+                  product.discount_price > 0 &&
+                  product.price > product.discount_price
+                "
+                class="font-mono text-base text-[#0F0F0F]/60 line-through"
+              >
+                {{ formatRupiah(product.price) }}
+              </span>
+            </div>
+
+            <!-- Size Selector (S / M / L / XL) -->
+            <div class="pt-1">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs font-bold uppercase"
+                  >SELECT SIZE / EDITION</span
+                >
+                <span
+                  class="font-mono text-[11px] font-bold bg-[#F4F3EE] border border-[#0F0F0F] px-2 py-0.5"
+                >
+                  SELECTED: {{ selectedSize }}
+                </span>
+              </div>
+              <div class="grid grid-cols-4 gap-2.5">
+                <button
+                  v-for="size in sizeOptions"
+                  :key="size"
+                  type="button"
+                  @click="selectedSize = size"
+                  :class="[
+                    'py-2.5 border-[3px] border-[#0F0F0F] font-mono text-xs font-bold uppercase transition-all',
+                    selectedSize === size
+                      ? 'bg-[#FF5D8F] shadow-[3px_3px_0px_#0F0F0F]'
+                      : 'bg-white hover:bg-[#FFE600]',
+                  ]"
+                >
+                  {{ size }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Specifications -->
+            <div
+              class="py-3 border-y-[3px] border-dashed border-[#0F0F0F]/30 text-xs font-medium space-y-2"
+            >
+              <p class="flex items-center gap-2">
+                <span
+                  class="w-2.5 h-2.5 bg-[#FF5D8F] border border-[#0F0F0F] inline-block"
+                ></span>
+                <span>Official Kessoku Band // STARRY Records Release.</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span
+                  class="w-2.5 h-2.5 bg-[#FFE600] border border-[#0F0F0F] inline-block"
+                ></span>
+                <span>Includes Free Cable-Tie Wristband on every order.</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span
+                  class="w-2.5 h-2.5 bg-[#38BDF8] border border-[#0F0F0F] inline-block"
+                ></span>
+                <span
+                  >Dispatched from Shimokitazawa STARRY Merch Division.</span
+                >
+              </p>
+            </div>
+
+            <!-- Availability -->
+            <div class="font-mono text-xs font-bold">
+              <span>STOCK STATUS: </span>
+              <span
+                v-if="product.stock > 10"
+                class="bg-[#38BDF8] border-2 border-[#0F0F0F] px-2 py-0.5"
+              >
+                IN STOCK ({{ product.stock }} PCS)
+              </span>
+              <span
+                v-else-if="product.stock > 0"
+                class="bg-[#FF4D4D] border-2 border-[#0F0F0F] px-2 py-0.5"
+              >
+                LOW STOCK ({{ product.stock }} LEFT)
+              </span>
+              <span
+                v-else
+                class="bg-[#FF4D4D] border-2 border-[#0F0F0F] px-2 py-0.5"
+              >
+                SOLD OUT
+              </span>
+            </div>
+
+            <!-- Quantity & + BAG -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <div
+                class="flex items-center border-[3px] border-[#0F0F0F] bg-white shadow-[3px_3px_0px_#0F0F0F]"
+              >
+                <button
+                  type="button"
+                  @click="quantity > 1 ? quantity-- : null"
+                  aria-label="Decrease quantity"
+                  class="px-4 py-2.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-r-[3px] border-[#0F0F0F] font-mono font-bold transition-colors"
+                >
+                  -
+                </button>
+                <input
+                  v-model.number="quantity"
+                  type="number"
+                  min="1"
+                  :max="product.stock"
+                  aria-label="Quantity"
+                  class="w-16 text-center py-2.5 font-mono text-sm font-bold text-[#0F0F0F] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  @click="quantity < product.stock ? quantity++ : null"
+                  aria-label="Increase quantity"
+                  class="px-4 py-2.5 bg-[#F4F3EE] hover:bg-[#FFE600] border-l-[3px] border-[#0F0F0F] font-mono font-bold transition-colors"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                type="button"
+                @click="handleAddToCart"
+                :disabled="product.stock <= 0"
+                class="nb-btn-yellow px-8 py-3 text-xs flex items-center gap-2"
+              >
+                <span>{{ product.stock <= 0 ? "SOLD OUT" : "+ BAG" }}</span>
+              </button>
+            </div>
+
+            <!-- Wishlist & Share -->
+            <div class="flex items-center gap-3 pt-2">
+              <button
+                type="button"
+                @click="toggleWishlist"
+                class="nb-btn-white px-4 py-2 text-xs flex items-center gap-1.5"
+                :class="isWishlisted ? 'bg-[#FF5D8F]' : ''"
+              >
+                <span>{{
+                  isWishlisted ? "♥ IN WISHLIST" : "♡ SAVE TO WISHLIST"
+                }}</span>
+              </button>
+              <button
+                type="button"
+                @click="shareProduct"
+                class="nb-btn-white px-4 py-2 text-xs"
+              >
+                SHARE LINK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Tabs -->
+      <div class="mt-12 pt-8 border-t-[3px] border-[#0F0F0F]">
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <button
+            type="button"
+            @click="activeTab = 'desc'"
+            :class="[
+              'px-5 py-2.5 border-[3px] border-[#0F0F0F] font-bold text-xs uppercase tracking-wider transition-colors',
+              activeTab === 'desc'
+                ? 'bg-[#FFE600] shadow-[3px_3px_0px_#0F0F0F]'
+                : 'bg-[#F4F3EE] hover:bg-white',
+            ]"
+          >
+            Description
+          </button>
+          <button
+            type="button"
+            @click="activeTab = 'info'"
+            :class="[
+              'px-5 py-2.5 border-[3px] border-[#0F0F0F] font-bold text-xs uppercase tracking-wider transition-colors',
+              activeTab === 'info'
+                ? 'bg-[#38BDF8] shadow-[3px_3px_0px_#0F0F0F]'
+                : 'bg-[#F4F3EE] hover:bg-white',
+            ]"
+          >
+            Specs &amp; Sizing
+          </button>
+          <button
+            type="button"
+            @click="activeTab = 'reviews'"
+            :class="[
+              'px-5 py-2.5 border-[3px] border-[#0F0F0F] font-bold text-xs uppercase tracking-wider transition-colors',
+              activeTab === 'reviews'
+                ? 'bg-[#FF5D8F] shadow-[3px_3px_0px_#0F0F0F]'
+                : 'bg-[#F4F3EE] hover:bg-white',
+            ]"
+          >
+            Fan Reviews ({{ (product.sold_count || 1) * 2 }})
+          </button>
+        </div>
+
+        <div
+          class="bg-[#F4F3EE] border-[3px] border-[#0F0F0F] p-6 text-xs leading-relaxed"
+        >
+          <div v-if="activeTab === 'desc'" class="space-y-3">
+            <p class="text-sm font-bold text-[#0F0F0F]">
+              {{
+                product.description ||
+                "Official Kessoku Band // STARRY Records merch release."
+              }}
+            </p>
+            <p class="text-neutral-700">
+              Produced in limited batches for Kessoku Band live performances at
+              Shimokitazawa STARRY.
+            </p>
+          </div>
+
+          <div v-else-if="activeTab === 'info'">
+            <table class="w-full max-w-lg border-collapse font-mono text-xs">
+              <tbody>
+                <tr class="border-b-2 border-[#0F0F0F]/20">
+                  <td class="py-2 font-bold w-40">SKU</td>
+                  <td class="py-2">
+                    KB-{{ String(product.id).padStart(3, "0") }}
+                  </td>
+                </tr>
+                <tr class="border-b-2 border-[#0F0F0F]/20">
+                  <td class="py-2 font-bold">SELECTED SIZE</td>
+                  <td class="py-2">{{ selectedSize }}</td>
+                </tr>
+                <tr class="border-b-2 border-[#0F0F0F]/20">
+                  <td class="py-2 font-bold">CATEGORY</td>
+                  <td class="py-2">{{ product.category?.name || "MERCH" }}</td>
+                </tr>
+                <tr>
+                  <td class="py-2 font-bold">LABEL</td>
+                  <td class="py-2">STARRY RECORDS // SHIMOKITAZAWA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div v-else-if="activeTab === 'reviews'" class="space-y-4">
+            <div class="bg-white border-[3px] border-[#0F0F0F] p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div
+                    class="w-8 h-8 bg-[#FF5D8F] border-2 border-[#0F0F0F] text-[#0F0F0F] flex items-center justify-center font-mono font-bold text-xs"
+                  >
+                    K
+                  </div>
+                  <div>
+                    <strong class="block uppercase">Kikuri Hiroi</strong>
+                    <span class="font-mono text-[10px] text-neutral-500"
+                      >VERIFIED STARRY REGULAR • 2 DAYS AGO</span
+                    >
+                  </div>
+                </div>
+                <span class="nb-sticker bg-[#FFE600]">★ 5.0</span>
+              </div>
+              <p class="text-xs font-medium">
+                Kualitas sablon dan bahannya mantap banget! Pas dipake nonton
+                live di STARRY Shimokitazawa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useApi } from "~/composables/useApi";
+import { useFormat } from "~/composables/useFormat";
+import { useCartStore } from "~/stores/cart";
+import { useAuthStore } from "~/stores/auth";
+import { useWishlistStore } from "~/stores/wishlist";
+import { useToast } from "~/composables/useToast";
+import type { ProductItem } from "~/components/ProductCard.vue";
+
+const route = useRoute();
+const api = useApi();
+const { formatRupiah, calcDiscountPercent } = useFormat();
+const cartStore = useCartStore();
+const authStore = useAuthStore();
+const wishlistStore = useWishlistStore();
+const { showToast } = useToast();
+
+const isWishlisted = computed(() => {
+  return product.value ? wishlistStore.isInWishlist(product.value.id) : false;
+});
+
+const product = ref<ProductItem | null>(null);
+const quantity = ref(1);
+const activeTab = ref("desc");
+const selectedImage = ref("");
+const sizeOptions = ["S", "M", "L", "XL"];
+const selectedSize = ref("L");
+
+const galleryImages = computed(() => {
+  if (!product.value) return [];
+  return [
+    product.value.image_url,
+    "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80",
+    "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&auto=format&fit=crop&q=80",
+  ];
+});
+
+onMounted(async () => {
+  try {
+    const res: any = await api.get(`/products/${route.params.id}`);
+    if (res?.data) {
+      product.value = res.data;
+      selectedImage.value = res.data.image_url;
+    }
+  } catch (err) {
+    console.error("Error fetching product details", err);
+    showToast("Failed to load product details", "error");
+  }
+});
+
+const discountPercent = computed(() => {
+  if (!product.value) return 0;
+  return calcDiscountPercent(product.value.price, product.value.discount_price);
+});
+
+const handleAddToCart = async () => {
+  if (!product.value) return;
+  if (!authStore.isAuthenticated) {
+    showToast("Sign in dulu buat masukin merch ke bag!", "warning");
+    navigateTo("/login");
+    return;
+  }
+
+  const res = await cartStore.addToCart(product.value.id, quantity.value);
+  if (res.success) {
+    showToast(
+      `${quantity.value}x ${product.value.name} (${selectedSize.value}) masuk ke bag!`,
+      "success",
+    );
+  } else {
+    showToast(res.message || "Gagal menambahkan merch ke bag", "error");
+  }
+};
+
+const toggleWishlist = () => {
+  if (product.value) {
+    wishlistStore.toggleWishlist(product.value);
+  }
+};
+
+const shareProduct = () => {
+  navigator.clipboard?.writeText(window.location.href);
+  showToast("Link merch disalin ke clipboard!", "success");
+};
+</script>
