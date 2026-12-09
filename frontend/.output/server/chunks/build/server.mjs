@@ -615,49 +615,49 @@ const __nuxt_page_meta$7 = {
 const __nuxt_page_meta$6 = {
   layout: false
 };
-const __nuxt_page_meta$5 = { layout: false };
-const __nuxt_page_meta$4 = { layout: false };
-const __nuxt_page_meta$3 = { layout: false };
-const __nuxt_page_meta$2 = { layout: false };
-const __nuxt_page_meta$1 = { layout: false };
-const __nuxt_page_meta = { layout: false };
+const __nuxt_page_meta$5 = { layout: "admin" };
+const __nuxt_page_meta$4 = { layout: "admin" };
+const __nuxt_page_meta$3 = { layout: "admin" };
+const __nuxt_page_meta$2 = { layout: "admin" };
+const __nuxt_page_meta$1 = { layout: "admin" };
+const __nuxt_page_meta = { layout: "admin" };
 const _routes = [
   {
     name: "cart",
     path: "/cart",
-    component: () => import('./cart-CL-ntSN8.mjs')
+    component: () => import('./cart-4pix8lrV.mjs')
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-QvOWTRz_.mjs')
+    component: () => import('./index-D0uBEJGl.mjs')
   },
   {
     name: "login",
     path: "/login",
     meta: __nuxt_page_meta$7 || {},
-    component: () => import('./login-CeAGvNeS.mjs')
+    component: () => import('./login-DGK-YvV9.mjs')
   },
   {
     name: "orders",
     path: "/orders",
-    component: () => import('./orders-Cqv4T-6Y.mjs')
+    component: () => import('./orders-BOq6QhSl.mjs')
   },
   {
     name: "profile",
     path: "/profile",
-    component: () => import('./profile-Q1ib3kfV.mjs')
+    component: () => import('./profile-BUPZCIZq.mjs')
   },
   {
     name: "checkout",
     path: "/checkout",
-    component: () => import('./checkout-BuMZxBdd.mjs')
+    component: () => import('./checkout-Dh_PU2Uw.mjs')
   },
   {
     name: "register",
     path: "/register",
     meta: __nuxt_page_meta$6 || {},
-    component: () => import('./register-CRQ8SYlb.mjs')
+    component: () => import('./register-Cxvpe4YU.mjs')
   },
   {
     name: "wishlist",
@@ -668,47 +668,47 @@ const _routes = [
     name: "admin",
     path: "/admin",
     meta: __nuxt_page_meta$5 || {},
-    component: () => import('./index-BjPtKmDh.mjs')
+    component: () => import('./index-CFQ2U-Ku.mjs')
   },
   {
     name: "products-id",
     path: "/products/:id()",
-    component: () => import('./_id_-W0E6PAgN.mjs')
+    component: () => import('./_id_-DGLCnKBE.mjs')
   },
   {
     name: "products",
     path: "/products",
-    component: () => import('./index-CPUdg4RI.mjs')
+    component: () => import('./index-BkRyx5hi.mjs')
   },
   {
     name: "admin-user",
     path: "/admin/user",
     meta: __nuxt_page_meta$4 || {},
-    component: () => import('./index-5hZZFWRC.mjs')
+    component: () => import('./index-DxJKMPMm.mjs')
   },
   {
     name: "admin-slides",
     path: "/admin/slides",
     meta: __nuxt_page_meta$3 || {},
-    component: () => import('./index-C9Xvh7rH.mjs')
+    component: () => import('./index--ac1TdDP.mjs')
   },
   {
     name: "admin-product",
     path: "/admin/product",
     meta: __nuxt_page_meta$2 || {},
-    component: () => import('./index-CVXJPDj_.mjs')
+    component: () => import('./index-B8qpTa1_.mjs')
   },
   {
     name: "admin-kategori",
     path: "/admin/kategori",
     meta: __nuxt_page_meta$1 || {},
-    component: () => import('./index-CuoLxIeU.mjs')
+    component: () => import('./index-CYsTPzVH.mjs')
   },
   {
     name: "admin-transaksi",
     path: "/admin/transaksi",
     meta: __nuxt_page_meta || {},
-    component: () => import('./index-DisD4-Rg.mjs')
+    component: () => import('./index-C6aH-ANk.mjs')
   }
 ];
 const validate = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
@@ -1156,7 +1156,8 @@ const plugins = [
   components_plugin_z4hgvsiddfKkfXTP6M8M4zG5Cb7sGnDhcryKVM45Di4
 ];
 const layouts = {
-  default: defineAsyncComponent(() => import('./default-D87corOL.mjs').then((m) => m.default || m))
+  admin: defineAsyncComponent(() => import('./admin-drepD_oc.mjs').then((m) => m.default || m)),
+  default: defineAsyncComponent(() => import('./default-3d6D8zrK.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({

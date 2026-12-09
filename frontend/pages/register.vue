@@ -1,18 +1,24 @@
 <template>
-  <div class="min-h-screen bg-halftone text-[var(--text-main)] flex flex-col justify-between">
+  <div class="min-h-screen bg-halftone text-[var(--text-main)] flex flex-col justify-between transition-colors duration-150">
     <!-- Mini Header -->
     <header class="bg-[var(--bg-surface)] border-b-[3px] border-[var(--border-main)] py-3.5">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
         <NuxtLink to="/" class="flex items-center gap-3">
-          <div class="px-2.5 py-1.5 bg-[#FF5D8F] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-lg uppercase leading-none text-[#0D0D11]">
+          <div class="px-2.5 py-1.5 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-lg uppercase leading-none">
             KESSOKU//MERCH
           </div>
         </NuxtLink>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            @click="toggleTheme"
+            class="nb-btn-white px-3 py-1.5 font-mono text-[11px]"
+          >
+            {{ isDark ? "☀ LIGHT" : "☾ DARK" }}
+          </button>
           <NuxtLink to="/login" class="nb-btn-white px-4 py-1.5 text-xs">
             SIGN IN →
           </NuxtLink>
-          <ThemeToggle />
         </div>
       </div>
     </header>
@@ -132,7 +138,7 @@
             </button>
           </form>
 
-          <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-soft)] text-center text-xs font-medium">
+          <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-main)]/35 text-center text-xs font-medium">
             Already have an account?
             <NuxtLink to="/login" class="font-bold underline hover:text-[#FF5D8F] ml-1">
               SIGN IN →
@@ -143,7 +149,7 @@
     </main>
 
     <!-- Mini Footer -->
-    <footer class="bg-[#0D0D11] text-[#F4F3EE] border-t-[3px] border-[var(--border-main)] py-4 text-center font-mono text-[11px]">
+    <footer class="bg-[var(--bg-surface)] text-[var(--text-muted)] border-t-[3px] border-[var(--border-main)] py-4 text-center font-mono text-[11px]">
       © 2026 <span class="text-[#FF5D8F] font-bold">KESSOKU BAND</span> / STARRY RECORDS. ALL RIGHTS RESERVED.
     </footer>
   </div>
@@ -157,6 +163,7 @@ definePageMeta({
 });
 
 const authStore = useAuthStore();
+const { isDark, toggleTheme, initTheme } = useTheme();
 
 const name = ref("");
 const email = ref("");
@@ -166,6 +173,10 @@ const password = ref("");
 const confirmPassword = ref("");
 const loading = ref(false);
 const errorMessage = ref("");
+
+onMounted(() => {
+  initTheme();
+});
 
 const handleRegister = async () => {
   if (password.value !== confirmPassword.value) {

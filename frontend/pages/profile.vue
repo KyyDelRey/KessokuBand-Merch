@@ -1,7 +1,7 @@
 <template>
   <div class="bg-halftone py-12 px-4 flex items-center justify-center">
     <div v-if="!authStore.isAuthenticated" class="nb-card p-10 max-w-md w-full text-center space-y-4">
-      <span class="nb-sticker bg-[#FF5D8F]">AUTH REQUIRED</span>
+      <span class="nb-sticker bg-[#FF5D8F] text-[#0D0D11]">AUTH REQUIRED</span>
       <h1 class="font-display text-2xl uppercase">Sign In Required</h1>
       <p class="text-xs text-[var(--text-muted)]">
         Please sign in to view your Kessoku Band Fan Club profile.
@@ -15,11 +15,11 @@
       <!-- Header Banner -->
       <div class="bg-[#38BDF8] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-6 py-5 flex items-center justify-between gap-4">
         <div class="flex items-center gap-4">
-          <div class="w-14 h-14 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] flex items-center justify-center font-display text-2xl">
+          <div class="w-14 h-14 bg-[#FF5D8F] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] flex items-center justify-center font-display text-2xl">
             {{ authStore.user?.name?.charAt(0).toUpperCase() || "K" }}
           </div>
           <div>
-            <span class="nb-sticker bg-[var(--bg-surface)] text-[var(--text-main)] mb-1">
+            <span class="nb-sticker bg-[#FFE600] text-[#0D0D11] mb-1">
               {{ authStore.isAdmin ? "STARRY STAFF" : "KESSOKU CREW" }}
             </span>
             <h1 class="font-display text-xl uppercase leading-tight">
@@ -68,7 +68,7 @@
           </NuxtLink>
         </div>
 
-        <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-soft)] flex justify-end">
+        <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-main)]/35 flex justify-end">
           <button
             type="button"
             @click="handleLogout"

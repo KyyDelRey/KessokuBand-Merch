@@ -1,0 +1,253 @@
+<template>
+  <div class="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] flex transition-colors duration-150">
+    <!-- Mobile Drawer Backdrop -->
+    <div
+      v-if="mobileDrawerOpen"
+      @click="mobileDrawerOpen = false"
+      class="fixed inset-0 bg-[#0D0D11]/70 z-40 lg:hidden"
+    ></div>
+
+    <!-- Left Sidebar -->
+    <aside
+      :class="[
+        'fixed lg:sticky top-0 left-0 z-50 h-screen w-68 lg:w-64 bg-[var(--bg-surface)] border-r-[3px] border-[var(--border-main)] flex flex-col justify-between transition-transform duration-200 flex-shrink-0',
+        mobileDrawerOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      ]"
+    >
+      <div class="overflow-y-auto flex-1">
+        <!-- Brand Logo -->
+        <div class="p-4 border-b-[3px] border-[var(--border-main)] bg-[#FF5D8F] text-[#0D0D11] flex items-center justify-between gap-2">
+          <NuxtLink to="/admin" class="block">
+            <span class="font-display text-lg uppercase tracking-tight block leading-none">
+              STARRY//ADMIN
+            </span>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider block mt-1">
+              KESSOKU BAND PORTAL
+            </span>
+          </NuxtLink>
+          <button
+            type="button"
+            @click="mobileDrawerOpen = false"
+            class="lg:hidden w-8 h-8 bg-[#FFE600] border-2 border-[#0D0D11] font-bold text-xs flex items-center justify-center"
+            aria-label="Close sidebar"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav class="p-3.5 space-y-5 text-xs">
+          <!-- Group 1: ANALYTICS -->
+          <div>
+            <div class="px-2 pb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+              ANALYTICS
+            </div>
+            <NuxtLink
+              to="/admin"
+              @click="mobileDrawerOpen = false"
+              :class="[
+                'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
+                route.path === '/admin'
+                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span>Overview</span>
+              <span class="font-mono text-[10px]">01</span>
+            </NuxtLink>
+          </div>
+
+          <!-- Group 2: STORE MANAGEMENT -->
+          <div class="space-y-1.5">
+            <div class="px-2 pb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
+              STORE MANAGEMENT
+            </div>
+
+            <NuxtLink
+              to="/admin/transaksi"
+              @click="mobileDrawerOpen = false"
+              :class="[
+                'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
+                route.path.startsWith('/admin/transaksi')
+                  ? 'bg-[#FFE600] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span>Orders</span>
+              <span
+                v-if="pendingCount > 0"
+                class="font-mono text-[10px] font-bold bg-[#FF4D4D] text-[#0D0D11] border border-[#0D0D11] px-1.5 py-0.5 leading-none"
+              >
+                {{ pendingCount }}
+              </span>
+            </NuxtLink>
+
+            <NuxtLink
+              to="/admin/product"
+              @click="mobileDrawerOpen = false"
+              :class="[
+                'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
+                route.path.startsWith('/admin/product')
+                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span>Merch Catalog</span>
+              <span class="font-mono text-[10px]">SKU</span>
+            </NuxtLink>
+
+            <NuxtLink
+              to="/admin/kategori"
+              @click="mobileDrawerOpen = false"
+              :class="[
+                'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
+                route.path.startsWith('/admin/kategori')
+                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span>Categories</span>
+              <span class="font-mono text-[10px]">TAG</span>
+            </NuxtLink>
+
+            <NuxtLink
+              to="/admin/user"
+              @click="mobileDrawerOpen = false"
+              :class="[
+                'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
+                route.path.startsWith('/admin/user')
+                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span>Crew &amp; Fans</span>
+              <span class="font-mono text-[10px]">USR</span>
+            </NuxtLink>
+
+            <NuxtLink
+              to="/admin/slides"
+              @click="mobileDrawerOpen = false"
+              :class="[
+                'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
+                route.path.startsWith('/admin/slides')
+                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span>Promo Slides</span>
+              <span class="font-mono text-[10px]">IMG</span>
+            </NuxtLink>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Footer Sidebar -->
+      <div class="p-3.5 border-t-[3px] border-[var(--border-main)] bg-[var(--bg-muted)] space-y-2.5 text-xs">
+        <div class="bg-[var(--bg-surface)] border-2 border-[var(--border-main)] p-2.5">
+          <span class="font-mono text-[10px] font-bold uppercase text-[var(--text-muted)] block">LOGGED IN AS</span>
+          <span class="font-mono text-[11px] font-bold truncate block">
+            {{ authStore.user?.email || "admin@kessokuband.jp" }}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          @click="toggleTheme"
+          class="nb-btn-white w-full py-2 font-mono text-[11px]"
+        >
+          {{ isDark ? "☀ LIGHT MODE" : "☾ DARK MODE" }}
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <NuxtLink
+            to="/"
+            class="nb-btn-yellow py-2 text-center text-[11px]"
+          >
+            ← VIEW STORE
+          </NuxtLink>
+          <button
+            type="button"
+            @click="authStore.logout()"
+            class="nb-btn-pink py-2 text-[11px]"
+          >
+            SIGN OUT
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-[var(--bg-surface)] border-b-[3px] border-[var(--border-main)] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            @click="mobileDrawerOpen = true"
+            class="lg:hidden nb-btn-white px-2.5 py-1.5 text-xs"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+          <div>
+            <h1 class="font-display text-lg sm:text-xl uppercase tracking-tight leading-none">
+              {{ pageTitle }}
+            </h1>
+            <p class="font-mono text-[10px] font-bold text-[var(--text-muted)] uppercase mt-1">
+              KESSOKU//BAND — STARRY ADMIN PORTAL
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span class="hidden sm:inline-block font-mono text-[11px] font-bold bg-[var(--bg-muted)] border-2 border-[var(--border-main)] px-3 py-1.5">
+            LAST 30 DAYS
+          </span>
+          <NuxtLink
+            to="/admin/product"
+            class="nb-btn-yellow px-4 py-2 text-xs"
+          >
+            + NEW MERCH
+          </NuxtLink>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8">
+        <slot />
+      </main>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useAuthStore } from "~/stores/auth";
+
+const route = useRoute();
+const authStore = useAuthStore();
+const { apiFetch } = useApi();
+const { isDark, toggleTheme, initTheme } = useTheme();
+
+const mobileDrawerOpen = ref(false);
+const pendingCount = ref(0);
+
+const pageTitle = computed(() => {
+  if (route.path.startsWith("/admin/transaksi")) return "ORDERS MANAGEMENT";
+  if (route.path.startsWith("/admin/product")) return "MERCH CATALOG";
+  if (route.path.startsWith("/admin/kategori")) return "CATEGORIES";
+  if (route.path.startsWith("/admin/user")) return "CREW & FANS";
+  if (route.path.startsWith("/admin/slides")) return "PROMO SLIDES";
+  return "OVERVIEW";
+});
+
+onMounted(async () => {
+  initTheme();
+  if (authStore.isAuthenticated && authStore.isAdmin) {
+    try {
+      const res: any = await apiFetch("/admin/transactions?status=pending");
+      pendingCount.value = Array.isArray(res?.data) ? res.data.length : 0;
+    } catch {
+      // ignore badge fetch errors
+    }
+  }
+});
+</script>
