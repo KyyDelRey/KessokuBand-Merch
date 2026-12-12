@@ -41,7 +41,7 @@
               <td class="p-4 whitespace-nowrap">
                 <span
                   class="nb-sticker"
-                  :class="s.is_active ? 'bg-[#4ADE80] text-[#0D0D11]' : 'bg-[var(--bg-muted)] text-[var(--text-muted)]'"
+                  :class="s.is_active ? 'bg-[#86EFAC] text-[#0F172A]' : 'bg-[var(--bg-muted)] text-[var(--text-muted)]'"
                 >
                   {{ s.is_active ? "ACTIVE" : "INACTIVE" }}
                 </span>
@@ -50,7 +50,7 @@
                 <button type="button" @click="openEditModal(s)" class="nb-btn-cyan px-3 py-1.5 text-[11px]">
                   EDIT
                 </button>
-                <button type="button" @click="deleteSlide(s.id)" class="nb-btn-pink px-3 py-1.5 text-[11px]">
+                <button type="button" @click="deleteSlide(s.id)" class="nb-btn-danger px-3 py-1.5 text-[11px]">
                   DEL
                 </button>
               </td>
@@ -69,7 +69,7 @@
     <!-- Modal Create / Edit Slide -->
     <div
       v-if="modalOpen"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0F172A]/75 z-[80] flex items-center justify-center p-4"
       @click.self="modalOpen = false"
     >
       <div class="nb-card nb-modal-panel max-w-md w-full p-4 sm:p-6 space-y-4 text-xs">
@@ -80,7 +80,7 @@
           <button
             type="button"
             @click="modalOpen = false"
-            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] font-bold"
             aria-label="Close slide form"
           >
             ✕
@@ -95,7 +95,7 @@
 
           <div>
             <label class="block font-mono font-bold uppercase mb-1">Image URL</label>
-            <input v-model="formData.image_url" type="url" required class="nb-input py-2 text-xs" />
+            <input v-model="formData.image_url" type="text" placeholder="/images/merch/blackshirt-front.jpg" required class="nb-input py-2 text-xs" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -110,7 +110,7 @@
           </div>
 
           <label class="min-h-11 md:min-h-0 flex items-center gap-2 font-mono font-bold uppercase cursor-pointer">
-            <input type="checkbox" v-model="formData.is_active" class="w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#38BDF8]" />
+            <input type="checkbox" v-model="formData.is_active" class="w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#7DD3FC]" />
             <span>Active Slide</span>
           </label>
 

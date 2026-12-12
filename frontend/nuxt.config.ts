@@ -8,25 +8,26 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
   app: {
     head: {
-      title: "KESSOKU BAND // OFFICIAL MERCH",
+      title: "CRAYON CASE // OFFICIAL MERCH STORE",
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
           name: "description",
           content:
-            "KESSOKU BAND // OFFICIAL MERCH STORE — Shimokitazawa STARRY live house apparel, vinyl, guitar picks, and tour collectibles.",
+            "CRAYON CASE // OFFICIAL MERCH ARCHIVE — Indie and alternative music, limited physical releases, graphic tees, accessories and collectibles.",
         },
-        { name: "theme-color", content: "#FF5D8F" },
+        { name: "theme-color", content: "#6C9CE6" },
       ],
       script: [
         {
           // Apply the saved theme before first paint to avoid a flash.
-          innerHTML: `(function(){try{var t=localStorage.getItem('kessoku-theme');var d=t!=='light';document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');}})();`,
+          innerHTML: `(function(){try{var t=localStorage.getItem('crayon-case-theme');var d=t!=='light';document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=d?'dark':'light';}catch(e){document.documentElement.classList.add('dark');}})();`,
         },
       ],
       link: [
-        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "icon", type: "image/jpeg", href: "/crayon-icon.jpg?v=1" },
+        { rel: "apple-touch-icon", href: "/crayon-icon.jpg?v=1" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         {
           rel: "preconnect",

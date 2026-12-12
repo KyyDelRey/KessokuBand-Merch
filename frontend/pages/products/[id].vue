@@ -7,7 +7,7 @@
     >
       <NuxtLink
         to="/"
-        class="border-2 px-2.5 py-1 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-1 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         HOME
@@ -15,7 +15,7 @@
       <span>/</span>
       <NuxtLink
         to="/products"
-        class="border-2 px-2.5 py-1 hover:bg-[#38BDF8] transition-colors"
+        class="border-2 px-2.5 py-1 hover:bg-[#7DD3FC] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         CATALOG
@@ -23,8 +23,8 @@
       <span>/</span>
       <NuxtLink
         :to="`/products?category_id=${product?.category_id}`"
-        class="bg-[#38BDF8] border-2 px-2.5 py-1 uppercase"
-        style="color: #0D0D11; border-color: var(--border-main);"
+        class="bg-[#7DD3FC] border-2 px-2.5 py-1 uppercase"
+        style="color: #0F172A; border-color: var(--border-main);"
       >
         {{ product?.category?.name || "MERCH" }}
       </NuxtLink>
@@ -42,11 +42,13 @@
               v-for="(img, idx) in galleryImages"
               :key="idx"
               type="button"
+              :aria-label="`View product photo ${idx + 1}`"
+              :aria-pressed="(selectedImage || product.image_url) === img"
               @click="selectedImage = img"
               :class="[
                 'w-16 h-16 sm:w-20 sm:h-20 shrink-0 border-[3px] border-[var(--border-main)] p-1 bg-[var(--bg-muted)] overflow-hidden transition-all flex items-center justify-center',
                 selectedImage === img
-                  ? 'bg-[#FFE600] shadow-[3px_3px_0px_#0F0F0F]'
+                  ? 'bg-[#6C9CE6] shadow-[3px_3px_0px_#0F172A]'
                   : 'opacity-75 hover:opacity-100',
               ]"
             >
@@ -57,7 +59,7 @@
                 @error="
                   (e: any) =>
                     (e.target.src =
-                      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+                      '/images/merch/blackshirt-front.jpg')
                 "
               />
             </button>
@@ -68,13 +70,13 @@
           >
             <span
               v-if="product.stock <= 0"
-              class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F] absolute top-4 left-4 -rotate-2 z-10"
+              class="nb-sticker bg-[#FDA4AF] text-[#0F172A] absolute top-4 left-4 -rotate-2 z-10"
             >
               SOLD OUT
             </span>
             <span
               v-else-if="discountPercent > 0"
-              class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F] absolute top-4 left-4 -rotate-2 z-10"
+              class="nb-sticker bg-[#FDA4AF] text-[#0F172A] absolute top-4 left-4 -rotate-2 z-10"
             >
               -{{ discountPercent }}% DROP
             </span>
@@ -85,7 +87,7 @@
               @error="
                 (e: any) =>
                   (e.target.src =
-                    'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+                    '/images/merch/blackshirt-front.jpg')
               "
             />
           </div>
@@ -95,13 +97,13 @@
         <div class="lg:col-span-6 min-w-0 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="nb-sticker bg-[#38BDF8] text-[#0F0F0F]">
+              <span class="nb-sticker bg-[#FDA4AF] text-[#0F172A]">
                 {{ product.category?.name || "OFFICIAL MERCH" }}
               </span>
               <span
-                class="font-mono text-xs font-bold bg-[#0F0F0F] text-[#FFE600] px-2.5 py-0.5"
+                class="font-mono text-xs font-bold bg-[#0F172A] text-[#6C9CE6] px-2.5 py-0.5"
               >
-                SKU: KB-{{ String(product.id).padStart(3, "0") }}
+                SKU: CC-{{ String(product.id).padStart(3, "0") }}
               </span>
             </div>
 
@@ -116,7 +118,7 @@
                 <svg
                   v-for="i in 5"
                   :key="i"
-                  class="w-4 h-4 fill-[#FFE600] stroke-[#0F0F0F] stroke-[1.5]"
+                  class="w-4 h-4 fill-[#6C9CE6] stroke-[#0F172A] stroke-[1.5]"
                   viewBox="0 0 20 20"
                 >
                   <path
@@ -131,8 +133,8 @@
 
             <!-- Price Box -->
             <div
-              class="bg-[#FFE600] border-[3px] p-4 flex items-baseline gap-3 flex-wrap"
-              style="border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn); color: #0D0D11;"
+              class="bg-[#6C9CE6] border-[3px] p-4 flex items-baseline gap-3 flex-wrap"
+              style="border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn); color: #0F172A;"
             >
               <span class="font-mono text-2xl sm:text-3xl break-words font-bold">
                 {{
@@ -177,8 +179,8 @@
                   :class="[
                     'min-h-11 py-2.5 border-[3px] font-mono text-xs font-bold uppercase transition-all',
                     selectedSize === size
-                      ? 'bg-[#FF5D8F] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                      : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FFE600] hover:text-[#0D0D11]',
+                      ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#6C9CE6] hover:text-[#0F172A]',
                   ]"
                   style="border-color: var(--border-main);"
                 >
@@ -189,49 +191,49 @@
 
             <!-- Specifications -->
             <div
-              class="py-3 border-y-[3px] border-dashed text-xs font-medium space-y-2"
+              class="py-3 border-t-2 border-b-2 border-dashed text-xs font-medium space-y-2"
               style="border-color: var(--border-soft); color: var(--text-main);"
             >
               <p class="flex items-center gap-2">
                 <span
-                  class="w-2.5 h-2.5 bg-[#FF5D8F] border border-[#0F0F0F] inline-block"
+                  class="w-2.5 h-2.5 bg-[#6C9CE6] border border-[#0F172A] inline-block"
                 ></span>
-                <span>Official Kessoku Band // STARRY Records Release.</span>
+                <span>Official Crayon Case // Merch Archive Release.</span>
               </p>
               <p class="flex items-center gap-2">
                 <span
-                  class="w-2.5 h-2.5 bg-[#FFE600] border border-[#0F0F0F] inline-block"
+                  class="w-2.5 h-2.5 bg-[#6C9CE6] border border-[#0F172A] inline-block"
                 ></span>
-                <span>Includes Free Cable-Tie Wristband on every order.</span>
+                <span>Limited physical releases, apparel and art collectibles.</span>
               </p>
               <p class="flex items-center gap-2">
                 <span
-                  class="w-2.5 h-2.5 bg-[#38BDF8] border border-[#0F0F0F] inline-block"
+                  class="w-2.5 h-2.5 bg-[#7DD3FC] border border-[#0F172A] inline-block"
                 ></span>
                 <span
-                  >Dispatched from Shimokitazawa STARRY Merch Division.</span
+                  >Dispatched by Crayon Case Merch Division.</span
                 >
               </p>
             </div>
 
             <!-- Availability -->
-            <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold [&>span:not(:first-child)]:text-[#0D0D11]">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold [&>span:not(:first-child)]:text-[#0F172A]">
               <span>STOCK STATUS: </span>
               <span
                 v-if="product.stock > 10"
-                class="bg-[#38BDF8] border-2 border-[#0F0F0F] px-2 py-0.5"
+                class="bg-[#86EFAC] border-2 border-[#0F172A] px-2 py-0.5"
               >
                 IN STOCK ({{ product.stock }} PCS)
               </span>
               <span
                 v-else-if="product.stock > 0"
-                class="bg-[#FF4D4D] border-2 border-[#0F0F0F] px-2 py-0.5"
+                class="bg-[#FDA4AF] border-2 border-[#0F172A] px-2 py-0.5"
               >
                 LOW STOCK ({{ product.stock }} LEFT)
               </span>
               <span
                 v-else
-                class="bg-[#FF4D4D] border-2 border-[#0F0F0F] px-2 py-0.5"
+                class="bg-[#FDA4AF] border-2 border-[#0F172A] px-2 py-0.5"
               >
                 SOLD OUT
               </span>
@@ -244,10 +246,10 @@
                 style="border-color: var(--border-main); background-color: var(--bg-surface);"
               >
                 <button
-                  type="button"
+              type="button"
                   @click="quantity > 1 ? quantity-- : null"
                   aria-label="Decrease quantity"
-                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold transition-colors"
+                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-r-[3px] font-mono font-bold transition-colors"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   -
@@ -265,7 +267,7 @@
                   type="button"
                   @click="quantity < product.stock ? quantity++ : null"
                   aria-label="Increase quantity"
-                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold transition-colors"
+                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-l-[3px] font-mono font-bold transition-colors"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   +
@@ -288,7 +290,7 @@
                 type="button"
                 @click="toggleWishlist"
                 class="nb-btn-white px-4 py-2 text-xs flex items-center gap-1.5"
-                :class="isWishlisted ? 'bg-[#FF5D8F] text-[#0D0D11]' : ''"
+                :class="isWishlisted ? 'bg-[#6C9CE6] text-[#0F172A]' : ''"
               >
                 <span>{{
                   isWishlisted ? "♥ IN WISHLIST" : "♡ SAVE TO WISHLIST"
@@ -307,7 +309,7 @@
       </div>
 
       <!-- Bottom Tabs -->
-      <div class="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t-[3px] border-[var(--border-main)]">
+      <div class="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t-2 border-dashed border-[var(--border-main)]">
         <div class="flex flex-wrap items-center gap-2 mb-6">
           <button
             type="button"
@@ -315,7 +317,7 @@
             :class="[
               'min-h-11 px-3 sm:px-5 py-2.5 border-[3px] border-[var(--border-main)] font-bold text-xs uppercase tracking-wider transition-colors',
               activeTab === 'desc'
-                ? 'bg-[#FFE600] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
                 : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
@@ -327,7 +329,7 @@
             :class="[
               'min-h-11 px-3 sm:px-5 py-2.5 border-[3px] border-[var(--border-main)] font-bold text-xs uppercase tracking-wider transition-colors',
               activeTab === 'info'
-                ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                ? 'bg-[#7DD3FC] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
                 : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
@@ -339,7 +341,7 @@
             :class="[
               'min-h-11 px-3 sm:px-5 py-2.5 border-[3px] border-[var(--border-main)] font-bold text-xs uppercase tracking-wider transition-colors',
               activeTab === 'reviews'
-                ? 'bg-[#FF5D8F] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
                 : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
@@ -354,35 +356,34 @@
             <p class="text-sm font-bold text-[var(--text-main)]">
               {{
                 product.description ||
-                "Official Kessoku Band // STARRY Records merch release."
+                "Official Crayon Case // Merch Archive release."
               }}
             </p>
             <p class="text-[var(--text-muted)]">
-              Produced in limited batches for Kessoku Band live performances at
-              Shimokitazawa STARRY.
+              Part of the official Crayon Case physical, apparel and art collection.
             </p>
           </div>
 
           <div v-else-if="activeTab === 'info'" class="nb-table-scroll">
             <table class="w-full max-w-lg border-collapse font-mono text-xs">
               <tbody>
-                <tr class="border-b-2 border-[#0F0F0F]/20">
+                <tr class="border-b-2 border-[#0F172A]/20">
                   <td class="py-2 pr-3 font-bold w-28 sm:w-40">SKU</td>
                   <td class="py-2">
-                    KB-{{ String(product.id).padStart(3, "0") }}
+                    CC-{{ String(product.id).padStart(3, "0") }}
                   </td>
                 </tr>
-                <tr class="border-b-2 border-[#0F0F0F]/20">
+                <tr class="border-b-2 border-[#0F172A]/20">
                   <td class="py-2 font-bold">SELECTED SIZE</td>
                   <td class="py-2">{{ selectedSize }}</td>
                 </tr>
-                <tr class="border-b-2 border-[#0F0F0F]/20">
+                <tr class="border-b-2 border-[#0F172A]/20">
                   <td class="py-2 font-bold">CATEGORY</td>
                   <td class="py-2">{{ product.category?.name || "MERCH" }}</td>
                 </tr>
                 <tr>
                   <td class="py-2 font-bold">LABEL</td>
-                  <td class="py-2">STARRY RECORDS // SHIMOKITAZAWA</td>
+                  <td class="py-2">CRAYON CASE // OFFICIAL MERCH</td>
                 </tr>
               </tbody>
             </table>
@@ -393,22 +394,22 @@
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex min-w-0 items-center gap-2.5">
                   <div
-                    class="w-8 h-8 shrink-0 bg-[#FF5D8F] border-2 border-[#0F0F0F] text-[#0F0F0F] flex items-center justify-center font-mono font-bold text-xs"
+                    class="w-8 h-8 shrink-0 bg-[#6C9CE6] border-2 border-[#0F172A] text-[#0F172A] flex items-center justify-center font-mono font-bold text-xs"
                   >
                     K
                   </div>
                   <div>
-                    <strong class="block uppercase">Kikuri Hiroi</strong>
+                     <strong class="block uppercase">Crayon Case Crew</strong>
                     <span class="font-mono text-[10px] text-neutral-500"
-                      >VERIFIED STARRY REGULAR • 2 DAYS AGO</span
+                      >CRAYON CASE COMMUNITY</span
                     >
                   </div>
                 </div>
-                <span class="nb-sticker bg-[#FFE600]">★ 5.0</span>
+                <span class="nb-sticker bg-[#FDE047]">★ 5.0</span>
               </div>
               <p class="text-xs font-medium">
-                Kualitas sablon dan bahannya mantap banget! Pas dipake nonton
-                live di STARRY Shimokitazawa.
+                Physical releases, wearable artwork, and little collectibles —
+                made for the Crayon Case community.
               </p>
             </div>
           </div>
@@ -440,6 +441,7 @@ const isWishlisted = computed(() => {
 });
 
 const product = ref<ProductItem | null>(null);
+useHead(() => ({ title: product.value ? `${product.value.name} // CRAYON CASE` : "CRAYON CASE // OFFICIAL MERCH STORE" }));
 const quantity = ref(1);
 const activeTab = ref("desc");
 const selectedImage = ref("");
@@ -448,11 +450,7 @@ const selectedSize = ref("L");
 
 const galleryImages = computed(() => {
   if (!product.value) return [];
-  return [
-    product.value.image_url,
-    "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&auto=format&fit=crop&q=80",
-    "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&auto=format&fit=crop&q=80",
-  ];
+  return [...new Set([product.value.image_url, ...(product.value.images || [])])].filter(Boolean);
 });
 
 onMounted(async () => {

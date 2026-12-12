@@ -4,8 +4,8 @@
     <header class="bg-[var(--bg-surface)] border-b-[3px] border-[var(--border-main)] py-3.5">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-3">
         <NuxtLink to="/" class="flex items-center gap-3">
-          <div class="px-2.5 py-1.5 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-base sm:text-lg uppercase leading-none">
-            KESSOKU<span class="block sm:inline">//MERCH</span>
+          <div class="px-2.5 py-1.5 bg-[#6C9CE6] text-[#0F172A] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-base sm:text-lg uppercase leading-none">
+            CRAYON<span class="block sm:inline">//CASE</span>
           </div>
         </NuxtLink>
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -27,12 +27,12 @@
     <main class="flex-1 min-w-0 flex items-center justify-center px-4 py-8 sm:py-12">
       <div class="nb-card w-full max-w-md overflow-hidden">
         <!-- Card Accent Banner -->
-        <div class="bg-[#FF5D8F] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-[#6C9CE6] text-[#0F172A] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="nb-sticker bg-[#FFE600] text-[#0D0D11] mb-1">STARRY PASS</span>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-1">CRAYON CASE PASS</span>
             <h1 class="font-display text-2xl uppercase tracking-tight">SIGN IN</h1>
           </div>
-          <span class="font-mono text-xs font-bold bg-[#0D0D11] text-[#FFE600] px-2.5 py-1">
+          <span class="font-mono text-xs font-bold bg-[#0F172A] text-[#6C9CE6] px-2.5 py-1">
             2026
           </span>
         </div>
@@ -40,7 +40,7 @@
         <div class="p-4 sm:p-8 space-y-5">
           <div
             v-if="errorMessage"
-            class="bg-[#FF4D4D] text-[#0D0D11] border-[3px] border-[var(--border-main)] p-3 text-xs font-bold"
+            class="bg-[#FDA4AF] text-[#0F172A] border-[3px] border-[var(--border-main)] p-3 text-xs font-bold"
           >
             {{ errorMessage }}
           </div>
@@ -55,7 +55,7 @@
                 v-model="email"
                 type="email"
                 required
-                placeholder="admin@kessokuband.jp or bocchi@kessokuband.jp"
+                placeholder="admin@crayoncase.id or demo@crayoncase.id"
                 class="nb-input text-sm"
               />
             </div>
@@ -80,7 +80,7 @@
               class="nb-btn-yellow w-full py-3.5 text-xs mt-2"
             >
               <span v-if="loading">SIGNING IN...</span>
-              <span v-else>SIGN IN TO KESSOKU//MERCH →</span>
+              <span v-else>SIGN IN TO CRAYON//CASE →</span>
             </button>
           </form>
 
@@ -102,14 +102,14 @@
                 @click="fillUser"
                 class="nb-btn-white flex-1 py-2 text-[11px]"
               >
-                DEMO BOCCHI
+                DEMO CREW
               </button>
             </div>
           </div>
 
           <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-main)]/35 text-center text-xs font-medium">
-            New to Kessoku Band Merch?
-            <NuxtLink to="/register" class="font-bold underline hover:text-[#FF5D8F] ml-1">
+            New to Crayon Case Merch?
+            <NuxtLink to="/register" class="font-bold underline hover:text-[#6C9CE6] ml-1">
               CREATE AN ACCOUNT →
             </NuxtLink>
           </div>
@@ -119,7 +119,7 @@
 
     <!-- Mini Footer -->
     <footer class="bg-[var(--bg-surface)] text-[var(--text-muted)] border-t-[3px] border-[var(--border-main)] px-4 py-4 text-center font-mono text-[11px]">
-      © 2026 <span class="text-[#FF5D8F] font-bold">KESSOKU BAND</span> / STARRY RECORDS. ALL RIGHTS RESERVED.
+      © 2026 <span class="text-[#6C9CE6] font-bold">CRAYON CASE</span>. ALL RIGHTS RESERVED.
     </footer>
   </div>
 </template>
@@ -144,12 +144,12 @@ onMounted(() => {
 });
 
 const fillAdmin = () => {
-  email.value = "admin@kessokuband.jp";
+  email.value = "admin@crayoncase.id";
   password.value = "password123";
 };
 
 const fillUser = () => {
-  email.value = "bocchi@kessokuband.jp";
+  email.value = "demo@crayoncase.id";
   password.value = "password123";
 };
 

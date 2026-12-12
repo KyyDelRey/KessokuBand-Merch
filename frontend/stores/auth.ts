@@ -11,25 +11,17 @@ export interface User {
 
 export const useAuthStore = defineStore('auth', () => {
   const { apiFetch } = useApi()
-  const tokenCookie = useCookie<string | null>('duka_token', {
+  const tokenCookie = useCookie<string | null>('crayon_case_token', {
     maxAge: 60 * 60 * 24 * 7, // 7 hari
     sameSite: 'lax'
   })
-  const userCookie = useCookie<User | null>('duka_user', {
-    maxAge: 60 * 60 * 24 * 7,
-    sameSite: 'lax'
-  })
-  const legacyTokenCookie = useCookie<string | null>('shopee_token', {
-    maxAge: 60 * 60 * 24 * 7,
-    sameSite: 'lax'
-  })
-  const legacyUserCookie = useCookie<User | null>('shopee_user', {
+  const userCookie = useCookie<User | null>('crayon_case_user', {
     maxAge: 60 * 60 * 24 * 7,
     sameSite: 'lax'
   })
 
-  const token = ref<string | null>(tokenCookie.value || legacyTokenCookie.value || null)
-  const user = ref<User | null>(userCookie.value || legacyUserCookie.value || null)
+  const token = ref<string | null>(tokenCookie.value || null)
+  const user = ref<User | null>(userCookie.value || null)
   const loading = ref<boolean>(false)
 
   const isAuthenticated = computed(() => !!token.value)
@@ -40,8 +32,6 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = newUser
     tokenCookie.value = newToken
     userCookie.value = newUser
-    legacyTokenCookie.value = newToken
-    legacyUserCookie.value = newUser
   }
 
   const login = async (credentials: { email: string; password: string }) => {
@@ -83,8 +73,6 @@ export const useAuthStore = defineStore('auth', () => {
     user.value = null
     tokenCookie.value = null
     userCookie.value = null
-    legacyTokenCookie.value = null
-    legacyUserCookie.value = null
     navigateTo('/login')
   }
 

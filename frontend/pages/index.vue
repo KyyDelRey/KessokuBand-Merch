@@ -1,28 +1,28 @@
 <template>
   <div class="pb-16 space-y-10">
-    <!-- 1. Split Editorial Hero: Kessoku Band Debut Album & STARRY Live Merch -->
+    <!-- Crayon Case official merch archive -->
     <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Left Hero Panel (Bocchi Pink) -->
+        <!-- Cassette Blue Hero Panel -->
         <div
-          class="lg:col-span-7 nb-card bg-[#FF5D8F] p-4 sm:p-10 flex flex-col justify-between relative overflow-hidden"
-          style="color: #0D0D11;"
+          class="lg:col-span-7 nb-card bg-[#6C9CE6] p-4 sm:p-10 flex flex-col justify-between relative overflow-hidden"
+          style="color: #0F172A;"
         >
           <div class="space-y-4 z-10">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="nb-sticker bg-[#FFE600] -rotate-1" style="color: #0D0D11;">
+              <span class="nb-sticker bg-[#FDE047] -rotate-1" style="color: #0F172A;">
                 OFFICIAL BAND MERCH
               </span>
               <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">
-                SHIMOKITAZAWA STARRY
+                INDIE / ALTERNATIVE
               </span>
             </div>
 
             <h1
               class="font-display text-3xl sm:text-5xl xl:text-6xl uppercase tracking-tight leading-[0.95] [overflow-wrap:anywhere]"
-              style="color: #0D0D11;"
+              style="color: #0F172A;"
             >
-              KESSOKU//<wbr />BAND
+              CRAYON//<wbr />CASE
               <span
                 class="block border-[3px] px-2 sm:px-3 py-1 mt-2 w-fit max-w-full"
                 style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
@@ -35,23 +35,22 @@
               class="text-sm sm:text-base font-bold max-w-xl leading-relaxed border-[3px] p-4"
               style="color: var(--text-main); background-color: var(--bg-surface); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
             >
-              Debut album vinyl pressings, heavyweight STARRY stagewear, and
-              signature member guitar picks straight from Shimokitazawa's
-              basement live house.
+              Limited physical releases, graphic tees, and artwork from Crayon Case.
+              Explore the official indie / alternative merch archive and carry the music with you.
             </p>
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-6 z-10">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-6 mt-6 border-t-2 border-dashed border-[#0F172A] z-10">
             <a
               href="#band-merch-catalog"
-              class="nb-btn-yellow w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
+              class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
             >
               <span>SHOP THE DROP</span>
               <span>↓</span>
             </a>
             <NuxtLink
               to="/products"
-              class="nb-btn-white w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
+              class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
             >
               <span>FULL CATALOG</span>
               <span>→</span>
@@ -59,43 +58,43 @@
           </div>
         </div>
 
-        <!-- Right Column: STARRY Live Teaser Monitor (Ryo Cyan Accent) -->
+        <!-- Live & Visual Reel (Cassette Blue) -->
         <div
-          class="lg:col-span-5 nb-card bg-[#38BDF8] text-[#0D0D11] p-4 pt-6 sm:p-6 flex flex-col justify-between gap-4 relative"
+          class="lg:col-span-5 nb-card bg-[#6C9CE6] text-[#0F172A] p-4 pt-6 sm:p-6 flex flex-col justify-between gap-4 relative"
         >
           <span
-            class="nb-sticker bg-[#FFE600] text-[#0F0F0F] rotate-3 absolute -top-3 right-4 sm:right-6 z-10"
+            class="nb-sticker bg-[#FDA4AF] text-[#0F172A] rotate-3 absolute -top-3 right-4 sm:right-6 z-10"
           >
-            ★ STARRY LIVE TEASER
+            ★ CRAYON CASE LIVE REEL
           </span>
 
           <h2 class="font-display text-base sm:text-lg uppercase leading-tight">
-            STARRY Live Teaser Monitor
+            CRAYON CASE // LIVE & VISUAL REEL
           </h2>
 
           <div
-            class="aspect-video w-full bg-[#0D0D11] border-[3px] border-[#0F0F0F] overflow-hidden relative"
+            class="aspect-video w-full bg-[#0C1118] border-[3px] border-[#0F172A] overflow-hidden relative"
           >
             <video
               ref="teaserVideo"
-              src="/videos/kessoku-teaser.mp4"
+              src="/videos/crayon-case-reel.mp4"
               autoplay
               :muted="isMuted"
               loop
               playsinline
-              aria-label="Kessoku Band live teaser"
+              aria-label="Crayon Case live and visual reel"
               class="w-full h-full object-cover"
             />
 
             <div class="absolute inset-x-2 bottom-2 flex items-end justify-between gap-2">
               <span
-                class="min-w-0 bg-[#0D0D11]/90 text-[#F4F3EE] px-1.5 py-1 font-mono text-[8px] sm:text-[10px] leading-relaxed"
+                class="min-w-0 bg-[#0F172A]/90 text-[#F1F5F9] px-1.5 py-1 font-mono text-[8px] sm:text-[10px] leading-relaxed"
               >
-                VISUAL EDIT // @ORIELOO
+                CRAYON CASE // LIVE & VISUAL REEL
               </span>
               <button
                 type="button"
-                class="nb-btn-yellow shrink-0 px-3 py-1.5 text-xs"
+                class="nb-btn-white nb-btn-hero shrink-0 px-3 py-1.5 text-xs"
                 aria-label="Teaser sound"
                 :aria-pressed="!isMuted"
                 @click="toggleTeaserSound"
@@ -106,7 +105,7 @@
           </div>
 
           <div
-            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-[3px] border-[#0F0F0F]"
+            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-dashed border-[#0F172A]"
           >
             <div class="min-w-0">
               <span class="font-mono text-[10px] font-bold uppercase block">HEADLINER PIECE</span>
@@ -114,7 +113,7 @@
             </div>
             <NuxtLink
               to="/products"
-              class="nb-btn-yellow w-full sm:w-auto px-4 py-3 text-xs inline-flex items-center justify-center"
+              class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 py-3 text-xs inline-flex items-center justify-center"
             >
               SHOP THE DROP →
             </NuxtLink>
@@ -123,46 +122,46 @@
       </div>
     </section>
 
-    <!-- 2. Band Member Color Strip -->
+    <!-- Official merch collections -->
     <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 [&>.nb-card]:text-[#0D0D11]">
-        <div class="nb-card bg-[#FF5D8F] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 [&>.nb-card]:text-[#0F172A]">
+        <div class="nb-card bg-[#FDA4AF] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >LEAD GUITAR</span
+              >APPAREL & TEES</span
             >
-            <strong class="font-display text-sm uppercase">HITORI GOTOH</strong>
+            <strong class="font-display text-sm uppercase">GRAPHIC TEES</strong>
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">PINK</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">01 // VIEW →</span>
         </div>
-        <div class="nb-card bg-[#FFE600] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div class="nb-card bg-[#FDE047] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >DRUMS / LEADER</span
+              >MUSIC & PHYSICAL</span
             >
             <strong class="font-display text-sm uppercase"
-              >NIJIKA IJICHI</strong
+              >CASSETTE / CD</strong
             >
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">YELLOW</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">02 // VIEW →</span>
         </div>
-        <div class="nb-card bg-[#38BDF8] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div class="nb-card bg-[#7DD3FC] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >BASS GUITAR</span
+              >ACCESSORIES</span
             >
-            <strong class="font-display text-sm uppercase">RYO YAMADA</strong>
+            <strong class="font-display text-sm uppercase">KEYCHAINS</strong>
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">CYAN</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">03 // VIEW →</span>
         </div>
-        <div class="nb-card bg-[#FF4D4D] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+        <div class="nb-card bg-[#86EFAC] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >VOCALS / GUITAR</span
+              >COLLECTIBLES & PRINT</span
             >
-            <strong class="font-display text-sm uppercase">IKUYO KITA</strong>
+            <strong class="font-display text-sm uppercase">ART / STICKERS</strong>
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">RED</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">04 // VIEW →</span>
         </div>
       </div>
     </section>
@@ -179,7 +178,7 @@
         >
           <div class="flex min-w-0 items-center gap-3">
             <span
-              class="w-4 h-8 shrink-0 bg-[#FF5D8F] border-2 inline-block"
+              class="w-4 h-8 shrink-0 bg-[#6C9CE6] border-2 inline-block"
               style="border-color: var(--border-main);"
             ></span>
             <div>
@@ -189,7 +188,7 @@
                 BAND MERCH CATALOG
               </h2>
               <p class="font-mono text-[11px] font-bold" style="color: var(--text-muted);">
-                APPAREL // VINYL // PICKS // STARRY POSTERS
+                APPAREL // CASSETTE // CD // ART & ACCESSORIES
               </p>
             </div>
           </div>
@@ -202,8 +201,8 @@
               :class="[
                 'min-h-11 md:min-h-0 px-3.5 py-2 border-2 uppercase transition-all',
                 activeCategoryId === null
-                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#FFE600] hover:text-[#0D0D11]',
+                  ? 'bg-[#7DD3FC] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#6C9CE6] hover:text-[#0F172A]',
               ]"
               style="border-color: var(--border-main);"
             >
@@ -217,8 +216,8 @@
               :class="[
                 'min-h-11 md:min-h-0 px-3.5 py-2 border-2 uppercase transition-all',
                 activeCategoryId === cat.id
-                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#FFE600] hover:text-[#0D0D11]',
+                  ? 'bg-[#7DD3FC] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#6C9CE6] hover:text-[#0F172A]',
               ]"
               style="border-color: var(--border-main);"
             >
@@ -232,7 +231,7 @@
           v-if="loading"
           class="py-16 text-center font-mono text-xs font-bold uppercase"
         >
-          Loading Kessoku Band merch drops...
+          Loading Crayon Case merch drops...
         </div>
 
         <div
@@ -300,7 +299,7 @@ onMounted(async () => {
     if (prodRes?.data) products.value = prodRes.data;
     if (catRes?.data) categories.value = catRes.data;
   } catch (err) {
-    console.error("Error fetching Kessoku Band catalog", err);
+    console.error("Error fetching Crayon Case catalog", err);
   } finally {
     loading.value = false;
   }

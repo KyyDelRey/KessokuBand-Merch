@@ -40,7 +40,7 @@
             >
               <td class="p-4 font-mono font-bold">{{ u.id }}</td>
               <td class="p-4 font-bold flex items-center gap-2.5">
-                <div class="w-7 h-7 bg-[#FF5D8F] text-[#0D0D11] border-2 border-[var(--border-main)] flex items-center justify-center font-mono font-bold text-xs flex-shrink-0">
+                <div class="w-7 h-7 bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] flex items-center justify-center font-mono font-bold text-xs flex-shrink-0">
                   {{ u.name.charAt(0).toUpperCase() }}
                 </div>
                 <span>{{ u.name }}</span>
@@ -51,7 +51,7 @@
               <td class="p-4">
                 <span
                   class="nb-sticker"
-                  :class="u.role === 'admin' ? 'bg-[#FFE600] text-[#0D0D11]' : 'bg-[#38BDF8] text-[#0D0D11]'"
+                  :class="u.role === 'admin' ? 'bg-[#6C9CE6] text-[#0F172A]' : 'bg-[#7DD3FC] text-[#0F172A]'"
                 >
                   {{ u.role }}
                 </span>

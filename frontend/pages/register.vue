@@ -4,8 +4,8 @@
     <header class="bg-[var(--bg-surface)] border-b-[3px] border-[var(--border-main)] py-3.5">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-3">
         <NuxtLink to="/" class="flex items-center gap-3">
-          <div class="px-2.5 py-1.5 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-base sm:text-lg uppercase leading-none">
-            KESSOKU<span class="block sm:inline">//MERCH</span>
+          <div class="px-2.5 py-1.5 bg-[#6C9CE6] text-[#0F172A] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-base sm:text-lg uppercase leading-none">
+            CRAYON<span class="block sm:inline">//CASE</span>
           </div>
         </NuxtLink>
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -27,12 +27,12 @@
     <main class="flex-1 min-w-0 flex items-center justify-center px-4 py-8 sm:py-10">
       <div class="nb-card w-full max-w-md overflow-hidden">
         <!-- Card Accent Banner -->
-        <div class="bg-[#38BDF8] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="bg-[#7DD3FC] text-[#0F172A] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="nb-sticker bg-[#FFE600] text-[#0D0D11] mb-1">NEW FAN CLUB</span>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-1">NEW FAN CLUB</span>
             <h1 class="font-display text-2xl uppercase tracking-tight">JOIN CREW</h1>
           </div>
-          <span class="font-mono text-xs font-bold bg-[#0D0D11] text-[#38BDF8] px-2.5 py-1">
+          <span class="font-mono text-xs font-bold bg-[#0F172A] text-[#7DD3FC] px-2.5 py-1">
             FREE
           </span>
         </div>
@@ -40,7 +40,7 @@
         <div class="p-4 sm:p-8 space-y-4">
           <div
             v-if="errorMessage"
-            class="bg-[#FF4D4D] text-[#0D0D11] border-[3px] border-[var(--border-main)] p-3 text-xs font-bold"
+            class="bg-[#FDA4AF] text-[#0F172A] border-[3px] border-[var(--border-main)] p-3 text-xs font-bold"
           >
             {{ errorMessage }}
           </div>
@@ -55,7 +55,7 @@
                 v-model="name"
                 type="text"
                 required
-                placeholder="e.g. Hitori Gotoh"
+                placeholder="Your full name"
                 class="nb-input text-sm"
               />
             </div>
@@ -69,7 +69,7 @@
                 v-model="email"
                 type="email"
                 required
-                placeholder="bocchi@kessokuband.jp"
+                placeholder="crew@crayoncase.id"
                 class="nb-input text-sm"
               />
             </div>
@@ -140,7 +140,7 @@
 
           <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-main)]/35 text-center text-xs font-medium">
             Already have an account?
-            <NuxtLink to="/login" class="font-bold underline hover:text-[#FF5D8F] ml-1">
+            <NuxtLink to="/login" class="font-bold underline hover:text-[#6C9CE6] ml-1">
               SIGN IN →
             </NuxtLink>
           </div>
@@ -150,7 +150,7 @@
 
     <!-- Mini Footer -->
     <footer class="bg-[var(--bg-surface)] text-[var(--text-muted)] border-t-[3px] border-[var(--border-main)] px-4 py-4 text-center font-mono text-[11px]">
-      © 2026 <span class="text-[#FF5D8F] font-bold">KESSOKU BAND</span> / STARRY RECORDS. ALL RIGHTS RESERVED.
+      © 2026 <span class="text-[#6C9CE6] font-bold">CRAYON CASE</span>. ALL RIGHTS RESERVED.
     </footer>
   </div>
 </template>

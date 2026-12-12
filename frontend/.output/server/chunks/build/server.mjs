@@ -529,9 +529,27 @@ const routerOptions = {
   ...configRouterOptions,
   ...routerOptions0
 };
-const sensitiveMatcher = (m, p) => {
-  return [];
-};
+const sensitiveMatcher = /* @__PURE__ */ (() => {
+  const $0 = {};
+  return (m, p) => {
+    let r = [];
+    if (p.charCodeAt(p.length - 1) === 47) p = p.slice(0, -1);
+    let s = p.split("/");
+    if (s.length > 1 && s[s.length - 1] === "") {
+      s.pop();
+      p = p.slice(0, -1);
+    }
+    let l = s.length;
+    if (l > 1) {
+      if (s[1] === "api") {
+        r.push({ data: $0, params: { "_": p.slice(5) } });
+      } else if (s[1] === "uploads") {
+        r.push({ data: $0, params: { "_": p.slice(9) } });
+      }
+    }
+    return r.reverse();
+  };
+})();
 const foldedMatcher = sensitiveMatcher;
 const decodeRoutePath = function decodeRoutePath2(path) {
   if (!path.includes("%")) return path;
@@ -625,90 +643,90 @@ const _routes = [
   {
     name: "cart",
     path: "/cart",
-    component: () => import('./cart-H6AhQViG.mjs')
+    component: () => import('./cart-C8JmKzRf.mjs')
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-CQVFWmdS.mjs')
+    component: () => import('./index-C16lwWt7.mjs')
   },
   {
     name: "login",
     path: "/login",
     meta: __nuxt_page_meta$7 || {},
-    component: () => import('./login-xQoypZPG.mjs')
+    component: () => import('./login-BehxHqQ3.mjs')
   },
   {
     name: "orders",
     path: "/orders",
-    component: () => import('./orders-BvJip_Qe.mjs')
+    component: () => import('./orders-Bdlhb6hA.mjs')
   },
   {
     name: "profile",
     path: "/profile",
-    component: () => import('./profile-L0okjw6O.mjs')
+    component: () => import('./profile-BG1o4BKm.mjs')
   },
   {
     name: "checkout",
     path: "/checkout",
-    component: () => import('./checkout-CCJIvNTx.mjs')
+    component: () => import('./checkout-BtEA5joC.mjs')
   },
   {
     name: "register",
     path: "/register",
     meta: __nuxt_page_meta$6 || {},
-    component: () => import('./register-DJ2zCh30.mjs')
+    component: () => import('./register-O5loJ5c7.mjs')
   },
   {
     name: "wishlist",
     path: "/wishlist",
-    component: () => import('./wishlist-XWCOn8hv.mjs')
+    component: () => import('./wishlist-eDFOCibW.mjs')
   },
   {
     name: "admin",
     path: "/admin",
     meta: __nuxt_page_meta$5 || {},
-    component: () => import('./index-C8JcRGOu.mjs')
+    component: () => import('./index-Bz3Rwe4g.mjs')
   },
   {
     name: "products-id",
     path: "/products/:id()",
-    component: () => import('./_id_-lOAE1myG.mjs')
+    component: () => import('./_id_-CVsxzuEd.mjs')
   },
   {
     name: "products",
     path: "/products",
-    component: () => import('./index-D4Wk2FCg.mjs')
+    component: () => import('./index-ob5bpkkQ.mjs')
   },
   {
     name: "admin-user",
     path: "/admin/user",
     meta: __nuxt_page_meta$4 || {},
-    component: () => import('./index-DJKhzN-W.mjs')
+    component: () => import('./index-CBngMaaF.mjs')
   },
   {
     name: "admin-slides",
     path: "/admin/slides",
     meta: __nuxt_page_meta$3 || {},
-    component: () => import('./index-7CkOAIrp.mjs')
+    component: () => import('./index-dF0AqSBD.mjs')
   },
   {
     name: "admin-product",
     path: "/admin/product",
     meta: __nuxt_page_meta$2 || {},
-    component: () => import('./index-BEzWdEZj.mjs')
+    component: () => import('./index-C0fZA7X0.mjs')
   },
   {
     name: "admin-kategori",
     path: "/admin/kategori",
     meta: __nuxt_page_meta$1 || {},
-    component: () => import('./index-U2z7Pfiz.mjs')
+    component: () => import('./index-DPuAzdyb.mjs')
   },
   {
     name: "admin-transaksi",
     path: "/admin/transaksi",
     meta: __nuxt_page_meta || {},
-    component: () => import('./index-5IX5TxKn.mjs')
+    component: () => import('./index-v5u2WrOR.mjs')
   }
 ];
 const validate = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
@@ -1156,8 +1174,8 @@ const plugins = [
   components_plugin_z4hgvsiddfKkfXTP6M8M4zG5Cb7sGnDhcryKVM45Di4
 ];
 const layouts = {
-  admin: defineAsyncComponent(() => import('./admin-CF37IkHO.mjs').then((m) => m.default || m)),
-  default: defineAsyncComponent(() => import('./default-DsOm1KQ7.mjs').then((m) => m.default || m))
+  admin: defineAsyncComponent(() => import('./admin-CePqvGBv.mjs').then((m) => m.default || m)),
+  default: defineAsyncComponent(() => import('./default-DiGxtxkX.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({
@@ -1465,13 +1483,13 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     const getAccentBg = (type) => {
       switch (type) {
         case "success":
-          return "bg-[#FFE600]";
+          return "bg-[#86EFAC]";
         case "error":
-          return "bg-[#FF5D8F]";
+          return "bg-[#FDA4AF]";
         case "warning":
-          return "bg-[#FFE600]";
+          return "bg-[#FDE047]";
         default:
-          return "bg-[#38BDF8]";
+          return "bg-[#7DD3FC]";
       }
     };
     return (_ctx, _push, _parent, _attrs) => {
@@ -1486,7 +1504,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
         } else {
           _push(`<!---->`);
         }
-        _push(`<p class="text-xs font-medium text-[var(--text-main)] whitespace-pre-line leading-snug">${ssrInterpolate(toast.message)}</p></div><button type="button" class="flex-shrink-0 w-11 h-11 md:w-6 md:h-6 border-2 border-[var(--border-main)] bg-[var(--bg-muted)] hover:bg-[#FF5D8F] hover:text-[#0D0D11] flex items-center justify-center font-bold text-xs transition-colors" title="Tutup" aria-label="Close notification"> ✕ </button></div></div>`);
+        _push(`<p class="text-xs font-medium text-[var(--text-main)] whitespace-pre-line leading-snug">${ssrInterpolate(toast.message)}</p></div><button type="button" class="flex-shrink-0 w-11 h-11 md:w-6 md:h-6 border-2 border-[var(--border-main)] bg-[var(--bg-muted)] hover:bg-[#6C9CE6] hover:text-[#0F172A] flex items-center justify-center font-bold text-xs transition-colors" title="Tutup" aria-label="Close notification"> ✕ </button></div></div>`);
       });
       _push(`<!--]--></div>`);
     };
@@ -1500,11 +1518,9 @@ _sfc_main$3.setup = (props, ctx) => {
 };
 const useApi = () => {
   const config = /* @__PURE__ */ useRuntimeConfig();
-  const baseURL2 = config.public.apiBase || "http://localhost:8080/api";
+  const baseURL2 = config.public.apiBase || "/api";
   const getHeaders = (customHeaders = {}) => {
-    const dukaToken = useCookie("duka_token").value;
-    const shopeeToken = useCookie("shopee_token").value;
-    const token = dukaToken || shopeeToken;
+    const token = useCookie("crayon_case_token").value;
     const headers = {
       "Content-Type": "application/json",
       ...customHeaders
@@ -1515,7 +1531,10 @@ const useApi = () => {
     return headers;
   };
   const apiFetch = async (endpoint, options = {}) => {
-    const url = `${baseURL2}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
+    const path = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
+    const normalizedBase = baseURL2.replace(/\/$/, "");
+    const prefix = normalizedBase.endsWith("/api") && /^\/api(?:\/|\?|$)/.test(path) ? normalizedBase.slice(0, -4) : normalizedBase;
+    const url = `${prefix}${path}`;
     return await $fetch(url, {
       ...options,
       headers: getHeaders(options.headers || {})
@@ -1545,25 +1564,17 @@ const useApi = () => {
 };
 const useAuthStore = defineStore("auth", () => {
   const { apiFetch } = useApi();
-  const tokenCookie = useCookie("duka_token", {
+  const tokenCookie = useCookie("crayon_case_token", {
     maxAge: 60 * 60 * 24 * 7,
     // 7 hari
     sameSite: "lax"
   });
-  const userCookie = useCookie("duka_user", {
+  const userCookie = useCookie("crayon_case_user", {
     maxAge: 60 * 60 * 24 * 7,
     sameSite: "lax"
   });
-  const legacyTokenCookie = useCookie("shopee_token", {
-    maxAge: 60 * 60 * 24 * 7,
-    sameSite: "lax"
-  });
-  const legacyUserCookie = useCookie("shopee_user", {
-    maxAge: 60 * 60 * 24 * 7,
-    sameSite: "lax"
-  });
-  const token = ref(tokenCookie.value || legacyTokenCookie.value || null);
-  const user = ref(userCookie.value || legacyUserCookie.value || null);
+  const token = ref(tokenCookie.value || null);
+  const user = ref(userCookie.value || null);
   const loading = ref(false);
   const isAuthenticated = computed(() => !!token.value);
   const isAdmin = computed(() => user.value?.role === "admin");
@@ -1572,8 +1583,6 @@ const useAuthStore = defineStore("auth", () => {
     user.value = newUser;
     tokenCookie.value = newToken;
     userCookie.value = newUser;
-    legacyTokenCookie.value = newToken;
-    legacyUserCookie.value = newUser;
   };
   const login = async (credentials) => {
     loading.value = true;
@@ -1612,8 +1621,6 @@ const useAuthStore = defineStore("auth", () => {
     user.value = null;
     tokenCookie.value = null;
     userCookie.value = null;
-    legacyTokenCookie.value = null;
-    legacyUserCookie.value = null;
     navigateTo("/login");
   };
   const fetchMe = async () => {
@@ -1735,7 +1742,7 @@ const useCartStore = defineStore("cart", () => {
   };
 });
 const useTheme = () => {
-  const theme = useState("kessoku-theme", () => "dark");
+  const theme = useState("crayon-case-theme", () => "dark");
   const isDark = computed(() => theme.value === "dark");
   const applyTheme = (mode) => {
     theme.value = mode;

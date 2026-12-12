@@ -8,6 +8,7 @@ type Category struct {
 	Slug        string    `gorm:"size:120;uniqueIndex;not null" json:"slug"`
 	IconURL     string    `gorm:"type:text" json:"icon_url"`
 	Description string    `gorm:"type:text" json:"description"`
+	Archived    bool      `gorm:"default:false;index" json:"-"`
 	Products    []Product `gorm:"foreignKey:CategoryID" json:"products,omitempty"`
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`

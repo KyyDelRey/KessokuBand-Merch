@@ -1,10 +1,10 @@
-const THEME_KEY = "kessoku-theme";
+const THEME_KEY = "crayon-case-theme";
 
 export type ThemeMode = "dark" | "light";
 
 export const useTheme = () => {
-  // Dark is the default: STARRY live-house night mode.
-  const theme = useState<ThemeMode>("kessoku-theme", () => "dark");
+  // Dark is the default for the Crayon Case merch archive.
+  const theme = useState<ThemeMode>("crayon-case-theme", () => "dark");
 
   const isDark = computed(() => theme.value === "dark");
 

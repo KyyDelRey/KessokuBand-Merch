@@ -3,34 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #F4F3EE;
+  --bg-canvas: #F6F4EC;
   --bg-surface: #FFFFFF;
-  --bg-muted: #E8E6DF;
-  --text-main: #0F0F0F;
-  --text-muted: #52525B;
-  --border-main: #0F0F0F;
-  --shadow-card: #0F0F0F;
-  --shadow-hover: #FF5D8F;
-  --shadow-btn: #0F0F0F;
-  --dot-color: #0F0F0F;
-  --border-soft: rgba(15, 15, 15, 0.28);
+  --bg-muted: #ECE9DF;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --border-main: #0F172A;
+  --shadow-color: #0F172A;
+  --shadow-card: var(--shadow-color);
+  --shadow-hover: #6C9CE6;
+  --shadow-btn: var(--shadow-color);
+  --button-border: var(--border-main);
+  --dot-color: #CBD5E1;
+  --border-soft: rgba(15, 23, 42, 0.28);
   --card-shadow-size: 4px;
   --card-hover-shadow-size: 6px;
-  --button-shadow-size: 4px;
+  --button-shadow-size: 3px;
 }
 
-html.dark {
-  --bg-canvas: #0D0D11;
-  --bg-surface: #16161D;
-  --bg-muted: #22222C;
-  --text-main: #F4F3EE;
-  --text-muted: #A1A1AA;
-  --border-main: #F4F3EE;
-  --shadow-card: #F4F3EE;
-  --shadow-hover: #FF5D8F;
-  --shadow-btn: #F4F3EE;
-  --dot-color: #2A2A35;
-  --border-soft: rgba(244, 243, 238, 0.28);
+html.dark,
+[data-theme="dark"] {
+  --bg-canvas: #0C1118;
+  --bg-surface: #141C27;
+  --bg-muted: #1D2838;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --border-main: #E2E8F0;
+  --shadow-color: #6C9CE6;
+  --shadow-card: var(--shadow-color);
+  --shadow-hover: #6C9CE6;
+  --shadow-btn: var(--shadow-color);
+  --button-border: var(--border-main);
+  --dot-color: #1D2838;
+  --border-soft: rgba(226, 232, 240, 0.28);
 }
 
 @layer base {
@@ -58,8 +63,8 @@ html.dark {
   }
 
   ::selection {
-    background-color: #FFE600;
-    color: #0D0D11;
+    background-color: #7DD3FC;
+    color: #0F172A;
   }
 }
 
@@ -87,47 +92,37 @@ html.dark {
     box-shadow: var(--card-hover-shadow-size) var(--card-hover-shadow-size) 0 var(--shadow-hover);
   }
 
-  .nb-btn-yellow {
-    @apply bg-[#FFE600] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
-    color: #0D0D11;
-    border-color: var(--border-main);
-    box-shadow: var(--button-shadow-size) var(--button-shadow-size) 0 var(--shadow-btn);
-  }
-
-  .nb-btn-yellow:hover {
-    background-color: #FFD000;
-  }
-
-  .nb-btn-yellow:active {
-    transform: translate(var(--button-shadow-size), var(--button-shadow-size));
-    box-shadow: none;
-  }
-
+  .nb-btn-primary,
+  .nb-btn-yellow,
   .nb-btn-pink {
-    @apply bg-[#FF5D8F] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
-    color: #0D0D11;
+    @apply bg-[#6C9CE6] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    color: #0F172A;
     border-color: var(--border-main);
     box-shadow: var(--button-shadow-size) var(--button-shadow-size) 0 var(--shadow-btn);
   }
 
+  .nb-btn-primary:hover,
+  .nb-btn-yellow:hover,
   .nb-btn-pink:hover {
-    background-color: #FF427B;
+    background-color: #5889D6;
   }
 
+  .nb-btn-primary:active,
+  .nb-btn-yellow:active,
   .nb-btn-pink:active {
     transform: translate(var(--button-shadow-size), var(--button-shadow-size));
     box-shadow: none;
   }
 
   .nb-btn-cyan {
-    @apply bg-[#38BDF8] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
-    color: #0D0D11;
+    @apply bg-[#7DD3FC] border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
+    color: #0F172A;
     border-color: var(--border-main);
     box-shadow: var(--button-shadow-size) var(--button-shadow-size) 0 var(--shadow-btn);
   }
 
   .nb-btn-cyan:hover {
-    background-color: #1FB2F6;
+    background-color: #7DD3FC;
   }
 
   .nb-btn-cyan:active {
@@ -136,6 +131,7 @@ html.dark {
   }
 
   .nb-btn-white {
+    /* Neutral actions follow the current theme. */
     background-color: var(--bg-surface);
     color: var(--text-main);
     @apply border-[3px] rounded-none font-bold uppercase tracking-wider transition-all duration-100 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0;
@@ -150,6 +146,32 @@ html.dark {
   .nb-btn-white:active {
     transform: translate(var(--button-shadow-size), var(--button-shadow-size));
     box-shadow: none;
+  }
+
+  .nb-btn,
+  .nb-btn-primary,
+  .nb-btn-yellow,
+  .nb-btn-pink,
+  .nb-btn-cyan,
+  .nb-btn-white,
+  .nb-btn-danger,
+  .nb-btn-hero {
+    border: 2.5px solid var(--border-main);
+    box-shadow: 3px 3px 0px var(--shadow-color);
+  }
+
+  .nb-btn-hero {
+    --button-border: #0F172A;
+    --border-main: #0F172A;
+    --shadow-color: #0F172A;
+    --shadow-btn: #0F172A;
+    --button-shadow-size: 3px;
+    background-color: #FFFFFF;
+    color: #0F172A;
+  }
+
+  .nb-btn-hero:hover {
+    background-color: #FDE047;
   }
 
   .nb-input {
@@ -167,19 +189,38 @@ html.dark {
   }
 
   .nb-input:focus {
-    background-color: color-mix(in srgb, #FFE600 15%, var(--bg-surface));
+    background-color: color-mix(in srgb, #6C9CE6 15%, var(--bg-surface));
     box-shadow: 3px 3px 0px var(--shadow-btn);
   }
 
   .nb-sticker {
     @apply inline-block border-2 rounded-none font-mono text-[11px] font-bold uppercase px-2.5 py-0.5;
     border-color: var(--border-main);
-    color: #0D0D11;
+    background-color: #FDE047;
+    color: #0F172A;
     box-shadow: 2px 2px 0px var(--shadow-btn);
   }
 
   .nb-divider {
     border-color: var(--border-soft);
+  }
+
+  .nb-btn-danger {
+    @apply nb-btn-primary;
+    background-color: #FDA4AF;
+    color: #0F172A;
+    border-width: 2.5px;
+    border-style: solid;
+    border-color: var(--border-main);
+  }
+
+  .nb-btn-danger:hover {
+    background-color: #FB8F9D;
+  }
+
+  .nb-btn-danger:active {
+    transform: translate(var(--button-shadow-size), var(--button-shadow-size));
+    box-shadow: none;
   }
 
   .nb-table-scroll {
@@ -201,10 +242,13 @@ html.dark {
 
   @media (max-width: 767px) {
     .nb-btn,
+    .nb-btn-primary,
+    .nb-btn-danger,
     .nb-btn-yellow,
     .nb-btn-pink,
     .nb-btn-cyan,
     .nb-btn-white,
+    .nb-btn-hero,
     .nb-input {
       min-height: 44px;
     }
@@ -212,12 +256,7 @@ html.dark {
 
   @media (max-width: 640px) {
     .nb-card,
-    .nb-card-hover,
-    .nb-btn,
-    .nb-btn-yellow,
-    .nb-btn-pink,
-    .nb-btn-cyan,
-    .nb-btn-white {
+    .nb-card-hover {
       border-width: 2px;
     }
   }
@@ -227,7 +266,6 @@ html.dark {
   :root {
     --card-shadow-size: 3px;
     --card-hover-shadow-size: 4px;
-    --button-shadow-size: 2px;
   }
 }
 
@@ -278,7 +316,7 @@ html.dark {
   background: var(--border-main);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF5D8F;
+  background: #6C9CE6;
 }
 
 .scrollbar-none::-webkit-scrollbar,

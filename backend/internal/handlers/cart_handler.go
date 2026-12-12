@@ -63,7 +63,7 @@ func (h *CartHandler) AddToCart(c *gin.Context) {
 
 	// Cek apakah produk valid & stok cukup
 	var product models.Product
-	if err := database.DB.First(&product, input.ProductID).Error; err != nil {
+	if err := database.DB.Where("archived = ?", false).First(&product, input.ProductID).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Produk tidak ditemukan"})
 		return
 	}

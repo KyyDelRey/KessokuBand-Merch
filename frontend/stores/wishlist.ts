@@ -19,7 +19,7 @@ export interface WishlistProduct {
 export const useWishlistStore = defineStore('wishlist', () => {
   const { showToast } = useToast()
 
-  const cookieWishlist = useCookie<WishlistProduct[]>('duka_wishlist', {
+  const cookieWishlist = useCookie<WishlistProduct[]>('crayon_case_wishlist', {
     default: () => [],
     maxAge: 60 * 60 * 24 * 30, // 30 days
     sameSite: 'lax'

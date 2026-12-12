@@ -4,7 +4,7 @@
       <!-- Section Header with Countdown Timer -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-5 border-b-[3px] border-[var(--border-main)] gap-4">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="nb-sticker bg-[#FF5D8F] text-[#0D0D11] -rotate-2">FLASH DROP</span>
+          <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] -rotate-2">FLASH DROP</span>
           <h2 class="font-display text-lg sm:text-xl text-[var(--text-main)] tracking-tight uppercase">
             Limited Time Deals
           </h2>
@@ -31,7 +31,7 @@
               <span class="block text-[9px] uppercase">M</span>
             </div>
             <span class="font-bold text-[var(--text-main)]">:</span>
-            <div class="bg-[#FF5D8F] text-[#0D0D11] border-2 border-[var(--border-main)] px-2.5 py-1 text-center min-w-[38px]">
+            <div class="bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] px-2.5 py-1 text-center min-w-[38px]">
               <span class="block leading-none text-sm">{{ seconds }}</span>
               <span class="block text-[9px] uppercase">S</span>
             </div>

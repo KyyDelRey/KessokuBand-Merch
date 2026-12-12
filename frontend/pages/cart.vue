@@ -4,13 +4,13 @@
     <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-6" style="color: var(--text-main);">
       <NuxtLink
         to="/"
-        class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         HOME
       </NuxtLink>
       <span>/</span>
-      <span class="bg-[#FFE600] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
+      <span class="bg-[#6C9CE6] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
         SHOPPING BAG
       </span>
     </nav>
@@ -20,10 +20,10 @@
       v-if="!authStore.isAuthenticated"
       class="nb-card p-6 sm:p-12 text-center space-y-4"
     >
-      <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">AUTH REQUIRED</span>
+      <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">AUTH REQUIRED</span>
       <h1 class="font-display text-2xl uppercase">Sign In To View Your Bag</h1>
       <p class="text-xs text-neutral-600 max-w-sm mx-auto">
-        Log in to your Kessoku Band Fan Club account to manage your saved merch
+        Log in to your Crayon Case Crew account to manage your saved merch
         items and checkout.
       </p>
       <NuxtLink
@@ -40,7 +40,7 @@
       class="nb-card p-6 sm:p-12 text-center space-y-4"
     >
       <div
-        class="w-16 h-16 bg-[#FFE600] border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] flex items-center justify-center mx-auto"
+        class="w-16 h-16 bg-[#6C9CE6] border-[3px] border-[#0F172A] shadow-[4px_4px_0px_#0F172A] flex items-center justify-center mx-auto"
       >
         <svg
           class="w-8 h-8 stroke-[2.5]"
@@ -57,7 +57,7 @@
       </div>
       <h1 class="font-display text-2xl uppercase">Your Bag Is Empty</h1>
       <p class="text-xs text-neutral-600 max-w-sm mx-auto">
-        Looks like you haven't copped any Kessoku Band merch drops yet!
+        Looks like you haven't copped any Crayon Case merch drops yet!
       </p>
       <NuxtLink
         to="/products"
@@ -76,7 +76,7 @@
           </h1>
           <NuxtLink
             to="/products"
-            class="font-mono text-xs font-bold underline hover:text-[#FF5D8F]"
+            class="font-mono text-xs font-bold underline hover:text-[#6C9CE6]"
           >
             + ADD MORE MERCH
           </NuxtLink>
@@ -100,14 +100,14 @@
                 @error="
                   (e: any) =>
                     (e.target.src =
-                      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+                      '/images/merch/blackshirt-front.jpg')
                 "
               />
             </NuxtLink>
             <div class="min-w-0 space-y-1">
               <span
-                class="inline-block bg-[#38BDF8] border font-mono text-[10px] font-bold uppercase px-1.5 py-0.5"
-                style="color: #0D0D11; border-color: var(--border-main);"
+                class="inline-block bg-[#7DD3FC] border font-mono text-[10px] font-bold uppercase px-1.5 py-0.5"
+                style="color: #0F172A; border-color: var(--border-main);"
               >
                 {{ item.product.category?.name || "MERCH" }}
               </span>
@@ -119,7 +119,7 @@
                 {{ item.product.name }}
               </NuxtLink>
               <div class="font-mono text-xs text-neutral-600">
-                SKU: KB-{{ String(item.product.id).padStart(3, "0") }} •
+                SKU: CC-{{ String(item.product.id).padStart(3, "0") }} •
                 {{
                   formatRupiah(
                     item.product.discount_price > 0
@@ -141,7 +141,7 @@
                 @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
                 :disabled="item.quantity <= 1"
                 aria-label="Decrease quantity"
-                class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#6C9CE6] border-r-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
                 style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
                 -
@@ -154,7 +154,7 @@
                 @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
                 :disabled="item.quantity >= item.product.stock"
                 aria-label="Increase quantity"
-                class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#6C9CE6] border-l-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
                 style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
                 +
@@ -176,7 +176,7 @@
             <button
               type="button"
               @click="cartStore.removeItem(item.id)"
-              class="w-11 h-11 md:w-9 md:h-9 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
+              class="w-11 h-11 md:w-9 md:h-9 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
               title="Remove Item"
               aria-label="Remove item"
             >
@@ -193,7 +193,7 @@
           style="border-color: var(--border-main);"
         >
           <h2 class="font-display text-base uppercase" style="color: var(--text-main);">ORDER MANIFEST</h2>
-          <span class="nb-sticker bg-[#FF5D8F]" style="color: #0D0D11;">STARRY</span>
+          <span class="nb-sticker bg-[#6C9CE6]" style="color: #0F172A;">CRAYON CASE</span>
         </div>
 
         <div
@@ -210,13 +210,13 @@
           </div>
           <div class="flex flex-wrap justify-between gap-2">
             <span style="color: var(--text-muted);">BONUS</span>
-            <span class="font-bold" style="color: var(--text-main);">CABLE-TIE WRISTBAND</span>
+            <span class="font-bold" style="color: var(--text-main);">OFFICIAL MERCH DROP</span>
           </div>
         </div>
 
         <div
-          class="bg-[#FFE600] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
-          style="color: #0D0D11; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
+          class="bg-[#6C9CE6] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
+          style="color: #0F172A; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
         >
           <span class="font-display text-xs uppercase">EST. SUBTOTAL</span>
           <span class="font-mono text-xl font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>

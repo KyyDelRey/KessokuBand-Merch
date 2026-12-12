@@ -23,11 +23,11 @@
           class="nb-input py-2 text-xs font-mono font-bold uppercase w-auto"
         >
           <option value="all">ALL STATUS</option>
-          <option value="pending">PENDING</option>
-          <option value="processing">PROCESSING</option>
-          <option value="shipped">SHIPPED</option>
-          <option value="completed">COMPLETED</option>
-          <option value="cancelled">CANCELLED</option>
+          <option value="pending" class="bg-[#FDE047] text-[#0F172A]">PENDING</option>
+          <option value="processing" class="bg-[#7DD3FC] text-[#0F172A]">PROCESSING</option>
+          <option value="shipped" class="bg-[#6C9CE6] text-[#0F172A]">SHIPPED</option>
+          <option value="completed" class="bg-[#86EFAC] text-[#0F172A]">COMPLETED</option>
+          <option value="cancelled" class="bg-[#FDA4AF] text-[#0F172A]">CANCELLED</option>
         </select>
       </div>
     </div>
@@ -102,7 +102,7 @@
     <!-- Modal Update Status -->
     <div
       v-if="statusModalOpen && activeTransaction"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0F172A]/75 z-[80] flex items-center justify-center p-4"
       @click.self="statusModalOpen = false"
     >
       <div class="nb-card nb-modal-panel max-w-md w-full p-4 sm:p-6 space-y-4 text-xs">
@@ -114,7 +114,7 @@
           <button
             type="button"
             @click="statusModalOpen = false"
-            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] font-bold"
             aria-label="Close status form"
           >
             ✕
@@ -125,12 +125,12 @@
           <label for="order-status-select" class="block font-mono font-bold uppercase mb-1.5">
             Select Status
           </label>
-          <select id="order-status-select" v-model="newStatus" class="nb-input font-mono font-bold uppercase text-xs" style="background-color: var(--bg-surface); color: var(--text-main);">
-            <option value="pending" style="background-color: var(--bg-surface); color: var(--text-main);">pending</option>
-            <option value="processing" style="background-color: var(--bg-surface); color: var(--text-main);">processing</option>
-            <option value="shipped" style="background-color: var(--bg-surface); color: var(--text-main);">shipped</option>
-            <option value="completed" style="background-color: var(--bg-surface); color: var(--text-main);">completed</option>
-            <option value="cancelled" style="background-color: var(--bg-surface); color: var(--text-main);">cancelled</option>
+          <select id="order-status-select" v-model="newStatus" class="w-full min-h-11 border-[3px] border-[var(--border-main)] px-3.5 py-2.5 font-mono font-bold uppercase text-xs" :class="getStatusBadgeClass(newStatus)">
+            <option value="pending" class="bg-[#FDE047] text-[#0F172A]">pending</option>
+            <option value="processing" class="bg-[#7DD3FC] text-[#0F172A]">processing</option>
+            <option value="shipped" class="bg-[#6C9CE6] text-[#0F172A]">shipped</option>
+            <option value="completed" class="bg-[#86EFAC] text-[#0F172A]">completed</option>
+            <option value="cancelled" class="bg-[#FDA4AF] text-[#0F172A]">cancelled</option>
           </select>
         </div>
 
@@ -148,7 +148,7 @@
     <!-- Modal Detail Transaksi -->
     <div
       v-if="detailModalOpen && activeTransaction"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0F172A]/75 z-[80] flex items-center justify-center p-4"
       @click.self="detailModalOpen = false"
     >
       <div class="nb-card nb-modal-panel max-w-xl w-full p-4 sm:p-6 space-y-4 text-xs">
@@ -160,7 +160,7 @@
           <button
             type="button"
             @click="detailModalOpen = false"
-            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] font-bold"
             aria-label="Close order details"
           >
             ✕
@@ -191,7 +191,7 @@
           </div>
         </div>
 
-        <div class="bg-[#FFE600] text-[#0D0D11] border-[3px] border-[var(--border-main)] p-3 flex flex-wrap justify-between gap-2 font-mono font-bold text-sm">
+        <div class="bg-[#6C9CE6] text-[#0F172A] border-[3px] border-[var(--border-main)] p-3 flex flex-wrap justify-between gap-2 font-mono font-bold text-sm">
           <span>GRAND TOTAL</span>
           <span>{{ formatRupiah(activeTransaction.grand_total) }}</span>
         </div>
@@ -229,15 +229,15 @@ const newStatus = ref("pending");
 const getStatusBadgeClass = (status: string) => {
   switch (status) {
     case "pending":
-      return "bg-[#FFE600] text-[#0F0F0F]";
+      return "bg-[#FDE047] text-[#0F172A]";
     case "processing":
-      return "bg-[#FF5D8F] text-[#0F0F0F]";
+      return "bg-[#7DD3FC] text-[#0F172A]";
     case "shipped":
-      return "bg-[#38BDF8] text-[#0F0F0F]";
+      return "bg-[#6C9CE6] text-[#0F172A]";
     case "completed":
-      return "bg-[#4ADE80] text-[#0F0F0F]";
+      return "bg-[#86EFAC] text-[#0F172A]";
     case "cancelled":
-      return "bg-[#FF4D4D] text-[#0F0F0F]";
+      return "bg-[#FDA4AF] text-[#0F172A]";
     default:
       return "bg-[var(--bg-surface)] text-[var(--text-main)]";
   }

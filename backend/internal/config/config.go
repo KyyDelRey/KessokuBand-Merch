@@ -27,7 +27,7 @@ func LoadConfig() *Config {
 	dbHost := getEnv("DB_HOST", "127.0.0.1")
 	dbPort := getEnv("DB_PORT", "3306")
 	dbName := getEnv("DB_NAME", "ecommerce_db")
-	jwtSecret := getEnv("JWT_SECRET", "shopee_perkuliahan_secret_key_2026_go_gin")
+	jwtSecret := getEnv("JWT_SECRET", "crayon_case_merch_secret_key_2026_go_gin")
 	frontendURL := getEnv("FRONTEND_URL", "http://localhost:3000")
 
 	return &Config{

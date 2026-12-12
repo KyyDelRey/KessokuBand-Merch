@@ -31,7 +31,7 @@
               <td class="p-4 font-mono font-bold">{{ cat.id }}</td>
               <td class="p-4">
                 <img
-                  :src="cat.icon_url || 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=200'"
+                  :src="cat.icon_url || '/images/merch/blackshirt-front.jpg'"
                   :alt="cat.name"
                   class="w-10 h-10 object-cover border-2 border-[var(--border-main)] bg-[var(--bg-muted)]"
                 />
@@ -45,7 +45,7 @@
                 <button type="button" @click="openEditModal(cat)" class="nb-btn-cyan px-3 py-1.5 text-[11px]">
                   EDIT
                 </button>
-                <button type="button" @click="deleteCategory(cat.id)" class="nb-btn-pink px-3 py-1.5 text-[11px]">
+                <button type="button" @click="deleteCategory(cat.id)" class="nb-btn-danger px-3 py-1.5 text-[11px]">
                   DEL
                 </button>
               </td>
@@ -64,7 +64,7 @@
     <!-- Modal Create / Edit Category -->
     <div
       v-if="modalOpen"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0F172A]/75 z-[80] flex items-center justify-center p-4"
       @click.self="modalOpen = false"
     >
       <div class="nb-card nb-modal-panel max-w-md w-full p-4 sm:p-6 space-y-4 text-xs">
@@ -75,7 +75,7 @@
           <button
             type="button"
             @click="modalOpen = false"
-            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] font-bold"
             aria-label="Close category form"
           >
             ✕
@@ -95,7 +95,7 @@
 
           <div>
             <label class="block font-mono font-bold uppercase mb-1">Icon URL</label>
-            <input v-model="formData.icon_url" type="url" placeholder="https://images.unsplash.com/..." class="nb-input py-2 text-xs" />
+            <input v-model="formData.icon_url" type="text" placeholder="/images/merch/blackshirt-front.jpg" class="nb-input py-2 text-xs" />
           </div>
 
           <div>

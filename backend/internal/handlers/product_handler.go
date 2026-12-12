@@ -19,7 +19,7 @@ func NewProductHandler() *ProductHandler {
 // GetProducts untuk publik dengan filter pencarian, kategori, flash sale, dan sorting
 func (h *ProductHandler) GetProducts(c *gin.Context) {
 	var products []models.Product
-	query := database.DB.Preload("Category")
+	query := database.DB.Preload("Category").Where("archived = ?", false)
 
 	// Filter Kategori
 	if categoryID := c.Query("category_id"); categoryID != "" {
@@ -73,7 +73,7 @@ func (h *ProductHandler) GetProductDetail(c *gin.Context) {
 	id := c.Param("id")
 	var product models.Product
 
-	if err := database.DB.Preload("Category").First(&product, id).Error; err != nil {
+	if err := database.DB.Preload("Category").Where("archived = ?", false).First(&product, id).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Produk tidak ditemukan"})
 		return
 	}
@@ -82,15 +82,16 @@ func (h *ProductHandler) GetProductDetail(c *gin.Context) {
 }
 
 type ProductInput struct {
-	CategoryID    uint    `json:"category_id" binding:"required"`
-	Name          string  `json:"name" binding:"required"`
-	Slug          string  `json:"slug"`
-	Description   string  `json:"description"`
-	Price         float64 `json:"price" binding:"required"`
-	DiscountPrice float64 `json:"discount_price"`
-	Stock         int     `json:"stock"`
-	ImageURL      string  `json:"image_url" binding:"required"`
-	IsFlashSale   bool    `json:"is_flash_sale"`
+	CategoryID    uint     `json:"category_id" binding:"required"`
+	Name          string   `json:"name" binding:"required"`
+	Slug          string   `json:"slug"`
+	Description   string   `json:"description"`
+	Price         float64  `json:"price" binding:"required"`
+	DiscountPrice float64  `json:"discount_price"`
+	Stock         int      `json:"stock"`
+	ImageURL      string   `json:"image_url" binding:"required"`
+	Images        []string `json:"images"`
+	IsFlashSale   bool     `json:"is_flash_sale"`
 }
 
 // AdminCreateProduct menambahkan produk baru oleh admin
@@ -115,6 +116,7 @@ func (h *ProductHandler) AdminCreateProduct(c *gin.Context) {
 		DiscountPrice: input.DiscountPrice,
 		Stock:         input.Stock,
 		ImageURL:      input.ImageURL,
+		Images:        input.Images,
 		IsFlashSale:   input.IsFlashSale,
 		Rating:        5.0,
 		SoldCount:     0,
@@ -159,6 +161,9 @@ func (h *ProductHandler) AdminUpdateProduct(c *gin.Context) {
 	product.DiscountPrice = input.DiscountPrice
 	product.Stock = input.Stock
 	product.ImageURL = input.ImageURL
+	if input.Images != nil {
+		product.Images = input.Images
+	}
 	product.IsFlashSale = input.IsFlashSale
 
 	if err := database.DB.Save(&product).Error; err != nil {

@@ -3,9 +3,7 @@ export const useApi = () => {
   const baseURL = config.public.apiBase || '/api'
 
   const getHeaders = (customHeaders: Record<string, string> = {}) => {
-    const dukaToken = useCookie<string | null>('duka_token').value
-    const shopeeToken = useCookie<string | null>('shopee_token').value
-    const token = dukaToken || shopeeToken
+    const token = useCookie<string | null>('crayon_case_token').value
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
       ...customHeaders
@@ -19,7 +17,7 @@ export const useApi = () => {
   const apiFetch = async <T>(endpoint: string, options: any = {}): Promise<T> => {
     const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
     const normalizedBase = baseURL.replace(/\/$/, '')
-    const prefix = normalizedBase.endsWith('/api') && path.startsWith('/api')
+    const prefix = normalizedBase.endsWith('/api') && /^\/api(?:\/|\?|$)/.test(path)
       ? normalizedBase.slice(0, -4)
       : normalizedBase
     const url = `${prefix}${path}`

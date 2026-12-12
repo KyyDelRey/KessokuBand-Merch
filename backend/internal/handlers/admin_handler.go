@@ -23,7 +23,7 @@ func (h *AdminHandler) GetDashboardStats(c *gin.Context) {
 	var totalRevenue float64
 
 	database.DB.Model(&models.User{}).Count(&totalUsers)
-	database.DB.Model(&models.Product{}).Count(&totalProducts)
+	database.DB.Model(&models.Product{}).Where("archived = ?", false).Count(&totalProducts)
 	database.DB.Model(&models.Transaction{}).Count(&totalTransactions)
 
 	// Hitung total pendapatan dari transaksi yang tidak dibatalkan

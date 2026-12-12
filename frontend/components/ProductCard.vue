@@ -7,19 +7,19 @@
     <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-2.5 z-10 [&>.nb-sticker]:max-w-full [&>.nb-sticker]:px-1 sm:[&>.nb-sticker]:px-2.5 [&>.nb-sticker]:text-[9px] sm:[&>.nb-sticker]:text-[11px]">
       <span
         v-if="isOutOfStock"
-        class="nb-sticker bg-[#FF4D4D] -rotate-2"
-        style="color: #0D0D11;"
+        class="nb-sticker bg-[#FDA4AF] -rotate-2"
+        style="color: #0F172A;"
       >
         SOLD OUT
       </span>
       <span
         v-else-if="discountPercent > 0"
-        class="nb-sticker bg-[#FF4D4D] -rotate-2"
-        style="color: #0D0D11;"
+        class="nb-sticker bg-[#FDA4AF] -rotate-2"
+        style="color: #0F172A;"
       >
         -{{ discountPercent }}%
       </span>
-      <span v-else class="nb-sticker bg-[#FF5D8F] -rotate-1" style="color: #0D0D11;">
+      <span v-else class="nb-sticker bg-[#FDE047] -rotate-1" style="color: #0F172A;">
         LIMITED DROP
       </span>
 
@@ -28,14 +28,14 @@
         type="button"
         @click.stop="toggleWishlist"
         class="w-11 h-11 md:w-8 md:h-8 shrink-0 flex items-center justify-center border-2 shadow-[2px_2px_0px_var(--shadow-btn)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
-        :class="isWishlisted ? 'bg-[#FF5D8F]' : ''"
-        :style="isWishlisted ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
+        :class="isWishlisted ? 'bg-[#6C9CE6]' : ''"
+        :style="isWishlisted ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
         :title="isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'"
         :aria-label="isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'"
       >
         <svg
           class="w-4 h-4"
-          :class="isWishlisted ? 'fill-[#0D0D11]' : 'fill-none stroke-current'"
+          :class="isWishlisted ? 'fill-[#0F172A]' : 'fill-none stroke-current'"
           viewBox="0 0 24 24"
           stroke-width="2.5"
         >
@@ -62,15 +62,15 @@
         @error="
           (e: any) =>
             (e.target.src =
-              'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+              '/images/merch/blackshirt-front.jpg')
         "
       />
 
-      <!-- Low Stock Badge (Kita Red) -->
+      <!-- Low Stock Badge (Coral) -->
       <span
         v-if="!isOutOfStock && product.stock <= 10"
-        class="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 max-w-[calc(100%-0.5rem)] bg-[#FF4D4D] border-2 font-mono text-[9px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 uppercase"
-        style="color: #0D0D11; border-color: var(--border-main);"
+        class="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 max-w-[calc(100%-0.5rem)] bg-[#FDA4AF] border-2 font-mono text-[9px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 uppercase"
+        style="color: #0F172A; border-color: var(--border-main);"
       >
         LOW STOCK: {{ product.stock }}
       </span>
@@ -80,8 +80,8 @@
     <div class="flex-1 flex flex-col justify-between">
       <div>
         <div
-          class="inline-block max-w-full break-words bg-[#38BDF8] border-2 font-mono text-[9px] sm:text-[10px] font-bold uppercase px-1.5 py-0.5 mb-1.5"
-          style="color: #0D0D11; border-color: var(--border-main);"
+          class="inline-block max-w-full break-words bg-[#7DD3FC] border-2 font-mono text-[9px] sm:text-[10px] font-bold uppercase px-1.5 py-0.5 mb-1.5"
+          style="color: #0F172A; border-color: var(--border-main);"
         >
           {{ product.category?.name || "MERCH" }}
         </div>
@@ -99,7 +99,7 @@
           class="flex flex-wrap items-center justify-between gap-1 mb-1.5 font-mono text-[9px] sm:text-[10px] font-bold"
           style="color: var(--text-muted);"
         >
-          <span>SKU: KB-{{ String(product.id).padStart(3, "0") }}</span>
+          <span>SKU: CC-{{ String(product.id).padStart(3, "0") }}</span>
           <span>{{ product.sold_count || 0 }} SOLD</span>
         </div>
 
@@ -120,13 +120,13 @@
           </span>
         </div>
 
-        <!-- + BAG Action Button (Nijika Yellow) -->
+        <!-- + BAG Action Button (Yellow) -->
         <button
           type="button"
           @click.stop="quickAddToCart"
           :disabled="isOutOfStock"
           class="w-full min-h-11 md:min-h-0 mt-3 py-2 px-3 text-xs flex items-center justify-center gap-1.5 border-2 sm:border-[3px]"
-          :class="isOutOfStock ? 'cursor-not-allowed' : 'nb-btn-yellow hover:bg-[#FF5D8F]'"
+          :class="isOutOfStock ? 'cursor-not-allowed' : 'nb-btn-yellow hover:bg-[#6C9CE6]'"
           :style="isOutOfStock ? 'background-color: var(--bg-muted); color: var(--text-muted); border-color: var(--border-main); font-weight: 700; text-transform: uppercase;' : ''"
         >
           <span>{{ isOutOfStock ? "SOLD OUT" : "+ BAG" }}</span>
@@ -153,6 +153,7 @@ export interface ProductItem {
   discount_price: number;
   stock: number;
   image_url: string;
+  images?: string[];
   sold_count: number;
   rating: number;
   is_flash_sale: boolean;

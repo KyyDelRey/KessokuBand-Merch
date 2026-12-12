@@ -5,13 +5,13 @@
         <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-2" style="color: var(--text-main);">
           <NuxtLink
             to="/"
-            class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] hover:text-[#0D0D11] transition-colors"
+            class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors"
             style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
           >
             HOME
           </NuxtLink>
           <span>/</span>
-          <span class="bg-[#38BDF8] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
+          <span class="bg-[#7DD3FC] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
             ORDER MANIFEST
           </span>
         </nav>
@@ -34,8 +34,8 @@
         :class="[
           'min-h-11 md:min-h-0 px-4 py-2 border-[3px] font-bold text-xs uppercase transition-all whitespace-nowrap',
           activeTab === tab.value
-            ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
-            : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FFE600] hover:text-[#0D0D11]',
+            ? 'bg-[#7DD3FC] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
+            : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#6C9CE6] hover:text-[#0F172A]',
         ]"
         style="border-color: var(--border-main);"
       >
@@ -56,10 +56,10 @@
       v-else-if="orders.length === 0"
       class="nb-card p-6 sm:p-14 text-center space-y-4"
     >
-      <span class="nb-sticker bg-[#FFE600]">EMPTY MANIFEST</span>
+      <span class="nb-sticker bg-[#6C9CE6]">EMPTY MANIFEST</span>
       <h2 class="font-display text-xl uppercase">No Orders Found</h2>
       <p class="text-xs text-[var(--text-muted)]">
-        Orders you place will appear here as trackable STARRY dispatch tickets.
+        Orders you place will appear here as trackable Crayon Case dispatch tickets.
       </p>
       <NuxtLink
         to="/products"
@@ -82,7 +82,7 @@
           style="background-color: var(--bg-muted); border-color: var(--border-main);"
         >
           <div class="min-w-0 max-w-full flex items-center gap-2 sm:gap-3 flex-wrap font-mono text-xs">
-            <span class="max-w-full [overflow-wrap:anywhere] px-2.5 py-0.5 font-bold" style="background-color: #0D0D11; color: #FFE600;">
+            <span class="max-w-full [overflow-wrap:anywhere] px-2.5 py-0.5 font-bold" style="background-color: #0F172A; color: #6C9CE6;">
               {{ order.invoice_number }}
             </span>
             <span class="font-bold" style="color: var(--text-muted);">{{
@@ -104,7 +104,7 @@
           >
             <div class="flex flex-1 items-center gap-3 sm:gap-3.5 min-w-0">
               <img
-                :src="item.product?.image_url || 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=200'"
+                :src="item.product?.image_url || '/images/merch/blackshirt-front.jpg'"
                 :alt="item.product_name"
                 class="w-14 h-14 object-cover border-2 flex-shrink-0"
                 style="background-color: var(--bg-muted); border-color: var(--border-main);"
@@ -127,7 +127,7 @@
 
         <!-- Ticket Footer -->
         <div
-          class="px-3 sm:px-5 py-3.5 border-t-[3px] flex flex-wrap items-center justify-between gap-4 text-xs break-words"
+          class="px-3 sm:px-5 py-3.5 border-t-2 border-dashed flex flex-wrap items-center justify-between gap-4 text-xs break-words"
           style="background-color: var(--bg-surface); border-color: var(--border-main);"
         >
           <div class="min-w-0 [overflow-wrap:anywhere] font-mono text-[11px] space-y-0.5" style="color: var(--text-muted);">
@@ -170,7 +170,7 @@
     <!-- Modal Rincian Pesanan -->
     <div
       v-if="selectedOrder"
-      class="fixed inset-0 bg-[#0F0F0F]/70 z-[80] flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0F172A]/70 z-[80] flex items-center justify-center p-4"
       @click.self="selectedOrder = null"
     >
       <div
@@ -182,7 +182,7 @@
         >
           <div>
             <h3 class="font-display text-lg uppercase" style="color: var(--text-main);">
-              STARRY DISPATCH TICKET
+              CRAYON CASE DISPATCH TICKET
             </h3>
             <p class="font-mono font-bold" style="color: var(--text-muted);">
               {{ selectedOrder.invoice_number }}
@@ -263,7 +263,7 @@
           </div>
 
           <div
-            class="pt-3 border-t-[3px] space-y-1.5 font-mono"
+            class="pt-3 border-t-2 border-dashed space-y-1.5 font-mono"
             style="border-color: var(--border-main); color: var(--text-main);"
           >
             <div class="flex flex-wrap justify-between gap-2">
@@ -282,8 +282,8 @@
               <span>{{ formatRupiah(getServiceFee(selectedOrder)) }}</span>
             </div>
             <div
-              class="flex flex-wrap justify-between gap-2 font-bold text-sm bg-[#FFE600] border-2 p-2.5 mt-2"
-              style="color: #0D0D11; border-color: var(--border-main);"
+              class="flex flex-wrap justify-between gap-2 font-bold text-sm bg-[#6C9CE6] border-2 p-2.5 mt-2"
+              style="color: #0F172A; border-color: var(--border-main);"
             >
               <span>GRAND TOTAL:</span>
               <span>{{ formatRupiah(selectedOrder.grand_total) }}</span>
@@ -384,15 +384,15 @@ const getStatusLabel = (status: string) => {
 const getStatusBadgeClass = (status: string) => {
   switch (status) {
     case "pending":
-      return "bg-[#FFE600] text-[#0D0D11]";
+      return "bg-[#FDE047] text-[#0F172A]";
     case "processing":
-      return "bg-[#FF5D8F] text-[#0D0D11]";
+      return "bg-[#7DD3FC] text-[#0F172A]";
     case "shipped":
-      return "bg-[#38BDF8] text-[#0D0D11]";
+      return "bg-[#6C9CE6] text-[#0F172A]";
     case "completed":
-      return "bg-[#4ADE80] text-[#0D0D11]";
+      return "bg-[#86EFAC] text-[#0F172A]";
     case "cancelled":
-      return "bg-[#FF4D4D] text-[#0D0D11]";
+      return "bg-[#FDA4AF] text-[#0F172A]";
     default:
       return "bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)]";
   }

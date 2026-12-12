@@ -8,18 +8,18 @@
         <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-2" style="color: var(--text-main);">
           <NuxtLink
             to="/"
-            class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] hover:text-[#0D0D11] transition-colors"
+            class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors"
             style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
           >
             HOME
           </NuxtLink>
           <span>/</span>
-          <span class="bg-[#38BDF8] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
+          <span class="bg-[#7DD3FC] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
             BAND MERCH CATALOG
           </span>
         </nav>
         <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight break-words" style="color: var(--text-main);">
-          KESSOKU//<wbr />MERCH ARCHIVE
+          CRAYON CASE //<wbr />OFFICIAL MERCH ARCHIVE
         </h1>
       </div>
 
@@ -28,7 +28,7 @@
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 3px 3px 0px var(--shadow-btn);"
       >
         SHOWING
-        <span class="bg-[#FFE600] px-1.5 border" style="color: #0D0D11; border-color: var(--border-main);">{{
+        <span class="bg-[#6C9CE6] px-1.5 border" style="color: #0F172A; border-color: var(--border-main);">{{
           products.length
         }}</span>
         ITEMS
@@ -55,7 +55,7 @@
         >
           <div class="flex items-center gap-2">
             <span
-              class="w-3 h-5 bg-[#FF5D8F] border-2 inline-block"
+              class="w-3 h-5 bg-[#6C9CE6] border-2 inline-block"
               style="border-color: var(--border-main);"
             ></span>
             <h2 class="font-display text-sm uppercase tracking-wider">
@@ -65,7 +65,7 @@
           <button
             type="button"
             @click="resetFilters"
-            class="font-mono text-[11px] font-bold underline hover:text-[#FF4D4D]"
+            class="font-mono text-[11px] font-bold underline hover:text-[#FDA4AF]"
           >
             RESET
           </button>
@@ -84,7 +84,7 @@
               id="catalog-search"
               v-model="searchQuery"
               type="text"
-              placeholder="Hoodie, vinyl, pick..."
+              placeholder="Tee, cassette, CD, sticker..."
               class="nb-input py-2 text-xs"
               @keyup.enter="applyFilters"
             />
@@ -110,7 +110,7 @@
               :class="[
                 'w-full min-h-11 lg:min-h-0 text-left py-2 px-3 border-2 border-[var(--border-main)] font-bold uppercase transition-colors flex items-center justify-between',
                 selectedCategory === ''
-                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[2px_2px_0px_var(--shadow-btn)]'
                   : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-muted)]',
               ]"
             >
@@ -125,7 +125,7 @@
               :class="[
                 'w-full min-h-11 lg:min-h-0 text-left py-2 px-3 border-2 border-[var(--border-main)] font-bold uppercase transition-colors flex items-center justify-between',
                 selectedCategory === String(cat.id)
-                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[2px_2px_0px_var(--shadow-btn)]'
                   : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-muted)]',
               ]"
             >
@@ -200,10 +200,10 @@
               :class="[
                 'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'latest'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[#FFE600]',
+                  ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#6C9CE6]',
               ]"
-              :style="sortOption === 'latest' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
+              :style="sortOption === 'latest' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Latest
             </button>
@@ -213,10 +213,10 @@
               :class="[
                 'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'popular'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[#FFE600]',
+                  ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#6C9CE6]',
               ]"
-              :style="sortOption === 'popular' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
+              :style="sortOption === 'popular' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Popular
             </button>
@@ -226,10 +226,10 @@
               :class="[
                 'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'price_asc'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[#FFE600]',
+                  ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#6C9CE6]',
               ]"
-              :style="sortOption === 'price_asc' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
+              :style="sortOption === 'price_asc' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Price: Low → High
             </button>
@@ -239,10 +239,10 @@
               :class="[
                 'px-3 py-1.5 border-2 font-bold uppercase transition-colors',
                 sortOption === 'price_desc'
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[#FFE600]',
+                  ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'hover:bg-[#6C9CE6]',
               ]"
-              :style="sortOption === 'price_desc' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
+              :style="sortOption === 'price_desc' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
               Price: High → Low
             </button>
@@ -252,7 +252,7 @@
         <!-- Search Query Info -->
         <div
           v-if="searchQuery"
-          class="nb-card bg-[#FFE600]/30 p-3 text-xs font-mono font-bold flex flex-wrap items-center justify-between gap-3 break-words"
+          class="nb-card bg-[#6C9CE6]/30 p-3 text-xs font-mono font-bold flex flex-wrap items-center justify-between gap-3 break-words"
         >
           <span class="min-w-0 [overflow-wrap:anywhere]">SEARCH RESULTS FOR: "{{ searchQuery }}"</span>
           <button
@@ -272,7 +272,7 @@
           v-if="loading"
           class="nb-card p-6 sm:p-16 text-center font-mono text-xs font-bold uppercase"
         >
-          Loading Kessoku Band merch catalog...
+          Loading Crayon Case merch catalog...
         </div>
 
         <!-- Products Grid -->
@@ -289,7 +289,7 @@
 
         <!-- Empty -->
         <div v-else class="nb-card p-6 sm:p-14 text-center space-y-4">
-          <span class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F]">NO MATCHES</span>
+          <span class="nb-sticker bg-[#FDA4AF] text-[#0F172A]">NO MATCHES</span>
           <h3 class="font-display text-xl uppercase">No Merch Found</h3>
           <p class="text-xs text-neutral-600 max-w-sm mx-auto">
             Try searching with different keywords or reset your active filters.

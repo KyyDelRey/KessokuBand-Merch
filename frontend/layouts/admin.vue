@@ -4,7 +4,7 @@
     <div
       v-if="mobileDrawerOpen"
       @click="mobileDrawerOpen = false"
-      class="fixed inset-0 bg-[#0D0D11]/70 z-40 lg:hidden"
+      class="fixed inset-0 bg-[#0F172A]/70 z-40 lg:hidden"
     ></div>
 
     <!-- Left Sidebar -->
@@ -23,19 +23,19 @@
     >
       <div class="overflow-y-auto overscroll-contain flex-1 min-h-0">
         <!-- Brand Logo -->
-        <div class="p-4 border-b-[3px] border-[var(--border-main)] bg-[#FF5D8F] text-[#0D0D11] flex items-center justify-between gap-2">
+        <div class="p-4 border-b-[3px] border-[var(--border-main)] bg-[#6C9CE6] text-[#0F172A] flex items-center justify-between gap-2">
           <NuxtLink to="/admin" class="block">
             <span class="font-display text-lg uppercase tracking-tight block leading-none">
-              STARRY//ADMIN
+              CRAYON//ADMIN
             </span>
             <span class="font-mono text-[10px] font-bold uppercase tracking-wider block mt-1">
-              KESSOKU BAND PORTAL
+              CRAYON CASE PORTAL
             </span>
           </NuxtLink>
           <button
             type="button"
             @click="mobileDrawerOpen = false"
-            class="lg:hidden w-11 h-11 shrink-0 bg-[#FFE600] border-2 border-[#0D0D11] font-bold text-xs flex items-center justify-center"
+            class="lg:hidden w-11 h-11 shrink-0 bg-[#6C9CE6] border-2 border-[#0F172A] font-bold text-xs flex items-center justify-center"
             aria-label="Close sidebar"
           >
             ✕
@@ -55,7 +55,7 @@
               :class="[
                 'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
                 route.path === '/admin'
-                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
@@ -76,14 +76,14 @@
               :class="[
                 'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
                 route.path.startsWith('/admin/transaksi')
-                  ? 'bg-[#FFE600] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
               <span>Orders</span>
               <span
                 v-if="pendingCount > 0"
-                class="font-mono text-[10px] font-bold bg-[#FF4D4D] text-[#0D0D11] border border-[#0D0D11] px-1.5 py-0.5 leading-none"
+                class="font-mono text-[10px] font-bold bg-[#FDA4AF] text-[#0F172A] border border-[#0F172A] px-1.5 py-0.5 leading-none"
               >
                 {{ pendingCount }}
               </span>
@@ -95,7 +95,7 @@
               :class="[
                 'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
                 route.path.startsWith('/admin/product')
-                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
@@ -109,7 +109,7 @@
               :class="[
                 'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
                 route.path.startsWith('/admin/kategori')
-                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
@@ -123,7 +123,7 @@
               :class="[
                 'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
                 route.path.startsWith('/admin/user')
-                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
@@ -137,7 +137,7 @@
               :class="[
                 'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
                 route.path.startsWith('/admin/slides')
-                  ? 'bg-[#38BDF8] text-[#0D0D11] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
@@ -153,7 +153,7 @@
         <div class="bg-[var(--bg-surface)] border-2 border-[var(--border-main)] p-2.5">
           <span class="font-mono text-[10px] font-bold uppercase text-[var(--text-muted)] block">LOGGED IN AS</span>
           <span class="font-mono text-[11px] font-bold truncate block">
-            {{ authStore.user?.email || "admin@kessokuband.jp" }}
+            {{ authStore.user?.email || "admin@crayoncase.id" }}
           </span>
         </div>
 
@@ -203,7 +203,7 @@
               {{ pageTitle }}
             </h1>
             <p class="font-mono text-[10px] font-bold text-[var(--text-muted)] uppercase mt-1">
-              KESSOKU//BAND — STARRY ADMIN PORTAL
+              CRAYON//CASE — OFFICIAL ADMIN PORTAL
             </p>
           </div>
         </div>

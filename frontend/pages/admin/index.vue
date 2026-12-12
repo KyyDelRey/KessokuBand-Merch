@@ -3,12 +3,12 @@
     <!-- 1. 4 KPI Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
       <!-- KPI 1: Total Revenue -->
-      <div class="nb-card p-5 flex flex-col justify-between gap-3">
+      <div class="nb-card bg-[#FDE047] text-[#0F172A] p-5 flex flex-col justify-between gap-3">
         <div class="flex items-start justify-between gap-2">
-          <span class="font-mono text-[11px] font-bold uppercase text-[var(--text-muted)]">
+          <span class="font-mono text-[11px] font-bold uppercase text-[#0F172A]">
             TOTAL REVENUE
           </span>
-          <span class="bg-[#4ADE80] text-[#0D0D11] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
+          <span class="bg-[#86EFAC] text-[#0F172A] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
             +18.4%
           </span>
         </div>
@@ -17,14 +17,14 @@
             <h2 class="font-mono text-2xl font-bold tracking-tight [overflow-wrap:anywhere]">
               {{ formatRupiah(stats.total_revenue) }}
             </h2>
-            <p class="font-mono text-[10px] text-[var(--text-muted)] mt-1">
+            <p class="font-mono text-[10px] text-[#0F172A] mt-1">
               ACTIVE NON-CANCELLED
             </p>
           </div>
           <svg class="w-20 h-10 flex-shrink-0" viewBox="0 0 80 36" fill="none">
             <polyline
               points="2,30 16,24 30,27 44,15 58,18 76,5"
-              stroke="#4ADE80"
+              stroke="#0F172A"
               stroke-width="3"
               stroke-linecap="square"
               stroke-linejoin="miter"
@@ -34,12 +34,12 @@
       </div>
 
       <!-- KPI 2: Total Orders -->
-      <div class="nb-card p-5 flex flex-col justify-between gap-3">
+      <div class="nb-card bg-[#7DD3FC] text-[#0F172A] p-5 flex flex-col justify-between gap-3">
         <div class="flex items-start justify-between gap-2">
-          <span class="font-mono text-[11px] font-bold uppercase text-[var(--text-muted)]">
+          <span class="font-mono text-[11px] font-bold uppercase text-[#0F172A]">
             TOTAL ORDERS
           </span>
-          <span class="bg-[#FFE600] text-[#0D0D11] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
+          <span class="bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
             LIVE
           </span>
         </div>
@@ -48,14 +48,14 @@
             <h2 class="font-mono text-3xl font-bold tracking-tight">
               {{ stats.total_transactions }}
             </h2>
-            <p class="font-mono text-[10px] text-[var(--text-muted)] mt-1">
+            <p class="font-mono text-[10px] text-[#0F172A] mt-1">
               CUSTOMER CHECKOUTS
             </p>
           </div>
           <svg class="w-20 h-10 flex-shrink-0" viewBox="0 0 80 36" fill="none">
             <polyline
               points="2,28 18,20 34,22 50,12 64,14 76,6"
-              stroke="#FFE600"
+              stroke="#0F172A"
               stroke-width="3"
               stroke-linecap="square"
               stroke-linejoin="miter"
@@ -65,12 +65,12 @@
       </div>
 
       <!-- KPI 3: Merch Catalog -->
-      <div class="nb-card p-5 flex flex-col justify-between gap-3">
+      <div class="nb-card bg-[#86EFAC] text-[#0F172A] p-5 flex flex-col justify-between gap-3">
         <div class="flex items-start justify-between gap-2">
-          <span class="font-mono text-[11px] font-bold uppercase text-[var(--text-muted)]">
+          <span class="font-mono text-[11px] font-bold uppercase text-[#0F172A]">
             MERCH CATALOG
           </span>
-          <span class="bg-[#38BDF8] text-[#0D0D11] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
+          <span class="bg-[#7DD3FC] text-[#0F172A] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
             ACTIVE
           </span>
         </div>
@@ -79,14 +79,14 @@
             <h2 class="font-mono text-3xl font-bold tracking-tight">
               {{ stats.total_products }}
             </h2>
-            <p class="font-mono text-[10px] text-[var(--text-muted)] mt-1">
+            <p class="font-mono text-[10px] text-[#0F172A] mt-1">
               {{ totalSoldCount }} UNITS SOLD
             </p>
           </div>
           <svg class="w-20 h-10 flex-shrink-0" viewBox="0 0 80 36" fill="none">
             <polyline
               points="2,26 16,28 32,16 48,19 62,10 76,8"
-              stroke="#38BDF8"
+              stroke="#0F172A"
               stroke-width="3"
               stroke-linecap="square"
               stroke-linejoin="miter"
@@ -96,12 +96,12 @@
       </div>
 
       <!-- KPI 4: Registered Fans -->
-      <div class="nb-card p-5 flex flex-col justify-between gap-3">
+      <div class="nb-card bg-[#FDA4AF] text-[#0F172A] p-5 flex flex-col justify-between gap-3">
         <div class="flex items-start justify-between gap-2">
-          <span class="font-mono text-[11px] font-bold uppercase text-[var(--text-muted)]">
+          <span class="font-mono text-[11px] font-bold uppercase text-[#0F172A]">
             REGISTERED FANS
           </span>
-          <span class="bg-[#FF5D8F] text-[#0D0D11] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
+          <span class="bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] font-mono text-[10px] font-bold px-2 py-0.5">
             CREW
           </span>
         </div>
@@ -110,14 +110,14 @@
             <h2 class="font-mono text-3xl font-bold tracking-tight">
               {{ stats.total_users }}
             </h2>
-            <p class="font-mono text-[10px] text-[var(--text-muted)] mt-1">
+            <p class="font-mono text-[10px] text-[#0F172A] mt-1">
               FAN CLUB MEMBERS
             </p>
           </div>
           <svg class="w-20 h-10 flex-shrink-0" viewBox="0 0 80 36" fill="none">
             <polyline
               points="2,32 20,25 36,20 52,16 66,11 76,4"
-              stroke="#FF5D8F"
+              stroke="#0F172A"
               stroke-width="3"
               stroke-linecap="square"
               stroke-linejoin="miter"
@@ -140,11 +140,11 @@
           </div>
           <div class="flex flex-wrap items-center gap-4 font-mono text-[10px] font-bold">
             <span class="flex items-center gap-1.5">
-              <span class="w-3 h-3 bg-[#38BDF8] border border-[var(--border-main)] inline-block"></span>
+              <span class="w-3 h-3 bg-[#6C9CE6] border border-[var(--border-main)] inline-block"></span>
               CURRENT
             </span>
             <span class="flex items-center gap-1.5">
-              <span class="w-4 border-t-2 border-dashed border-[#FF5D8F] inline-block"></span>
+              <span class="w-4 border-t-2 border-dashed border-[#86EFAC] inline-block"></span>
               PREVIOUS
             </span>
           </div>
@@ -158,17 +158,17 @@
             <line x1="40" y1="130" x2="620" y2="130" stroke="var(--border-main)" stroke-opacity="0.18" stroke-width="1" />
             <line x1="40" y1="180" x2="620" y2="180" stroke="var(--border-main)" stroke-width="2" />
 
-            <!-- Area Fill (Ryo Cyan) -->
+            <!-- Cassette Blue Area Fill -->
             <polygon
               points="50,180 50,145 145,120 240,135 335,88 430,96 525,52 610,38 610,180"
-              fill="#38BDF8"
+              fill="#6C9CE6"
               fill-opacity="0.35"
             />
 
             <!-- Previous Period Dashed Line -->
             <polyline
               points="50,162 145,150 240,156 335,126 430,132 525,105 610,94"
-              stroke="#FF5D8F"
+              stroke="#86EFAC"
               stroke-width="2.5"
               stroke-dasharray="6 5"
             />
@@ -182,13 +182,13 @@
             />
 
             <!-- Circular Data Nodes -->
-            <circle cx="50" cy="145" r="5" fill="#FFE600" stroke="var(--border-main)" stroke-width="2.5" />
-            <circle cx="145" cy="120" r="5" fill="#FFE600" stroke="var(--border-main)" stroke-width="2.5" />
-            <circle cx="240" cy="135" r="5" fill="#FFE600" stroke="var(--border-main)" stroke-width="2.5" />
-            <circle cx="335" cy="88" r="5" fill="#FFE600" stroke="var(--border-main)" stroke-width="2.5" />
-            <circle cx="430" cy="96" r="5" fill="#FFE600" stroke="var(--border-main)" stroke-width="2.5" />
-            <circle cx="525" cy="52" r="5" fill="#FFE600" stroke="var(--border-main)" stroke-width="2.5" />
-            <circle cx="610" cy="38" r="6" fill="#FF5D8F" stroke="var(--border-main)" stroke-width="2.5" />
+            <circle cx="50" cy="145" r="5" fill="#6C9CE6" stroke="var(--border-main)" stroke-width="2.5" />
+            <circle cx="145" cy="120" r="5" fill="#6C9CE6" stroke="var(--border-main)" stroke-width="2.5" />
+            <circle cx="240" cy="135" r="5" fill="#6C9CE6" stroke="var(--border-main)" stroke-width="2.5" />
+            <circle cx="335" cy="88" r="5" fill="#6C9CE6" stroke="var(--border-main)" stroke-width="2.5" />
+            <circle cx="430" cy="96" r="5" fill="#6C9CE6" stroke="var(--border-main)" stroke-width="2.5" />
+            <circle cx="525" cy="52" r="5" fill="#6C9CE6" stroke="var(--border-main)" stroke-width="2.5" />
+            <circle cx="610" cy="38" r="6" fill="#6C9CE6" stroke="var(--border-main)" stroke-width="2.5" />
 
             <!-- X Axis Labels -->
             <text x="50" y="202" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Space Mono, monospace">W1</text>
@@ -332,11 +332,11 @@
                     class="min-h-11 md:min-h-0 border-2 border-[var(--border-main)] font-mono text-[11px] font-bold uppercase px-2 py-1 cursor-pointer focus:outline-none"
                     :class="getStatusSelectClass(t.status)"
                   >
-                    <option value="pending" class="bg-[var(--bg-surface)] text-[var(--text-main)]">pending</option>
-                    <option value="processing" class="bg-[var(--bg-surface)] text-[var(--text-main)]">processing</option>
-                    <option value="shipped" class="bg-[var(--bg-surface)] text-[var(--text-main)]">shipped</option>
-                    <option value="completed" class="bg-[var(--bg-surface)] text-[var(--text-main)]">completed</option>
-                    <option value="cancelled" class="bg-[var(--bg-surface)] text-[var(--text-main)]">cancelled</option>
+                    <option value="pending" class="bg-[#FDE047] text-[#0F172A]">pending</option>
+                    <option value="processing" class="bg-[#7DD3FC] text-[#0F172A]">processing</option>
+                    <option value="shipped" class="bg-[#6C9CE6] text-[#0F172A]">shipped</option>
+                    <option value="completed" class="bg-[#86EFAC] text-[#0F172A]">completed</option>
+                    <option value="cancelled" class="bg-[#FDA4AF] text-[#0F172A]">cancelled</option>
                   </select>
                 </td>
                 <td class="p-3.5 font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
@@ -383,7 +383,7 @@
               <div class="min-w-0">
                 <p class="font-bold truncate">{{ p.name }}</p>
                 <p class="font-mono text-[10px] text-[var(--text-muted)]">
-                  KB-{{ String(p.id).padStart(3, "0") }} • {{ p.sold_count }} SOLD
+                  CC-{{ String(p.id).padStart(3, "0") }} • {{ p.sold_count }} SOLD
                 </p>
               </div>
             </div>
@@ -422,7 +422,7 @@ const recentTransactions = ref<any[]>([]);
 const products = ref<any[]>([]);
 
 const circumference = 2 * Math.PI * 42;
-const bandColors = ["#FF5D8F", "#FFE600", "#38BDF8", "#4ADE80"];
+const bandColors = ["#FDE047", "#7DD3FC", "#86EFAC", "#FDA4AF"];
 
 const totalSoldCount = computed(() => {
   return products.value.reduce((acc, p) => acc + (p.sold_count || 0), 0);
@@ -446,7 +446,7 @@ const donutSegments = computed(() => {
   if (entries.length === 0) {
     return [
       { name: "Apparel & Tees", percent: 40, color: bandColors[0], dash: circumference * 0.4, offset: 0 },
-      { name: "Music & Vinyl", percent: 25, color: bandColors[1], dash: circumference * 0.25, offset: circumference * 0.4 },
+      { name: "Music & Physical", percent: 25, color: bandColors[1], dash: circumference * 0.25, offset: circumference * 0.4 },
       { name: "Accessories & Picks", percent: 20, color: bandColors[2], dash: circumference * 0.2, offset: circumference * 0.65 },
       { name: "Posters", percent: 15, color: bandColors[3], dash: circumference * 0.15, offset: circumference * 0.85 },
     ];
@@ -472,15 +472,15 @@ const donutSegments = computed(() => {
 const getStatusSelectClass = (status: string) => {
   switch (status) {
     case "pending":
-      return "bg-[#FFE600] text-[#0F0F0F]";
+      return "bg-[#FDE047] text-[#0F172A]";
     case "processing":
-      return "bg-[#FF5D8F] text-[#0F0F0F]";
+      return "bg-[#7DD3FC] text-[#0F172A]";
     case "shipped":
-      return "bg-[#38BDF8] text-[#0F0F0F]";
+      return "bg-[#6C9CE6] text-[#0F172A]";
     case "completed":
-      return "bg-[#4ADE80] text-[#0F0F0F]";
+      return "bg-[#86EFAC] text-[#0F172A]";
     case "cancelled":
-      return "bg-[#FF4D4D] text-[#0F0F0F]";
+      return "bg-[#FDA4AF] text-[#0F172A]";
     default:
       return "bg-[var(--bg-surface)] text-[var(--text-main)]";
   }

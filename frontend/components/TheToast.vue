@@ -41,7 +41,7 @@
           <button
             type="button"
             @click="remove(toast.id)"
-            class="flex-shrink-0 w-11 h-11 md:w-6 md:h-6 border-2 border-[var(--border-main)] bg-[var(--bg-muted)] hover:bg-[#FF5D8F] hover:text-[#0D0D11] flex items-center justify-center font-bold text-xs transition-colors"
+            class="flex-shrink-0 w-11 h-11 md:w-6 md:h-6 border-2 border-[var(--border-main)] bg-[var(--bg-muted)] hover:bg-[#6C9CE6] hover:text-[#0F172A] flex items-center justify-center font-bold text-xs transition-colors"
             title="Tutup"
             aria-label="Close notification"
           >
@@ -61,13 +61,13 @@ const { toasts, remove } = useToast();
 const getAccentBg = (type: string) => {
   switch (type) {
     case "success":
-      return "bg-[#FFE600]";
+      return "bg-[#86EFAC]";
     case "error":
-      return "bg-[#FF5D8F]";
+      return "bg-[#FDA4AF]";
     case "warning":
-      return "bg-[#FFE600]";
+      return "bg-[#FDE047]";
     default:
-      return "bg-[#38BDF8]";
+      return "bg-[#7DD3FC]";
   }
 };
 </script>

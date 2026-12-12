@@ -46,7 +46,7 @@ func main() {
 	// Route root / health check
 	r.GET("/", func(c *gin.Context) {
 		c.JSON(200, gin.H{
-			"message": "Shopee E-Commerce API Golang Gin is running!",
+			"message": "CRAYON CASE // OFFICIAL MERCH STORE API is running!",
 			"version": "1.0.0",
 		})
 	})

@@ -3,20 +3,20 @@
     class="sticky top-0 z-50 border-b-[3px]"
     style="background-color: var(--bg-canvas); border-color: var(--border-main);"
   >
-    <!-- Top Marquee Banner (Nijika Yellow) -->
+    <!-- Top Marquee Banner (Yellow) -->
     <div
-      class="bg-[#FFE600] text-[#0F0F0F] border-b-[3px] border-[#0F0F0F] overflow-hidden py-1.5"
+      class="bg-[#6C9CE6] text-[#0F172A] border-b-[3px] border-[#0F172A] overflow-hidden py-1.5"
     >
       <div
         class="animate-marquee items-center gap-10 text-[11px] font-mono font-bold uppercase tracking-widest whitespace-nowrap"
       >
         <span
-          >★ KESSOKU BAND LIVE AT STARRY SHIMOKITAZAWA ★ OFFICIAL MERCH DROP
-          VOL. 01 ★ FREE CABLE-TIE WRISTBAND ON EVERY ORDER ★</span
+          >★ CRAYON CASE // OFFICIAL MERCH ARCHIVE ★ LIMITED PHYSICAL & APPAREL DROP
+          VOL. 01 ★ MUSIC / ART / INDEPENDENT SPIRIT ★</span
         >
         <span
-          >★ KESSOKU BAND LIVE AT STARRY SHIMOKITAZAWA ★ OFFICIAL MERCH DROP
-          VOL. 01 ★ FREE CABLE-TIE WRISTBAND ON EVERY ORDER ★</span
+          >★ CRAYON CASE // OFFICIAL MERCH ARCHIVE ★ LIMITED PHYSICAL & APPAREL DROP
+          VOL. 01 ★ MUSIC / ART / INDEPENDENT SPIRIT ★</span
         >
       </div>
     </div>
@@ -29,21 +29,21 @@
         <!-- Brand Logo -->
         <NuxtLink to="/" class="flex items-center gap-3 flex-shrink-0 group">
           <div
-            class="px-2 py-1.5 sm:px-2.5 bg-[#FF5D8F] border-2 md:border-[3px] group-hover:bg-[#FFE600] transition-colors"
+            class="px-2 py-1.5 sm:px-2.5 bg-[#6C9CE6] border-2 md:border-[3px] group-hover:bg-[#6C9CE6] transition-colors"
             style="border-color: var(--border-main); box-shadow: var(--button-shadow-size) var(--button-shadow-size) 0 var(--shadow-btn);"
           >
             <span
               class="font-display text-base sm:text-xl tracking-tight uppercase block leading-none"
-              style="color: #0D0D11;"
+              style="color: #0F172A;"
             >
-              KESSOKU<span class="block sm:inline">//MERCH</span>
+              CRAYON<span class="block sm:inline">//CASE</span>
             </span>
           </div>
           <span
             class="font-mono text-[10px] uppercase tracking-widest font-bold hidden xl:block"
             style="color: var(--text-main);"
           >
-            STARRY SHIMOKITAZAWA
+            OFFICIAL MERCH STORE
           </span>
         </NuxtLink>
 
@@ -83,7 +83,7 @@
               <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="Search tees, vinyl LP, picks, STARRY posters..."
+                placeholder="Search tees, cassette, CD, postcards..."
                 class="w-full min-w-0 px-3.5 py-2 text-xs font-medium focus:outline-none"
                 style="color: var(--text-main); background-color: var(--bg-surface);"
               />
@@ -101,8 +101,8 @@
 
             <button
               type="submit"
-              class="bg-[#FFE600] hover:bg-[#38BDF8] border-l-[3px] px-3 lg:px-5 py-2 transition-colors flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider cursor-pointer"
-              style="color: #0D0D11; border-color: var(--border-main);"
+              class="bg-[#6C9CE6] hover:bg-[#7DD3FC] border-l-[3px] px-3 lg:px-5 py-2 transition-colors flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider cursor-pointer"
+              style="color: #0F172A; border-color: var(--border-main);"
             >
               <Search class="w-4 h-4 stroke-[2.5]" />
               <span class="hidden lg:inline">FIND</span>
@@ -132,8 +132,8 @@
             <Heart class="w-4 h-4 stroke-[2.5]" />
             <span
               v-if="wishlistStore.totalCount > 0"
-              class="absolute -top-2 -right-2 bg-[#FF5D8F] border-2 font-mono text-[10px] font-bold px-1.5 leading-tight"
-              style="color: #0D0D11; border-color: var(--border-main);"
+              class="absolute -top-2 -right-2 bg-[#6C9CE6] border-2 font-mono text-[10px] font-bold px-1.5 leading-tight"
+              style="color: #0F172A; border-color: var(--border-main);"
             >
               {{ wishlistStore.totalCount }}
             </span>
@@ -149,7 +149,7 @@
             <span>BAG</span>
             <span
               class="font-mono px-1.5 py-0.5 text-[11px] leading-none"
-              style="background-color: #0D0D11; color: #FFE600;"
+              style="background-color: #0F172A; color: #6C9CE6;"
             >
               {{ cartStore.totalCount }}
             </span>
@@ -181,7 +181,7 @@
             >
               <div
                 class="w-6 h-6 flex items-center justify-center font-mono text-xs font-bold"
-                style="background-color: #0D0D11; color: #FF5D8F;"
+                style="background-color: #0F172A; color: #6C9CE6;"
               >
                 <template
                   v-if="authStore.isAuthenticated && authStore.user?.name"
@@ -205,19 +205,19 @@
             >
               <template v-if="authStore.isAuthenticated">
                 <div
-                  class="px-4 py-3 bg-[#FF5D8F] border-b-[3px] border-[#0F0F0F]"
+                  class="px-4 py-3 bg-[#6C9CE6] border-b-[3px] border-[#0F172A]"
                 >
-                  <p class="font-bold text-[#0F0F0F] truncate uppercase">
+                  <p class="font-bold text-[#0F172A] truncate uppercase">
                     {{ authStore.user?.name }}
                   </p>
-                  <p class="font-mono text-[11px] text-[#0F0F0F]/85 truncate">
+                  <p class="font-mono text-[11px] text-[#0F172A]/85 truncate">
                     {{ authStore.user?.email }}
                   </p>
                 </div>
                 <NuxtLink
                   to="/profile"
                   @click="accountMenuOpen = false"
-                  class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#38BDF8]/30 font-bold border-b-2 border-[#0F0F0F]/15 transition-colors"
+                  class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#7DD3FC]/30 font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <User class="w-4 h-4" />
                   <span>Crew Profile</span>
@@ -225,7 +225,7 @@
                 <NuxtLink
                   to="/orders"
                   @click="accountMenuOpen = false"
-                  class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#38BDF8]/30 font-bold border-b-2 border-[#0F0F0F]/15 transition-colors"
+                  class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#7DD3FC]/30 font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <Package class="w-4 h-4" />
                   <span>My Orders &amp; Tracking</span>
@@ -233,7 +233,7 @@
                 <NuxtLink
                   to="/wishlist"
                   @click="accountMenuOpen = false"
-                  class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#FF5D8F]/20 font-bold border-b-2 border-[#0F0F0F]/15 transition-colors"
+                  class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#6C9CE6]/20 font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <Heart class="w-4 h-4" />
                   <span>Saved Wishlist ({{ wishlistStore.totalCount }})</span>
@@ -242,15 +242,15 @@
                   v-if="authStore.isAdmin"
                   to="/admin"
                   @click="accountMenuOpen = false"
-                  class="flex items-center gap-2.5 px-4 py-2.5 bg-[#38BDF8]/20 hover:bg-[#38BDF8] font-bold border-b-2 border-[#0F0F0F]/15 transition-colors"
+                  class="flex items-center gap-2.5 px-4 py-2.5 bg-[#7DD3FC]/20 hover:bg-[#7DD3FC] font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <LayoutDashboard class="w-4 h-4" />
-                  <span>STARRY Admin Portal</span>
+                  <span>Crayon Case Admin Portal</span>
                 </NuxtLink>
                 <button
                   type="button"
                   @click="handleLogout"
-                  class="w-full flex items-center gap-2.5 px-4 py-2.5 text-left font-bold text-[#FF4D4D] hover:bg-[#FF4D4D] hover:text-[#0D0D11] transition-colors"
+                  class="w-full flex items-center gap-2.5 px-4 py-2.5 text-left font-bold text-[#FDA4AF] hover:bg-[#FDA4AF] hover:text-[#0F172A] transition-colors"
                 >
                   <LogOut class="w-4 h-4" />
                   <span>Sign Out</span>
@@ -285,7 +285,7 @@
     <!-- Mobile navigation drawer -->
     <div
       v-if="mobileMenuOpen"
-      class="fixed inset-0 z-[70] bg-[#0D0D11]/70 p-3 sm:p-6 md:hidden"
+      class="fixed inset-0 z-[70] bg-[#0F172A]/70 p-3 sm:p-6 md:hidden"
       @click.self="closeMobileMenu"
     >
       <section
@@ -298,7 +298,7 @@
         class="nb-card nb-modal-panel w-full p-4 space-y-5 focus:outline-none"
       >
         <div class="flex items-center justify-between gap-3 border-b-2 border-[var(--border-main)] pb-3">
-          <h2 id="store-menu-title" class="font-display text-base uppercase">STARRY // MENU</h2>
+          <h2 id="store-menu-title" class="font-display text-base uppercase">CRAYON CASE // MENU</h2>
           <button type="button" class="nb-btn-white w-11 h-11 shrink-0" aria-label="Close menu" @click="closeMobileMenu">✕</button>
         </div>
 
@@ -310,15 +310,15 @@
           <input
             v-model="searchQuery"
             type="search"
-            aria-label="Search Kessoku Band merch"
-            placeholder="Search Kessoku Band merch..."
+            aria-label="Search Crayon Case merch"
+            placeholder="Search Crayon Case merch..."
             class="flex-1 min-w-0 min-h-11 px-3 py-2 text-sm font-medium focus:outline-none"
             style="color: var(--text-main); background-color: var(--bg-surface);"
           />
           <button
             type="submit"
-            class="shrink-0 bg-[#FFE600] border-l-[3px] px-4 py-2 font-bold text-xs uppercase"
-            style="color: #0D0D11; border-color: var(--border-main);"
+            class="shrink-0 bg-[#6C9CE6] border-l-[3px] px-4 py-2 font-bold text-xs uppercase"
+            style="color: #0F172A; border-color: var(--border-main);"
           >
             FIND
           </button>
@@ -338,8 +338,8 @@
           <template v-if="authStore.isAuthenticated">
             <p class="font-mono text-xs break-words">{{ authStore.user?.name }}</p>
             <NuxtLink to="/profile" class="nb-btn-white flex items-center gap-2 px-3 py-3 text-xs" @click="closeMobileMenu"><User class="w-4 h-4" />Profile</NuxtLink>
-            <NuxtLink v-if="authStore.isAdmin" to="/admin" class="nb-btn-cyan flex items-center px-3 py-3 text-xs" @click="closeMobileMenu">STARRY Admin Portal</NuxtLink>
-            <button type="button" class="nb-btn-white flex items-center justify-center gap-2 w-full px-3 py-3 text-xs !text-[#FF4D4D] hover:!bg-[#FF4D4D] hover:!text-[#0D0D11]" @click="handleLogout"><LogOut class="w-4 h-4" />Sign Out</button>
+            <NuxtLink v-if="authStore.isAdmin" to="/admin" class="nb-btn-cyan flex items-center px-3 py-3 text-xs" @click="closeMobileMenu">Crayon Case Admin Portal</NuxtLink>
+            <button type="button" class="nb-btn-white flex items-center justify-center gap-2 w-full px-3 py-3 text-xs !text-[#FDA4AF] hover:!bg-[#FDA4AF] hover:!text-[#0F172A]" @click="handleLogout"><LogOut class="w-4 h-4" />Sign Out</button>
           </template>
           <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <NuxtLink to="/login" class="nb-btn-yellow flex items-center justify-center px-3 py-3 text-xs" @click="closeMobileMenu">Login</NuxtLink>

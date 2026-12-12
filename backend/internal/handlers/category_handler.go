@@ -19,7 +19,7 @@ func NewCategoryHandler() *CategoryHandler {
 // GetCategories untuk publik
 func (h *CategoryHandler) GetCategories(c *gin.Context) {
 	var categories []models.Category
-	if err := database.DB.Order("id asc").Find(&categories).Error; err != nil {
+	if err := database.DB.Where("archived = ?", false).Order("id asc").Find(&categories).Error; err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal mengambil data kategori"})
 		return
 	}

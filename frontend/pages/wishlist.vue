@@ -2,11 +2,11 @@
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full">
     <!-- Breadcrumb -->
     <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-6">
-      <NuxtLink to="/" class="bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)] px-2.5 py-0.5 hover:bg-[#FFE600] hover:text-[#0D0D11] transition-colors">
+      <NuxtLink to="/" class="bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)] px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors">
         HOME
       </NuxtLink>
       <span>/</span>
-      <span class="bg-[#FF5D8F] text-[#0D0D11] border-2 border-[var(--border-main)] px-2.5 py-0.5">
+      <span class="bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] px-2.5 py-0.5">
         SAVED WISHLIST
       </span>
     </nav>
@@ -18,12 +18,12 @@
           <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">
             SAVED DROPS
           </h1>
-          <span class="nb-sticker bg-[#FF5D8F] text-[#0D0D11]">
+          <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">
             {{ wishlistStore.totalCount }} ITEMS
           </span>
         </div>
         <p class="text-xs font-medium text-[var(--text-muted)] mt-1">
-          Keep track of your favorite Kessoku Band merch drops and move them to your bag anytime.
+          Keep track of your favorite Crayon Case merch drops and move them to your bag anytime.
         </p>
       </div>
 
@@ -31,7 +31,7 @@
         <button
           type="button"
           @click="wishlistStore.clearWishlist"
-          class="nb-btn-white px-4 py-2 text-xs hover:!bg-[#FF4D4D] hover:!text-[#0D0D11]"
+          class="nb-btn-white px-4 py-2 text-xs hover:!bg-[#FDA4AF] hover:!text-[#0F172A]"
         >
           CLEAR ALL
         </button>
@@ -43,14 +43,14 @@
 
     <!-- Empty State -->
     <div v-if="wishlistStore.items.length === 0" class="nb-card p-5 sm:p-16 text-center space-y-4">
-      <div class="w-16 h-16 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[4px_4px_0px_var(--shadow-btn)] flex items-center justify-center mx-auto">
+      <div class="w-16 h-16 bg-[#6C9CE6] text-[#0F172A] border-[3px] border-[var(--border-main)] shadow-[4px_4px_0px_var(--shadow-btn)] flex items-center justify-center mx-auto">
         <svg class="w-8 h-8 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
         </svg>
       </div>
       <h2 class="font-display text-xl uppercase">Your Wishlist Is Empty</h2>
       <p class="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
-        You haven't saved any Kessoku Band merch drops yet. Tap the heart icon on any item to save it here!
+        You haven't saved any Crayon Case merch drops yet. Tap the heart icon on any item to save it here!
       </p>
       <NuxtLink to="/products" class="nb-btn-yellow inline-block px-8 py-3 text-xs">
         DISCOVER MERCH →
@@ -66,13 +66,13 @@
       >
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="nb-sticker min-w-0 break-words bg-[#38BDF8] text-[#0D0D11]">
+            <span class="nb-sticker min-w-0 break-words bg-[#7DD3FC] text-[#0F172A]">
               {{ item.category?.name || "MERCH" }}
             </span>
             <button
               type="button"
               @click="wishlistStore.removeFromWishlist(item.id)"
-              class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
+              class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
               title="Remove from wishlist"
               aria-label="Remove from wishlist"
             >
@@ -88,7 +88,7 @@
               :src="item.image_url"
               :alt="item.name"
               class="w-full h-full object-cover hover:scale-105 transition-transform"
-              @error="(e: any) => e.target.src = 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80'"
+              @error="(e: any) => e.target.src = '/images/merch/blackshirt-front.jpg'"
             />
           </NuxtLink>
 
@@ -102,24 +102,24 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mt-2 font-mono text-[11px]">
             <span
               v-if="item.stock > 10"
-              class="bg-[#FFE600] text-[#0D0D11] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
+              class="bg-[#86EFAC] text-[#0F172A] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
             >
               STOCK: {{ item.stock }}
             </span>
             <span
               v-else-if="item.stock > 0"
-              class="bg-[#FF4D4D] text-[#0D0D11] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
+              class="bg-[#FDA4AF] text-[#0F172A] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
             >
               LOW STOCK: {{ item.stock }}
             </span>
             <span
               v-else
-              class="bg-[#FF4D4D] text-[#0D0D11] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
+              class="bg-[#FDA4AF] text-[#0F172A] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
             >
               SOLD OUT
             </span>
             <span class="text-[var(--text-muted)] font-bold">
-              SKU: KB-{{ String(item.id).padStart(3, "0") }}
+              SKU: CC-{{ String(item.id).padStart(3, "0") }}
             </span>
           </div>
         </div>
@@ -154,7 +154,7 @@
             <button
               type="button"
               @click="wishlistStore.removeFromWishlist(item.id)"
-              class="nb-btn-white hover:!bg-[#FF4D4D] hover:!text-[#0D0D11] px-3 py-2.5 text-xs"
+              class="nb-btn-white hover:!bg-[#FDA4AF] hover:!text-[#0F172A] px-3 py-2.5 text-xs"
               title="Delete item"
               aria-label="Delete item"
             >

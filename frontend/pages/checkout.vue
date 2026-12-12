@@ -6,7 +6,7 @@
     <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold" style="color: var(--text-main);">
       <NuxtLink
         to="/"
-        class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         HOME
@@ -14,13 +14,13 @@
       <span>/</span>
       <NuxtLink
         to="/cart"
-        class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
+        class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
         BAG
       </NuxtLink>
       <span>/</span>
-      <span class="bg-[#FFE600] border-2 px-2.5 py-0.5" style="color: #0D0D11; border-color: var(--border-main);">
+      <span class="bg-[#6C9CE6] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
         CHECKOUT
       </span>
     </nav>
@@ -33,7 +33,7 @@
           <div
             class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
-            <span class="nb-sticker bg-[#38BDF8] text-[#0F0F0F]">STEP 01</span>
+            <span class="nb-sticker bg-[#7DD3FC] text-[#0F172A]">STEP 01</span>
             <h1 class="font-display text-base sm:text-lg uppercase">
               Shipping Address &amp; Contact
             </h1>
@@ -108,7 +108,7 @@
           <div
             class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
-            <span class="nb-sticker bg-[#FFE600] text-[#0F0F0F]">STEP 02</span>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">STEP 02</span>
             <h2 class="font-display text-base sm:text-lg uppercase">
               Select Shipping Courier
             </h2>
@@ -121,7 +121,7 @@
               class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 sm:p-4 border-[3px] border-[var(--border-main)] cursor-pointer transition-all"
               :class="
                 selectedCourier === c.name
-                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#7DD3FC] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)]'
                   : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]'
               "
             >
@@ -131,7 +131,7 @@
                   name="shipping_courier"
                   v-model="selectedCourier"
                   :value="c.name"
-                  class="w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#0F0F0F]"
+                  class="w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#0F172A]"
                 />
                 <div class="min-w-0 break-words">
                   <span class="font-bold text-sm block">{{
@@ -156,7 +156,7 @@
           <div
             class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
-            <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">STEP 03</span>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">STEP 03</span>
             <h2 class="font-display text-base sm:text-lg uppercase">
               Select Payment Method
             </h2>
@@ -169,7 +169,7 @@
               class="flex items-start gap-3 p-3 sm:p-4 border-[3px] border-[var(--border-main)] cursor-pointer transition-all"
               :class="
                 selectedPayment === p.name
-                  ? 'bg-[#FFE600] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)]'
+                  ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)]'
                   : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]'
               "
             >
@@ -178,7 +178,7 @@
                 name="payment_method"
                 v-model="selectedPayment"
                 :value="p.name"
-                class="mt-1 w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#0F0F0F]"
+                class="mt-1 w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#0F172A]"
               />
               <div class="min-w-0 break-words">
                 <span class="font-bold text-sm block">{{
@@ -220,7 +220,7 @@
                     @error="
                       (e: any) =>
                         (e.target.src =
-                          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80')
+                          '/images/merch/blackshirt-front.jpg')
                     "
                   />
                 </div>
@@ -259,7 +259,7 @@
             <h2 class="font-display text-base uppercase" style="color: var(--text-main);">
               PAYMENT SUMMARY
             </h2>
-            <span class="nb-sticker bg-[#FF5D8F]" style="color: #0D0D11;">IDR</span>
+            <span class="nb-sticker bg-[#6C9CE6]" style="color: #0F172A;">IDR</span>
           </div>
 
           <div
@@ -281,8 +281,8 @@
           </div>
 
           <div
-            class="bg-[#FFE600] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
-            style="color: #0D0D11; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
+            class="bg-[#6C9CE6] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
+            style="color: #0F172A; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
           >
             <span class="font-display text-xs uppercase">GRAND TOTAL</span>
             <span class="font-mono text-xl sm:text-2xl break-words font-bold">{{ formatRupiah(grandTotal) }}</span>
@@ -299,7 +299,7 @@
           </button>
 
           <p class="font-mono text-[10px] text-center" style="color: var(--text-muted);">
-            By placing this order, you agree to Kessoku Band // STARRY Records Terms.
+            By placing this order, you agree to Crayon Case // Official Merch Store Terms.
           </p>
         </div>
       </aside>
