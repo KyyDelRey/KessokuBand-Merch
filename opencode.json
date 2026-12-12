@@ -1,0 +1,18 @@
+{
+  "provider": {
+    "bromanprjkt": {
+      "npm": "@ai-sdk/openai",
+      "name": "Bromanprjkt",
+      "options": {
+        "baseURL": "https://api.bromanprjkt.my.id/v1"
+      },
+      "models": {
+        "gpt-6.1-sol": {
+          "name": "GPT-6.1 Sol",
+          "options": { "store": false }
+        }
+      }
+    }
+  },
+  "model": "bromanprjkt/gpt-6.1-sol"
+}

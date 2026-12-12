@@ -1,7 +1,7 @@
 <template>
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full">
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-6">
+    <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-6">
       <NuxtLink to="/" class="bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)] px-2.5 py-0.5 hover:bg-[#FFE600] hover:text-[#0D0D11] transition-colors">
         HOME
       </NuxtLink>
@@ -27,7 +27,7 @@
         </p>
       </div>
 
-      <div v-if="wishlistStore.items.length > 0" class="flex items-center gap-3">
+      <div v-if="wishlistStore.items.length > 0" class="flex flex-wrap items-center gap-3">
         <button
           type="button"
           @click="wishlistStore.clearWishlist"
@@ -42,7 +42,7 @@
     </div>
 
     <!-- Empty State -->
-    <div v-if="wishlistStore.items.length === 0" class="nb-card p-12 sm:p-16 text-center space-y-4">
+    <div v-if="wishlistStore.items.length === 0" class="nb-card p-5 sm:p-16 text-center space-y-4">
       <div class="w-16 h-16 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[4px_4px_0px_var(--shadow-btn)] flex items-center justify-center mx-auto">
         <svg class="w-8 h-8 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
@@ -66,13 +66,13 @@
       >
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="nb-sticker bg-[#38BDF8] text-[#0D0D11]">
+            <span class="nb-sticker min-w-0 break-words bg-[#38BDF8] text-[#0D0D11]">
               {{ item.category?.name || "MERCH" }}
             </span>
             <button
               type="button"
               @click="wishlistStore.removeFromWishlist(item.id)"
-              class="w-8 h-8 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
+              class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
               title="Remove from wishlist"
               aria-label="Remove from wishlist"
             >
@@ -94,12 +94,12 @@
 
           <NuxtLink
             :to="`/products/${item.id}`"
-            class="font-bold text-sm text-[var(--text-main)] hover:underline line-clamp-2 leading-snug block"
+            class="font-bold text-sm text-[var(--text-main)] hover:underline line-clamp-2 break-words leading-snug block"
           >
             {{ item.name }}
           </NuxtLink>
 
-          <div class="flex items-center justify-between mt-2 font-mono text-[11px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2 font-mono text-[11px]">
             <span
               v-if="item.stock > 10"
               class="bg-[#FFE600] text-[#0D0D11] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
@@ -126,7 +126,7 @@
 
         <div class="mt-4 pt-3 border-t-2 border-dashed border-[var(--border-soft)] space-y-3">
           <div class="flex items-baseline gap-2 flex-wrap">
-            <span class="font-mono text-lg font-bold text-[var(--text-main)]">
+            <span class="font-mono text-base sm:text-lg font-bold text-[var(--text-main)]">
               {{ formatRupiah(item.discount_price > 0 ? item.discount_price : item.price) }}
             </span>
             <span
@@ -142,7 +142,7 @@
               type="button"
               @click="addToCart(item)"
               :disabled="item.stock <= 0"
-              class="flex-1 py-2.5 px-3 text-xs flex items-center justify-center gap-1.5"
+               class="flex-1 min-h-11 md:min-h-0 py-2.5 px-3 text-xs flex items-center justify-center gap-1.5"
               :class="
                 item.stock <= 0
                   ? 'bg-[var(--bg-muted)] text-[var(--text-muted)] border-[3px] border-[var(--border-main)] font-bold uppercase cursor-not-allowed'

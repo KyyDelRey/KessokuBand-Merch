@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-5">
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <span class="font-mono text-xs font-bold text-[var(--text-muted)]">
         TOTAL CATEGORIES: <strong class="text-[var(--text-main)]">{{ categories.length }}</strong>
       </span>
@@ -10,8 +10,8 @@
     </div>
 
     <div class="nb-card overflow-hidden">
-      <div class="overflow-x-auto text-xs">
-        <table class="w-full text-left border-collapse">
+      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Categories table, scroll horizontally">
+        <table class="w-full min-w-[720px] text-left border-collapse">
           <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
             <tr>
               <th class="p-4 w-16">ID</th>
@@ -37,7 +37,7 @@
                 />
               </td>
               <td class="p-4 font-bold">{{ cat.name }}</td>
-              <td class="p-4 font-mono text-[var(--text-muted)]">{{ cat.slug }}</td>
+              <td class="p-4 font-mono text-[var(--text-muted)] whitespace-nowrap">{{ cat.slug }}</td>
               <td class="p-4 text-[var(--text-muted)] max-w-sm truncate" :title="cat.description">
                 {{ cat.description || "-" }}
               </td>
@@ -64,18 +64,19 @@
     <!-- Modal Create / Edit Category -->
     <div
       v-if="modalOpen"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-50 flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
       @click.self="modalOpen = false"
     >
-      <div class="nb-card max-w-md w-full p-6 space-y-4 text-xs">
-        <div class="flex items-center justify-between pb-3 border-b-[3px] border-[var(--border-main)]">
+      <div class="nb-card nb-modal-panel max-w-md w-full p-4 sm:p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
           <h3 class="font-display text-base uppercase">
             {{ isEdit ? "EDIT CATEGORY" : "NEW CATEGORY" }}
           </h3>
           <button
             type="button"
             @click="modalOpen = false"
-            class="w-8 h-8 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            aria-label="Close category form"
           >
             ✕
           </button>
@@ -102,7 +103,7 @@
             <textarea v-model="formData.description" rows="2" class="nb-input py-2 text-xs"></textarea>
           </div>
 
-          <div class="flex justify-end gap-2.5 pt-2">
+          <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
             <button type="button" @click="modalOpen = false" class="nb-btn-white px-4 py-2 text-xs">
               CANCEL
             </button>

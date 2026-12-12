@@ -1,6 +1,6 @@
 export const useApi = () => {
   const config = useRuntimeConfig()
-  const baseURL = config.public.apiBase || 'http://localhost:8080/api'
+  const baseURL = config.public.apiBase || '/api'
 
   const getHeaders = (customHeaders: Record<string, string> = {}) => {
     const dukaToken = useCookie<string | null>('duka_token').value
@@ -17,7 +17,12 @@ export const useApi = () => {
   }
 
   const apiFetch = async <T>(endpoint: string, options: any = {}): Promise<T> => {
-    const url = `${baseURL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`
+    const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`
+    const normalizedBase = baseURL.replace(/\/$/, '')
+    const prefix = normalizedBase.endsWith('/api') && path.startsWith('/api')
+      ? normalizedBase.slice(0, -4)
+      : normalizedBase
+    const url = `${prefix}${path}`
     return await $fetch<T>(url, {
       ...options,
       headers: getHeaders(options.headers || {})

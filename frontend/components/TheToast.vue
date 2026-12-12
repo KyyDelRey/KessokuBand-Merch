@@ -1,6 +1,7 @@
 <template>
   <div
-    class="fixed top-5 right-5 z-[99999] flex flex-col gap-3 max-w-sm w-full px-4 sm:px-0 pointer-events-none"
+    class="fixed top-4 left-4 right-4 sm:top-5 sm:left-auto sm:right-5 z-[99999] flex flex-col gap-3 sm:max-w-sm sm:w-full pointer-events-none"
+    aria-live="polite"
   >
     <TransitionGroup
       enter-active-class="transform ease-out duration-200 transition"
@@ -13,25 +14,25 @@
       <div
         v-for="toast in toasts"
         :key="toast.id"
-        class="pointer-events-auto bg-white border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] flex items-stretch overflow-hidden"
+        class="nb-card pointer-events-auto flex items-stretch overflow-hidden"
       >
         <!-- Left Accent Strip -->
         <div
-          class="w-3 flex-shrink-0 border-r-[3px] border-[#0F0F0F]"
+          class="w-3 flex-shrink-0 border-r-[3px] border-[var(--border-main)]"
           :class="getAccentBg(toast.type)"
         ></div>
 
         <!-- Content -->
-        <div class="flex-1 p-3.5 flex items-start justify-between gap-3">
-          <div>
+        <div class="flex-1 min-w-0 p-3 sm:p-3.5 flex items-start justify-between gap-3">
+          <div class="min-w-0 [overflow-wrap:anywhere]">
             <h4
               v-if="toast.title"
-              class="font-display text-xs uppercase tracking-wider text-[#0F0F0F] mb-0.5"
+              class="font-display text-xs uppercase tracking-wider text-[var(--text-main)] mb-0.5"
             >
               {{ toast.title }}
             </h4>
             <p
-              class="text-xs font-medium text-[#0F0F0F] whitespace-pre-line leading-snug"
+              class="text-xs font-medium text-[var(--text-main)] whitespace-pre-line leading-snug"
             >
               {{ toast.message }}
             </p>
@@ -40,7 +41,7 @@
           <button
             type="button"
             @click="remove(toast.id)"
-            class="flex-shrink-0 w-6 h-6 border-2 border-[#0F0F0F] bg-[#F4F3EE] hover:bg-[#FF5D8F] flex items-center justify-center font-bold text-xs transition-colors"
+            class="flex-shrink-0 w-11 h-11 md:w-6 md:h-6 border-2 border-[var(--border-main)] bg-[var(--bg-muted)] hover:bg-[#FF5D8F] hover:text-[#0D0D11] flex items-center justify-center font-bold text-xs transition-colors"
             title="Tutup"
             aria-label="Close notification"
           >

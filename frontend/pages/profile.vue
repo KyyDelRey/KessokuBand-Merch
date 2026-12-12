@@ -1,6 +1,6 @@
 <template>
   <div class="bg-halftone py-12 px-4 flex items-center justify-center">
-    <div v-if="!authStore.isAuthenticated" class="nb-card p-10 max-w-md w-full text-center space-y-4">
+    <div v-if="!authStore.isAuthenticated" class="nb-card p-5 sm:p-10 max-w-md w-full text-center space-y-4">
       <span class="nb-sticker bg-[#FF5D8F] text-[#0D0D11]">AUTH REQUIRED</span>
       <h1 class="font-display text-2xl uppercase">Sign In Required</h1>
       <p class="text-xs text-[var(--text-muted)]">
@@ -13,12 +13,12 @@
 
     <div v-else class="nb-card w-full max-w-lg overflow-hidden">
       <!-- Header Banner -->
-      <div class="bg-[#38BDF8] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-6 py-5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div class="w-14 h-14 bg-[#FF5D8F] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] flex items-center justify-center font-display text-2xl">
+      <div class="bg-[#38BDF8] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex min-w-0 items-center gap-3 sm:gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 bg-[#FF5D8F] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] flex items-center justify-center font-display text-2xl">
             {{ authStore.user?.name?.charAt(0).toUpperCase() || "K" }}
           </div>
-          <div>
+          <div class="min-w-0 [overflow-wrap:anywhere]">
             <span class="nb-sticker bg-[#FFE600] text-[#0D0D11] mb-1">
               {{ authStore.isAdmin ? "STARRY STAFF" : "KESSOKU CREW" }}
             </span>
@@ -33,7 +33,7 @@
       </div>
 
       <!-- Profile Details -->
-      <div class="p-6 space-y-4 text-xs">
+      <div class="p-4 sm:p-6 space-y-4 text-xs [overflow-wrap:anywhere]">
         <div class="grid grid-cols-1 gap-3 font-mono">
           <div class="bg-[var(--bg-muted)] border-2 border-[var(--border-main)] p-3">
             <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">EMAIL ADDRESS</span>
@@ -50,14 +50,14 @@
         </div>
 
         <!-- Quick Navigation -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
           <NuxtLink to="/orders" class="nb-btn-yellow py-2.5 text-center text-xs">
             MY ORDERS
           </NuxtLink>
           <NuxtLink to="/wishlist" class="nb-btn-cyan py-2.5 text-center text-xs">
             WISHLIST ({{ wishlistStore.totalCount }})
           </NuxtLink>
-          <NuxtLink to="/cart" class="nb-btn-white py-2.5 text-center text-xs col-span-2 sm:col-span-1">
+          <NuxtLink to="/cart" class="nb-btn-white py-2.5 text-center text-xs min-[360px]:col-span-2 sm:col-span-1">
             BAG ({{ cartStore.totalCount }})
           </NuxtLink>
         </div>

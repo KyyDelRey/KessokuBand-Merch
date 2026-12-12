@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-5">
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <span class="font-mono text-xs font-bold text-[var(--text-muted)]">
         TOTAL SLIDES: <strong class="text-[var(--text-main)]">{{ slides.length }}</strong>
       </span>
@@ -10,8 +10,8 @@
     </div>
 
     <div class="nb-card overflow-hidden">
-      <div class="overflow-x-auto text-xs">
-        <table class="w-full text-left border-collapse">
+      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Promo slides table, scroll horizontally">
+        <table class="w-full min-w-[720px] text-left border-collapse">
           <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
             <tr>
               <th class="p-4 w-16">Order</th>
@@ -33,12 +33,12 @@
                 <img
                   :src="s.image_url"
                   :alt="s.title"
-                  class="w-36 h-16 object-cover border-2 border-[var(--border-main)] bg-[var(--bg-muted)]"
+                  class="w-36 min-w-36 h-16 object-cover border-2 border-[var(--border-main)] bg-[var(--bg-muted)]"
                 />
               </td>
               <td class="p-4 font-bold">{{ s.title }}</td>
               <td class="p-4 font-mono text-[var(--text-muted)]">{{ s.link_url || "/" }}</td>
-              <td class="p-4">
+              <td class="p-4 whitespace-nowrap">
                 <span
                   class="nb-sticker"
                   :class="s.is_active ? 'bg-[#4ADE80] text-[#0D0D11]' : 'bg-[var(--bg-muted)] text-[var(--text-muted)]'"
@@ -69,18 +69,19 @@
     <!-- Modal Create / Edit Slide -->
     <div
       v-if="modalOpen"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-50 flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
       @click.self="modalOpen = false"
     >
-      <div class="nb-card max-w-md w-full p-6 space-y-4 text-xs">
-        <div class="flex items-center justify-between pb-3 border-b-[3px] border-[var(--border-main)]">
+      <div class="nb-card nb-modal-panel max-w-md w-full p-4 sm:p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
           <h3 class="font-display text-base uppercase">
             {{ isEdit ? "EDIT SLIDE" : "NEW SLIDE" }}
           </h3>
           <button
             type="button"
             @click="modalOpen = false"
-            class="w-8 h-8 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            aria-label="Close slide form"
           >
             ✕
           </button>
@@ -97,7 +98,7 @@
             <input v-model="formData.image_url" type="url" required class="nb-input py-2 text-xs" />
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-mono font-bold uppercase mb-1">Link URL</label>
               <input v-model="formData.link_url" type="text" class="nb-input py-2 text-xs font-mono" />
@@ -108,12 +109,12 @@
             </div>
           </div>
 
-          <label class="flex items-center gap-2 font-mono font-bold uppercase cursor-pointer">
-            <input type="checkbox" v-model="formData.is_active" class="w-4 h-4 accent-[#38BDF8]" />
+          <label class="min-h-11 md:min-h-0 flex items-center gap-2 font-mono font-bold uppercase cursor-pointer">
+            <input type="checkbox" v-model="formData.is_active" class="w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#38BDF8]" />
             <span>Active Slide</span>
           </label>
 
-          <div class="flex justify-end gap-2.5 pt-2">
+          <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
             <button type="button" @click="modalOpen = false" class="nb-btn-white px-4 py-2 text-xs">
               CANCEL
             </button>

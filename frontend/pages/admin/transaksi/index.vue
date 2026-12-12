@@ -2,7 +2,7 @@
   <div class="space-y-5">
     <!-- Filter & Search Toolbar -->
     <div class="nb-card p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-      <div class="flex-1 min-w-[240px] max-w-md">
+      <div class="w-full sm:flex-1 min-w-0 sm:min-w-[240px] max-w-md">
         <input
           v-model="searchQuery"
           @input="fetchTransactions"
@@ -12,7 +12,7 @@
         />
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex max-w-full flex-wrap items-center gap-2.5">
         <span class="font-mono text-[11px] font-bold uppercase text-[var(--text-muted)]">
           STATUS:
         </span>
@@ -34,17 +34,17 @@
 
     <!-- Orders Table -->
     <div class="nb-card overflow-hidden">
-      <div class="overflow-x-auto text-xs">
-        <table class="w-full text-left border-collapse">
+      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Orders table, scroll horizontally">
+        <table class="w-full min-w-[960px] text-left border-collapse">
           <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
             <tr>
-              <th class="p-4">Invoice</th>
+              <th class="p-4 whitespace-nowrap">Invoice</th>
               <th class="p-4">Customer</th>
               <th class="p-4">Shipping Address</th>
               <th class="p-4">Payment &amp; Courier</th>
-              <th class="p-4">Grand Total</th>
-              <th class="p-4">Status</th>
-              <th class="p-4 text-right">Actions</th>
+              <th class="p-4 whitespace-nowrap">Grand Total</th>
+              <th class="p-4 whitespace-nowrap">Status</th>
+              <th class="p-4 text-right whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y-2 divide-[var(--border-main)]/20">
@@ -66,7 +66,7 @@
                 <div class="font-mono text-[10px] text-[var(--text-muted)]">{{ t.shipping_method }}</div>
               </td>
               <td class="p-4 font-mono font-bold whitespace-nowrap">{{ formatRupiah(t.grand_total) }}</td>
-              <td class="p-4">
+              <td class="p-4 whitespace-nowrap">
                 <span class="nb-sticker" :class="getStatusBadgeClass(t.status)">
                   {{ t.status }}
                 </span>
@@ -102,19 +102,20 @@
     <!-- Modal Update Status -->
     <div
       v-if="statusModalOpen && activeTransaction"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-50 flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
       @click.self="statusModalOpen = false"
     >
-      <div class="nb-card max-w-md w-full p-6 space-y-4 text-xs">
-        <div class="flex items-center justify-between pb-3 border-b-[3px] border-[var(--border-main)]">
-          <div>
+      <div class="nb-card nb-modal-panel max-w-md w-full p-4 sm:p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
+          <div class="min-w-0">
             <h3 class="font-display text-base uppercase">UPDATE ORDER STATUS</h3>
             <p class="font-mono text-[11px] text-[var(--text-muted)]">{{ activeTransaction.invoice_number }}</p>
           </div>
           <button
             type="button"
             @click="statusModalOpen = false"
-            class="w-8 h-8 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            aria-label="Close status form"
           >
             ✕
           </button>
@@ -133,7 +134,7 @@
           </select>
         </div>
 
-        <div class="flex justify-end gap-2.5 pt-2">
+        <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
           <button type="button" @click="statusModalOpen = false" class="nb-btn-white px-4 py-2 text-xs">
             CANCEL
           </button>
@@ -147,19 +148,20 @@
     <!-- Modal Detail Transaksi -->
     <div
       v-if="detailModalOpen && activeTransaction"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-50 flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
       @click.self="detailModalOpen = false"
     >
-      <div class="nb-card max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 text-xs">
-        <div class="flex items-center justify-between pb-3 border-b-[3px] border-[var(--border-main)]">
-          <div>
+      <div class="nb-card nb-modal-panel max-w-xl w-full p-4 sm:p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
+          <div class="min-w-0">
             <h3 class="font-display text-base uppercase">ORDER TICKET DETAIL</h3>
             <p class="font-mono text-[11px] text-[var(--text-muted)]">{{ activeTransaction.invoice_number }}</p>
           </div>
           <button
             type="button"
             @click="detailModalOpen = false"
-            class="w-8 h-8 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            aria-label="Close order details"
           >
             ✕
           </button>
@@ -177,7 +179,7 @@
           <div
             v-for="item in activeTransaction.items"
             :key="item.id"
-            class="p-3 flex items-center justify-between"
+            class="p-3 flex flex-wrap items-center justify-between gap-3"
           >
             <div>
               <p class="font-bold">{{ item.product_name }}</p>
@@ -189,7 +191,7 @@
           </div>
         </div>
 
-        <div class="bg-[#FFE600] text-[#0D0D11] border-[3px] border-[var(--border-main)] p-3 flex justify-between font-mono font-bold text-sm">
+        <div class="bg-[#FFE600] text-[#0D0D11] border-[3px] border-[var(--border-main)] p-3 flex flex-wrap justify-between gap-2 font-mono font-bold text-sm">
           <span>GRAND TOTAL</span>
           <span>{{ formatRupiah(activeTransaction.grand_total) }}</span>
         </div>

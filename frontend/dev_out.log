@@ -1,0 +1,14 @@
+|
+•  Nuxt 3.21.11 (with Nitro 2.13.4, Vite 7.3.6 and Vue 3.5.43)
+[get-port] Unable to find an available port (tried 3000 on host "localhost"). Using alternative port 3001.
+
+  ➜ Local:    http://localhost:3001/
+  ➜ Network:  use --host to expose
+
+[nuxt:tailwindcss] i Using default Tailwind CSS file
+[nuxt:tailwindcss] i Tailwind Viewer: http://localhost:3001/_tailwind/
+√ Vite client built in 61ms
+√ Vite server built in 526ms
+[nitro] √ Nuxt Nitro server built in 1398ms
+i Vite server warmed up in 1ms
+i Vite client warmed up in 4ms

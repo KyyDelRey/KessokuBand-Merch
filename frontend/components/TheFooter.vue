@@ -10,7 +10,7 @@
       <div
         class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
       >
-        <div class="md:col-span-5">
+        <div class="md:col-span-5 min-w-0">
           <span class="nb-sticker bg-[#FFE600] text-[#0F0F0F] mb-2"
             >STARRY DISPATCH</span
           >
@@ -23,7 +23,7 @@
           </p>
         </div>
 
-        <div class="md:col-span-7">
+        <div class="md:col-span-7 min-w-0">
           <form
             @submit.prevent="handleSubscribe"
             class="flex flex-col sm:flex-row gap-3"
@@ -48,7 +48,7 @@
 
     <!-- Main Footer Columns -->
     <div
-      class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-xs"
+      class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 text-xs [&>div]:min-w-0"
     >
       <!-- Brand Info -->
       <div class="col-span-2 md:col-span-1 space-y-3">
@@ -184,7 +184,7 @@
           © 2026 <strong class="text-[#FF5D8F]">KESSOKU BAND</strong> / STARRY
           RECORDS. ALL RIGHTS RESERVED.
         </p>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-2">
           <span class="bg-[#FFE600] text-[#0F0F0F] px-2 py-0.5 font-bold"
             >BOCCHI</span
           >

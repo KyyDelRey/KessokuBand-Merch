@@ -4,8 +4,8 @@
     <div
       class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
     >
-      <div>
-        <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-2" style="color: var(--text-main);">
+      <div class="min-w-0">
+        <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-2" style="color: var(--text-main);">
           <NuxtLink
             to="/"
             class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] hover:text-[#0D0D11] transition-colors"
@@ -18,13 +18,13 @@
             BAND MERCH CATALOG
           </span>
         </nav>
-        <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight" style="color: var(--text-main);">
-          KESSOKU//MERCH ARCHIVE
+        <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight break-words" style="color: var(--text-main);">
+          KESSOKU//<wbr />MERCH ARCHIVE
         </h1>
       </div>
 
       <div
-        class="font-mono text-xs font-bold border-[3px] px-4 py-2"
+        class="shrink-0 self-start font-mono text-xs font-bold border-[3px] px-4 py-2"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 3px 3px 0px var(--shadow-btn);"
       >
         SHOWING
@@ -35,9 +35,20 @@
       </div>
     </div>
 
+    <button
+      ref="filterTrigger"
+      type="button"
+      class="nb-btn-white lg:hidden w-full px-4 py-3 mb-5 text-xs"
+      aria-controls="catalog-filter-panel"
+      :aria-expanded="filtersOpen"
+      @click="filtersOpen = !filtersOpen"
+    >
+      {{ filtersOpen ? '✕ CLOSE FILTER & SORT' : '⚙ FILTER & SORT' }}
+    </button>
+
     <div class="flex flex-col lg:flex-row gap-6">
       <!-- Sidebar Filter -->
-      <aside class="w-full lg:w-72 flex-shrink-0 nb-card p-5 h-fit space-y-6">
+      <aside id="catalog-filter-panel" class="w-full lg:w-72 flex-shrink-0 nb-card p-4 sm:p-5 h-fit space-y-6 lg:block" :class="filtersOpen ? 'block' : 'hidden'">
         <div
           class="flex items-center justify-between pb-3 border-b-[3px]"
           style="border-color: var(--border-main);"
@@ -68,7 +79,7 @@
           >
             Keyword Search
           </label>
-          <div class="flex gap-2">
+          <div class="flex min-w-0 gap-2">
             <input
               id="catalog-search"
               v-model="searchQuery"
@@ -97,12 +108,11 @@
               type="button"
               @click="selectCategory('')"
               :class="[
-                'w-full text-left py-2 px-3 border-2 font-bold uppercase transition-colors flex items-center justify-between',
+                'w-full min-h-11 lg:min-h-0 text-left py-2 px-3 border-2 border-[var(--border-main)] font-bold uppercase transition-colors flex items-center justify-between',
                 selectedCategory === ''
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[var(--bg-muted)]',
+                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-muted)]',
               ]"
-              :style="selectedCategory === '' ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
             >
               <span>All Drops</span>
               <span v-if="selectedCategory === ''" class="font-mono">✓</span>
@@ -113,12 +123,11 @@
               type="button"
               @click="selectCategory(String(cat.id))"
               :class="[
-                'w-full text-left py-2 px-3 border-2 font-bold uppercase transition-colors flex items-center justify-between',
+                'w-full min-h-11 lg:min-h-0 text-left py-2 px-3 border-2 border-[var(--border-main)] font-bold uppercase transition-colors flex items-center justify-between',
                 selectedCategory === String(cat.id)
-                  ? 'bg-[#38BDF8] shadow-[2px_2px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[var(--bg-muted)]',
+                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[2px_2px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-muted)]',
               ]"
-              :style="selectedCategory === String(cat.id) ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
             >
               <span class="truncate">{{ cat.name }}</span>
               <span v-if="selectedCategory === String(cat.id)" class="font-mono"
@@ -129,7 +138,17 @@
         </div>
 
         <!-- Price Range -->
-        <div class="pt-4 border-t-[3px] border-dashed border-[#0F0F0F]/30">
+        <div class="lg:hidden">
+          <label for="mobile-catalog-sort" class="block font-mono text-[11px] font-bold uppercase mb-2">Sort By</label>
+          <select id="mobile-catalog-sort" v-model="sortOption" class="nb-input text-xs" @change="applyFilters">
+            <option value="latest">Latest</option>
+            <option value="popular">Popular</option>
+            <option value="price_asc">Price: Low → High</option>
+            <option value="price_desc">Price: High → Low</option>
+          </select>
+        </div>
+
+        <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-soft)]">
           <h3 class="font-mono text-[11px] font-bold uppercase mb-2.5">
             Price Range (Rp)
           </h3>
@@ -168,10 +187,10 @@
       </aside>
 
       <!-- Product Area -->
-      <div class="flex-1 space-y-5">
+      <div class="flex-1 min-w-0 space-y-5">
         <!-- Top Sort Bar -->
         <div
-          class="nb-card p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs"
+          class="nb-card p-3.5 hidden lg:flex flex-wrap items-center justify-between gap-3 text-xs"
         >
           <div class="flex items-center gap-2 flex-wrap">
             <span class="font-mono font-bold uppercase mr-1">Sort By:</span>
@@ -233,9 +252,9 @@
         <!-- Search Query Info -->
         <div
           v-if="searchQuery"
-          class="nb-card bg-[#FFE600]/30 p-3 text-xs font-mono font-bold flex items-center justify-between"
+          class="nb-card bg-[#FFE600]/30 p-3 text-xs font-mono font-bold flex flex-wrap items-center justify-between gap-3 break-words"
         >
-          <span>SEARCH RESULTS FOR: "{{ searchQuery }}"</span>
+          <span class="min-w-0 [overflow-wrap:anywhere]">SEARCH RESULTS FOR: "{{ searchQuery }}"</span>
           <button
             type="button"
             @click="
@@ -251,7 +270,7 @@
         <!-- Loading -->
         <div
           v-if="loading"
-          class="nb-card p-16 text-center font-mono text-xs font-bold uppercase"
+          class="nb-card p-6 sm:p-16 text-center font-mono text-xs font-bold uppercase"
         >
           Loading Kessoku Band merch catalog...
         </div>
@@ -259,7 +278,7 @@
         <!-- Products Grid -->
         <div
           v-else-if="products.length > 0"
-          class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4"
+          class="merch-grid grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4"
         >
           <ProductCard
             v-for="product in products"
@@ -269,7 +288,7 @@
         </div>
 
         <!-- Empty -->
-        <div v-else class="nb-card p-14 text-center space-y-4">
+        <div v-else class="nb-card p-6 sm:p-14 text-center space-y-4">
           <span class="nb-sticker bg-[#FF4D4D] text-[#0F0F0F]">NO MATCHES</span>
           <h3 class="font-display text-xl uppercase">No Merch Found</h3>
           <p class="text-xs text-neutral-600 max-w-sm mx-auto">
@@ -300,6 +319,14 @@ const api = useApi();
 const products = ref<ProductItem[]>([]);
 const categories = ref<CategoryItem[]>([]);
 const loading = ref(true);
+const filtersOpen = ref(false);
+const filterTrigger = ref<HTMLButtonElement | null>(null);
+
+const closeFilters = () => {
+  if (!filtersOpen.value) return;
+  filtersOpen.value = false;
+  nextTick(() => filterTrigger.value?.focus());
+};
 
 const searchQuery = ref(String(route.query.q || ""));
 const selectedCategory = ref(String(route.query.category_id || ""));
@@ -364,6 +391,7 @@ const changeSort = (sort: string) => {
 };
 
 const applyFilters = () => {
+  closeFilters();
   const query: Record<string, string> = {};
   if (searchQuery.value) query.q = searchQuery.value;
   if (selectedCategory.value) query.category_id = selectedCategory.value;
@@ -376,6 +404,7 @@ const applyFilters = () => {
 };
 
 const resetFilters = () => {
+  closeFilters();
   searchQuery.value = "";
   selectedCategory.value = "";
   minPrice.value = "";

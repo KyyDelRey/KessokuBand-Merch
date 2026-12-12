@@ -5,7 +5,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- Left Hero Panel (Bocchi Pink) -->
         <div
-          class="lg:col-span-7 nb-card bg-[#FF5D8F] p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden"
+          class="lg:col-span-7 nb-card bg-[#FF5D8F] p-4 sm:p-10 flex flex-col justify-between relative overflow-hidden"
           style="color: #0D0D11;"
         >
           <div class="space-y-4 z-10">
@@ -19,12 +19,12 @@
             </div>
 
             <h1
-              class="font-display text-3xl sm:text-5xl xl:text-6xl uppercase tracking-tight leading-[0.95]"
+              class="font-display text-3xl sm:text-5xl xl:text-6xl uppercase tracking-tight leading-[0.95] [overflow-wrap:anywhere]"
               style="color: #0D0D11;"
             >
-              KESSOKU//BAND
+              KESSOKU//<wbr />BAND
               <span
-                class="block border-[3px] px-3 py-1 mt-2 w-fit"
+                class="block border-[3px] px-2 sm:px-3 py-1 mt-2 w-fit max-w-full"
                 style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
               >
                 LIVE DROP VOL. 01
@@ -41,17 +41,17 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-4 pt-6 z-10">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-6 z-10">
             <a
               href="#band-merch-catalog"
-              class="nb-btn-yellow px-7 py-3.5 text-xs sm:text-sm inline-flex items-center gap-2"
+              class="nb-btn-yellow w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
             >
               <span>SHOP THE DROP</span>
               <span>↓</span>
             </a>
             <NuxtLink
               to="/products"
-              class="nb-btn-white px-7 py-3.5 text-xs sm:text-sm inline-flex items-center gap-2"
+              class="nb-btn-white w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
             >
               <span>FULL CATALOG</span>
               <span>→</span>
@@ -59,81 +59,65 @@
           </div>
         </div>
 
-        <!-- Right Column: Headliner Piece Card (Ryo Cyan Accent) -->
+        <!-- Right Column: STARRY Live Teaser Monitor (Ryo Cyan Accent) -->
         <div
-          class="lg:col-span-5 nb-card bg-[#38BDF8] p-6 flex flex-col justify-between"
+          class="lg:col-span-5 nb-card bg-[#38BDF8] text-[#0D0D11] p-4 pt-6 sm:p-6 flex flex-col justify-between gap-4 relative"
         >
-          <div
-            class="flex items-center justify-between gap-2 pb-3 border-b-[3px]"
-            style="border-color: var(--border-main);"
+          <span
+            class="nb-sticker bg-[#FFE600] text-[#0F0F0F] rotate-3 absolute -top-3 right-4 sm:right-6 z-10"
           >
-            <span class="nb-sticker bg-[#FFE600] text-[#0F0F0F]">
-              HEADLINER PIECE
-            </span>
-            <span
-              v-if="headlinerProduct"
-              class="font-mono text-xs font-bold bg-[#0F0F0F] text-[#FFE600] px-2.5 py-0.5"
-            >
-              SKU: KB-{{ String(headlinerProduct.id).padStart(3, "0") }}
-            </span>
-          </div>
+            ★ STARRY LIVE TEASER
+          </span>
+
+          <h2 class="font-display text-base sm:text-lg uppercase leading-tight">
+            STARRY Live Teaser Monitor
+          </h2>
 
           <div
-            v-if="headlinerProduct"
-            @click="navigateTo(`/products/${headlinerProduct.id}`)"
-            class="my-4 border-[3px] p-4 cursor-pointer group flex-1 flex flex-col justify-between"
-            style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
+            class="aspect-video w-full bg-[#0D0D11] border-[3px] border-[#0F0F0F] overflow-hidden relative"
           >
-            <div
-              class="aspect-[4/3] w-full border-2 overflow-hidden mb-3"
-              style="background-color: var(--bg-muted); border-color: var(--border-main);"
-            >
-              <img
-                :src="headlinerProduct.image_url"
-                :alt="headlinerProduct.name"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
+            <video
+              ref="teaserVideo"
+              src="/videos/kessoku-teaser.mp4"
+              autoplay
+              :muted="isMuted"
+              loop
+              playsinline
+              aria-label="Kessoku Band live teaser"
+              class="w-full h-full object-cover"
+            />
 
-            <div>
+            <div class="absolute inset-x-2 bottom-2 flex items-end justify-between gap-2">
               <span
-                class="font-mono text-[10px] font-bold uppercase bg-[#FF5D8F] border border-[#0F0F0F] px-1.5 py-0.5"
+                class="min-w-0 bg-[#0D0D11]/90 text-[#F4F3EE] px-1.5 py-1 font-mono text-[8px] sm:text-[10px] leading-relaxed"
               >
-                {{ headlinerProduct.category?.name || "LIMITED DROP" }}
+                VISUAL EDIT // @ORIELOO
               </span>
-              <h2
-                class="font-display text-lg uppercase leading-tight mt-2 group-hover:underline"
+              <button
+                type="button"
+                class="nb-btn-yellow shrink-0 px-3 py-1.5 text-xs"
+                aria-label="Teaser sound"
+                :aria-pressed="!isMuted"
+                @click="toggleTeaserSound"
               >
-                {{ headlinerProduct.name }}
-              </h2>
+                {{ isMuted ? "🔇 MUTED" : "🔊 SOUND ON" }}
+              </button>
             </div>
           </div>
 
           <div
-            v-if="headlinerProduct"
-            class="flex items-center justify-between gap-3 pt-1"
+            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-[3px] border-[#0F0F0F]"
           >
-            <div>
-              <span class="font-mono text-[10px] font-bold uppercase block"
-                >DROP PRICE</span
-              >
-              <span class="font-mono text-2xl font-bold" style="color: var(--text-main);">
-                {{
-                  formatRupiah(
-                    headlinerProduct.discount_price > 0
-                      ? headlinerProduct.discount_price
-                      : headlinerProduct.price,
-                  )
-                }}
-              </span>
+            <div class="min-w-0">
+              <span class="font-mono text-[10px] font-bold uppercase block">HEADLINER PIECE</span>
+              <h3 class="font-display text-xl uppercase">DROP VOL. 01</h3>
             </div>
-            <button
-              type="button"
-              @click="copHeadliner"
-              class="nb-btn-yellow px-6 py-3 text-xs"
+            <NuxtLink
+              to="/products"
+              class="nb-btn-yellow w-full sm:w-auto px-4 py-3 text-xs inline-flex items-center justify-center"
             >
-              COP NOW →
-            </button>
+              SHOP THE DROP →
+            </NuxtLink>
           </div>
         </div>
       </div>
@@ -141,8 +125,8 @@
 
     <!-- 2. Band Member Color Strip -->
     <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="nb-card bg-[#FF5D8F] p-4 flex items-center justify-between">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 [&>.nb-card]:text-[#0D0D11]">
+        <div class="nb-card bg-[#FF5D8F] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
               >LEAD GUITAR</span
@@ -151,7 +135,7 @@
           </div>
           <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">PINK</span>
         </div>
-        <div class="nb-card bg-[#FFE600] p-4 flex items-center justify-between">
+        <div class="nb-card bg-[#FFE600] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
               >DRUMS / LEADER</span
@@ -162,7 +146,7 @@
           </div>
           <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">YELLOW</span>
         </div>
-        <div class="nb-card bg-[#38BDF8] p-4 flex items-center justify-between">
+        <div class="nb-card bg-[#38BDF8] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
               >BASS GUITAR</span
@@ -171,7 +155,7 @@
           </div>
           <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">CYAN</span>
         </div>
-        <div class="nb-card bg-[#FF4D4D] p-4 flex items-center justify-between">
+        <div class="nb-card bg-[#FF4D4D] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
               >VOCALS / GUITAR</span
@@ -188,14 +172,14 @@
       id="band-merch-catalog"
       class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10"
     >
-      <div class="nb-card p-6 sm:p-8">
+      <div class="nb-card p-3 sm:p-8">
         <div
           class="flex flex-col md:flex-row md:items-center justify-between pb-5 mb-6 border-b-[3px] gap-4"
           style="border-color: var(--border-main);"
         >
-          <div class="flex items-center gap-3">
+          <div class="flex min-w-0 items-center gap-3">
             <span
-              class="w-4 h-8 bg-[#FF5D8F] border-2 inline-block"
+              class="w-4 h-8 shrink-0 bg-[#FF5D8F] border-2 inline-block"
               style="border-color: var(--border-main);"
             ></span>
             <div>
@@ -216,12 +200,12 @@
               type="button"
               @click="activeCategoryId = null"
               :class="[
-                'px-3.5 py-2 border-2 uppercase transition-all',
+                'min-h-11 md:min-h-0 px-3.5 py-2 border-2 uppercase transition-all',
                 activeCategoryId === null
-                  ? 'bg-[#38BDF8] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#FFE600] hover:text-[#0D0D11]',
               ]"
-              :style="activeCategoryId === null ? 'color: #0D0D11; border-color: var(--border-main);' : 'color: var(--text-main); background-color: var(--bg-muted); border-color: var(--border-main);'"
+              style="border-color: var(--border-main);"
             >
               All Drops
             </button>
@@ -231,12 +215,12 @@
               type="button"
               @click="activeCategoryId = cat.id"
               :class="[
-                'px-3.5 py-2 border-2 uppercase transition-all',
+                'min-h-11 md:min-h-0 px-3.5 py-2 border-2 uppercase transition-all',
                 activeCategoryId === cat.id
-                  ? 'bg-[#38BDF8] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                  : 'hover:bg-[#FFE600]',
+                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#FFE600] hover:text-[#0D0D11]',
               ]"
-              :style="activeCategoryId === cat.id ? 'color: #0D0D11; border-color: var(--border-main);' : 'color: var(--text-main); background-color: var(--bg-muted); border-color: var(--border-main);'"
+              style="border-color: var(--border-main);"
             >
               {{ cat.name }}
             </button>
@@ -253,7 +237,7 @@
 
         <div
           v-else-if="filteredProducts.length > 0"
-          class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"
+          class="merch-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5"
         >
           <ProductCard
             v-for="product in filteredProducts"
@@ -276,7 +260,7 @@
         >
           <NuxtLink
             to="/products"
-            class="nb-btn-yellow inline-block px-8 py-3 text-xs"
+            class="nb-btn-yellow inline-block w-full sm:w-auto px-3 sm:px-8 py-3 text-xs"
           >
             OPEN FULL MERCH ARCHIVE →
           </NuxtLink>
@@ -288,18 +272,18 @@
 
 <script setup lang="ts">
 import { useApi } from "~/composables/useApi";
-import { useFormat } from "~/composables/useFormat";
-import { useCartStore } from "~/stores/cart";
-import { useAuthStore } from "~/stores/auth";
-import { useToast } from "~/composables/useToast";
 import type { ProductItem } from "~/components/ProductCard.vue";
 import type { CategoryItem } from "~/components/CategoryGrid.vue";
 
 const api = useApi();
-const { formatRupiah } = useFormat();
-const cartStore = useCartStore();
-const authStore = useAuthStore();
-const { showToast } = useToast();
+const teaserVideo = ref<HTMLVideoElement | null>(null);
+const isMuted = ref(true);
+
+const toggleTeaserSound = () => {
+  if (!teaserVideo.value) return;
+  isMuted.value = !isMuted.value;
+  teaserVideo.value.muted = isMuted.value;
+};
 
 const products = ref<ProductItem[]>([]);
 const categories = ref<CategoryItem[]>([]);
@@ -322,34 +306,10 @@ onMounted(async () => {
   }
 });
 
-const headlinerProduct = computed(() => {
-  return (
-    products.value.find((p) => p.stock > 0 && p.is_flash_sale) ||
-    products.value[0] ||
-    null
-  );
-});
-
 const filteredProducts = computed(() => {
   if (activeCategoryId.value === null) {
     return products.value;
   }
   return products.value.filter((p) => p.category_id === activeCategoryId.value);
 });
-
-const copHeadliner = async () => {
-  if (!headlinerProduct.value) return;
-  if (!authStore.isAuthenticated) {
-    showToast("Sign in dulu buat cop merch ini!", "warning");
-    navigateTo("/login");
-    return;
-  }
-
-  const res = await cartStore.addToCart(headlinerProduct.value.id, 1);
-  if (res.success) {
-    showToast(`${headlinerProduct.value.name} masuk ke bag!`, "success");
-  } else {
-    showToast(res.message || "Gagal menambahkan merch ke bag", "error");
-  }
-};
 </script>

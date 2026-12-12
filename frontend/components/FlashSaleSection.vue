@@ -1,9 +1,9 @@
 <template>
   <section v-if="products.length > 0" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 my-8">
-    <div class="nb-card overflow-hidden p-6 bg-[var(--bg-muted)]">
+    <div class="nb-card overflow-hidden p-3 sm:p-6 bg-[var(--bg-muted)]">
       <!-- Section Header with Countdown Timer -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-5 border-b-[3px] border-[var(--border-main)] gap-4">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="nb-sticker bg-[#FF5D8F] text-[#0D0D11] -rotate-2">FLASH DROP</span>
           <h2 class="font-display text-lg sm:text-xl text-[var(--text-main)] tracking-tight uppercase">
             Limited Time Deals
@@ -40,7 +40,7 @@
       </div>
 
       <!-- Deals Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+      <div class="merch-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
         <ProductCard
           v-for="item in products.slice(0, 6)"
           :key="item.id"

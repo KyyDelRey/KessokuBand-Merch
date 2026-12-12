@@ -1,23 +1,23 @@
 <template>
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-6 space-y-6">
     <!-- 1. Hero Banner Slider -->
-    <div class="relative border-[3px] border-[var(--border-main)] shadow-[6px_6px_0px_var(--shadow-card)] overflow-hidden h-72 sm:h-80 md:h-[400px] bg-[var(--bg-muted)] text-[var(--text-main)] group">
+    <div class="relative border-2 sm:border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-card)] sm:shadow-[6px_6px_0px_var(--shadow-card)] overflow-hidden h-[520px] sm:h-[580px] md:h-[400px] bg-[var(--bg-muted)] text-[var(--text-main)] group">
       <div v-if="slides.length > 0" class="w-full h-full relative">
         <transition-group name="fade">
           <div
             v-for="(slide, index) in slides"
             :key="slide.id"
             v-show="currentIndex === index"
-            class="absolute inset-0 w-full h-full flex flex-col md:flex-row items-center justify-between p-6 sm:p-10 md:p-14 cursor-pointer bg-halftone"
+            class="absolute inset-0 w-full h-full flex flex-col md:flex-row items-center justify-between gap-4 p-4 pb-20 sm:p-10 sm:pb-20 md:p-14 cursor-pointer bg-halftone"
             @click="navigateSlide(slide.link_url)"
           >
             <!-- Left Text Content -->
-            <div class="z-10 max-w-xl space-y-3 sm:space-y-4">
+            <div class="z-10 w-full md:w-auto md:flex-1 min-w-0 max-w-xl space-y-3 sm:space-y-4">
               <span class="nb-sticker bg-[#FF5D8F] text-[#0D0D11] -rotate-1">
                 LIMITED DROP // SEASON 2026
               </span>
-              <h2 class="font-display text-2xl sm:text-4xl md:text-5xl tracking-tight leading-none uppercase text-[var(--text-main)]">
-                <span class="bg-[#FFE600] px-2 py-0.5 border-[3px] border-[#0D0D11] inline-block text-[#0D0D11] shadow-[4px_4px_0px_var(--shadow-btn)]">
+              <h2 class="font-display text-xl sm:text-4xl md:text-5xl tracking-tight leading-none uppercase text-[var(--text-main)] [overflow-wrap:anywhere]">
+                <span class="max-w-full bg-[#FFE600] px-2 py-0.5 border-[3px] border-[#0D0D11] inline-block text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)]">
                   {{ slide.title }}
                 </span>
               </h2>
@@ -27,7 +27,7 @@
               <div class="pt-1">
                 <button
                   type="button"
-                  class="nb-btn-yellow px-6 py-3 text-xs flex items-center gap-2"
+                  class="nb-btn-yellow w-full sm:w-auto justify-center px-6 py-3 text-xs flex items-center gap-2"
                 >
                   <span>SHOP THE DROP</span>
                   <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -38,7 +38,7 @@
             </div>
 
             <!-- Right Hero Image -->
-            <div class="relative w-44 sm:w-64 md:w-80 aspect-square bg-[var(--bg-surface)] border-[3px] border-[var(--border-main)] shadow-[5px_5px_0px_var(--shadow-card)] p-3 flex items-center justify-center flex-shrink-0">
+            <div class="relative w-36 sm:w-52 md:w-80 max-w-full aspect-square bg-[var(--bg-surface)] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-card)] sm:shadow-[5px_5px_0px_var(--shadow-card)] p-3 flex items-center justify-center flex-shrink-0">
               <img
                 :src="slide.image_url"
                 :alt="slide.title"
@@ -53,7 +53,7 @@
         <button
           type="button"
           @click.stop="prevSlide"
-          class="absolute left-3 top-1/2 -translate-y-1/2 bg-[var(--bg-surface)] hover:bg-[#FFE600] text-[var(--text-main)] hover:text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] p-2 z-20 transition-colors"
+          class="absolute left-3 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 min-w-11 min-h-11 bg-[var(--bg-surface)] hover:bg-[#FFE600] text-[var(--text-main)] hover:text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] p-2 z-20 transition-colors"
           aria-label="Previous Slide"
         >
           <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -63,7 +63,7 @@
         <button
           type="button"
           @click.stop="nextSlide"
-          class="absolute right-3 top-1/2 -translate-y-1/2 bg-[var(--bg-surface)] hover:bg-[#FFE600] text-[var(--text-main)] hover:text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] p-2 z-20 transition-colors"
+          class="absolute right-3 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 min-w-11 min-h-11 bg-[var(--bg-surface)] hover:bg-[#FFE600] text-[var(--text-main)] hover:text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] p-2 z-20 transition-colors"
           aria-label="Next Slide"
         >
           <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -89,8 +89,8 @@
     </div>
 
     <!-- 2. Value Proposition 4-Column Bar -->
-    <div class="nb-card p-5 grid grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="flex items-center gap-3.5">
+    <div class="nb-card p-3 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+      <div class="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
         <div class="w-11 h-11 bg-[#FFE600] text-[#0D0D11] border-[3px] border-[var(--border-main)] flex items-center justify-center flex-shrink-0">
           <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
@@ -102,7 +102,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3.5">
+      <div class="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
         <div class="w-11 h-11 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] flex items-center justify-center flex-shrink-0">
           <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
@@ -114,7 +114,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3.5">
+      <div class="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
         <div class="w-11 h-11 bg-[#38BDF8] text-[#0D0D11] border-[3px] border-[var(--border-main)] flex items-center justify-center flex-shrink-0">
           <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
@@ -126,7 +126,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-3.5">
+      <div class="min-w-0 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
         <div class="w-11 h-11 bg-[#0D0D11] text-[#FFE600] border-[3px] border-[var(--border-main)] flex items-center justify-center flex-shrink-0">
           <svg class="w-5 h-5 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
@@ -143,7 +143,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <div
         @click="navigateTo('/products?category_id=1')"
-        class="nb-card-hover bg-[#FFE600] text-[#0D0D11] p-5 flex items-center justify-between cursor-pointer group"
+        class="nb-card-hover bg-[#FFE600] text-[#0D0D11] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 cursor-pointer group"
       >
         <div>
           <span class="nb-sticker bg-[#0D0D11] text-[#FFE600] mb-2">EXCLUSIVE DROP</span>
@@ -162,7 +162,7 @@
 
       <div
         @click="navigateTo('/products?category_id=2')"
-        class="nb-card-hover bg-[#FF5D8F] text-[#0D0D11] p-5 flex items-center justify-between cursor-pointer group"
+        class="nb-card-hover bg-[#FF5D8F] text-[#0D0D11] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 cursor-pointer group"
       >
         <div>
           <span class="nb-sticker bg-[var(--bg-surface)] text-[var(--text-main)] mb-2">HOT DROP</span>
@@ -181,7 +181,7 @@
 
       <div
         @click="navigateTo('/products?category_id=1')"
-        class="nb-card-hover bg-[#38BDF8] text-[#0D0D11] p-5 flex items-center justify-between cursor-pointer group"
+        class="nb-card-hover bg-[#38BDF8] text-[#0D0D11] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 cursor-pointer group"
       >
         <div>
           <span class="nb-sticker bg-[#FFE600] text-[#0D0D11] mb-2">PRO SERIES</span>

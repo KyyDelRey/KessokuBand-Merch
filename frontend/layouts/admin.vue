@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-main)] flex transition-colors duration-150">
+  <div class="min-h-screen min-w-0 bg-[var(--bg-canvas)] text-[var(--text-main)] flex transition-colors duration-150">
     <!-- Mobile Drawer Backdrop -->
     <div
       v-if="mobileDrawerOpen"
@@ -9,12 +9,19 @@
 
     <!-- Left Sidebar -->
     <aside
+      id="admin-mobile-menu"
+      ref="drawerPanelRef"
+      :role="isDesktop ? undefined : 'dialog'"
+      :aria-modal="mobileDrawerOpen ? true : undefined"
+      aria-label="Admin navigation"
+      :inert="!mobileDrawerOpen && !isDesktop"
+      tabindex="-1"
       :class="[
-        'fixed lg:sticky top-0 left-0 z-50 h-screen w-68 lg:w-64 bg-[var(--bg-surface)] border-r-[3px] border-[var(--border-main)] flex flex-col justify-between transition-transform duration-200 flex-shrink-0',
-        mobileDrawerOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+        'fixed lg:sticky top-0 left-0 z-50 h-[100dvh] lg:h-screen w-72 max-w-[calc(100vw-2rem)] lg:w-64 bg-[var(--bg-surface)] border-r-[3px] border-[var(--border-main)] flex flex-col justify-between transition-transform duration-200 flex-shrink-0 focus:outline-none',
+        mobileDrawerOpen ? 'translate-x-0 visible' : '-translate-x-full invisible lg:visible lg:translate-x-0'
       ]"
     >
-      <div class="overflow-y-auto flex-1">
+      <div class="overflow-y-auto overscroll-contain flex-1 min-h-0">
         <!-- Brand Logo -->
         <div class="p-4 border-b-[3px] border-[var(--border-main)] bg-[#FF5D8F] text-[#0D0D11] flex items-center justify-between gap-2">
           <NuxtLink to="/admin" class="block">
@@ -28,7 +35,7 @@
           <button
             type="button"
             @click="mobileDrawerOpen = false"
-            class="lg:hidden w-8 h-8 bg-[#FFE600] border-2 border-[#0D0D11] font-bold text-xs flex items-center justify-center"
+            class="lg:hidden w-11 h-11 shrink-0 bg-[#FFE600] border-2 border-[#0D0D11] font-bold text-xs flex items-center justify-center"
             aria-label="Close sidebar"
           >
             ✕
@@ -142,7 +149,7 @@
       </div>
 
       <!-- Footer Sidebar -->
-      <div class="p-3.5 border-t-[3px] border-[var(--border-main)] bg-[var(--bg-muted)] space-y-2.5 text-xs">
+      <div class="p-3.5 shrink-0 border-t-[3px] border-[var(--border-main)] bg-[var(--bg-muted)] space-y-2.5 text-xs">
         <div class="bg-[var(--bg-surface)] border-2 border-[var(--border-main)] p-2.5">
           <span class="font-mono text-[10px] font-bold uppercase text-[var(--text-muted)] block">LOGGED IN AS</span>
           <span class="font-mono text-[11px] font-bold truncate block">
@@ -180,17 +187,19 @@
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Top Bar -->
       <header class="sticky top-0 z-30 bg-[var(--bg-surface)] border-b-[3px] border-[var(--border-main)] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
+        <div class="flex min-w-0 flex-wrap items-center gap-3">
           <button
             type="button"
+            ref="drawerTriggerRef"
             @click="mobileDrawerOpen = true"
-            class="lg:hidden nb-btn-white px-2.5 py-1.5 text-xs"
-            aria-label="Open menu"
+            class="lg:hidden nb-btn-white min-h-11 px-2.5 py-1.5 text-xs"
+            aria-controls="admin-mobile-menu"
+            :aria-expanded="mobileDrawerOpen"
           >
-            ☰
+            ☰ ADMIN MENU
           </button>
-          <div>
-            <h1 class="font-display text-lg sm:text-xl uppercase tracking-tight leading-none">
+          <div class="min-w-0">
+            <h1 class="font-display text-lg sm:text-xl uppercase tracking-tight leading-tight lg:leading-none break-words">
               {{ pageTitle }}
             </h1>
             <p class="font-mono text-[10px] font-bold text-[var(--text-muted)] uppercase mt-1">
@@ -199,7 +208,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2.5">
           <span class="hidden sm:inline-block font-mono text-[11px] font-bold bg-[var(--bg-muted)] border-2 border-[var(--border-main)] px-3 py-1.5">
             LAST 30 DAYS
           </span>
@@ -212,7 +221,7 @@
         </div>
       </header>
 
-      <main class="flex-1 p-4 sm:p-6 lg:p-8">
+      <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
         <slot />
       </main>
     </div>
@@ -227,7 +236,12 @@ const authStore = useAuthStore();
 const { apiFetch } = useApi();
 const { isDark, toggleTheme, initTheme } = useTheme();
 
-const mobileDrawerOpen = ref(false);
+const {
+  isOpen: mobileDrawerOpen,
+  isDesktop,
+  triggerRef: drawerTriggerRef,
+  panelRef: drawerPanelRef,
+} = useMobileDrawer(1024);
 const pendingCount = ref(0);
 
 const pageTitle = computed(() => {

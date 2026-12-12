@@ -2,21 +2,21 @@
   <div class="min-h-screen bg-halftone text-[var(--text-main)] flex flex-col justify-between transition-colors duration-150">
     <!-- Mini Header -->
     <header class="bg-[var(--bg-surface)] border-b-[3px] border-[var(--border-main)] py-3.5">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-3">
         <NuxtLink to="/" class="flex items-center gap-3">
-          <div class="px-2.5 py-1.5 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-lg uppercase leading-none">
-            KESSOKU//MERCH
+          <div class="px-2.5 py-1.5 bg-[#FF5D8F] text-[#0D0D11] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-base sm:text-lg uppercase leading-none">
+            KESSOKU<span class="block sm:inline">//MERCH</span>
           </div>
         </NuxtLink>
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
           <button
             type="button"
             @click="toggleTheme"
-            class="nb-btn-white px-3 py-1.5 font-mono text-[11px]"
+            class="nb-btn-white inline-flex items-center justify-center px-2 sm:px-3 py-1.5 font-mono text-[11px]"
           >
             {{ isDark ? "☀ LIGHT" : "☾ DARK" }}
           </button>
-          <NuxtLink to="/" class="nb-btn-white px-4 py-1.5 text-xs">
+          <NuxtLink to="/" class="nb-btn-white inline-flex items-center justify-center px-2 sm:px-4 py-1.5 text-[11px] sm:text-xs">
             ← STORE
           </NuxtLink>
         </div>
@@ -24,10 +24,10 @@
     </header>
 
     <!-- Main Centered Card -->
-    <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <main class="flex-1 min-w-0 flex items-center justify-center px-4 py-8 sm:py-12">
       <div class="nb-card w-full max-w-md overflow-hidden">
         <!-- Card Accent Banner -->
-        <div class="bg-[#FF5D8F] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-6 py-4 flex items-center justify-between">
+        <div class="bg-[#FF5D8F] text-[#0D0D11] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <span class="nb-sticker bg-[#FFE600] text-[#0D0D11] mb-1">STARRY PASS</span>
             <h1 class="font-display text-2xl uppercase tracking-tight">SIGN IN</h1>
@@ -37,7 +37,7 @@
           </span>
         </div>
 
-        <div class="p-6 sm:p-8 space-y-5">
+        <div class="p-4 sm:p-8 space-y-5">
           <div
             v-if="errorMessage"
             class="bg-[#FF4D4D] text-[#0D0D11] border-[3px] border-[var(--border-main)] p-3 text-xs font-bold"
@@ -89,7 +89,7 @@
             <p class="font-mono font-bold uppercase text-[11px]">
               ⚡ Quick Test Accounts:
             </p>
-            <div class="flex gap-2">
+            <div class="flex flex-col min-[360px]:flex-row gap-2">
               <button
                 type="button"
                 @click="fillAdmin"
@@ -118,7 +118,7 @@
     </main>
 
     <!-- Mini Footer -->
-    <footer class="bg-[var(--bg-surface)] text-[var(--text-muted)] border-t-[3px] border-[var(--border-main)] py-4 text-center font-mono text-[11px]">
+    <footer class="bg-[var(--bg-surface)] text-[var(--text-muted)] border-t-[3px] border-[var(--border-main)] px-4 py-4 text-center font-mono text-[11px]">
       © 2026 <span class="text-[#FF5D8F] font-bold">KESSOKU BAND</span> / STARRY RECORDS. ALL RIGHTS RESERVED.
     </footer>
   </div>

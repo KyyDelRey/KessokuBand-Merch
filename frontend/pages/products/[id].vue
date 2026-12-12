@@ -29,22 +29,22 @@
         {{ product?.category?.name || "MERCH" }}
       </NuxtLink>
       <span>/</span>
-      <span class="truncate max-w-xs uppercase">{{ product?.name }}</span>
+      <span class="min-w-0 truncate max-w-full sm:max-w-xs uppercase">{{ product?.name }}</span>
     </nav>
 
     <!-- Main Product Card -->
-    <div v-if="product" class="nb-card p-6 md:p-8">
+    <div v-if="product" class="nb-card p-4 sm:p-6 md:p-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Left Column: Vertical Thumbnails + Main 4:5 Preview -->
-        <div class="lg:col-span-6 flex flex-col-reverse sm:flex-row gap-4">
-          <div class="flex sm:flex-col gap-3 flex-shrink-0">
+        <div class="lg:col-span-6 min-w-0 flex flex-col-reverse sm:flex-row gap-4">
+          <div class="flex sm:flex-col gap-3 flex-shrink-0 max-w-full overflow-x-auto sm:overflow-visible pb-1 sm:pb-0">
             <button
               v-for="(img, idx) in galleryImages"
               :key="idx"
               type="button"
               @click="selectedImage = img"
               :class="[
-                'w-20 h-20 border-[3px] border-[#0F0F0F] p-1 bg-[#F4F3EE] overflow-hidden transition-all flex items-center justify-center',
+                'w-16 h-16 sm:w-20 sm:h-20 shrink-0 border-[3px] border-[var(--border-main)] p-1 bg-[var(--bg-muted)] overflow-hidden transition-all flex items-center justify-center',
                 selectedImage === img
                   ? 'bg-[#FFE600] shadow-[3px_3px_0px_#0F0F0F]'
                   : 'opacity-75 hover:opacity-100',
@@ -64,7 +64,7 @@
           </div>
 
           <div
-            class="flex-1 border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] bg-[#F4F3EE] flex items-center justify-center relative group aspect-[4/5] max-h-[520px] overflow-hidden"
+            class="w-full sm:w-auto sm:flex-1 min-w-0 border-[3px] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)] bg-[var(--bg-muted)] flex items-center justify-center relative group aspect-[4/5] max-h-[520px] overflow-hidden"
           >
             <span
               v-if="product.stock <= 0"
@@ -92,7 +92,7 @@
         </div>
 
         <!-- Right Column: Info & Actions -->
-        <div class="lg:col-span-6 flex flex-col justify-between">
+        <div class="lg:col-span-6 min-w-0 flex flex-col justify-between">
           <div class="space-y-4">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="nb-sticker bg-[#38BDF8] text-[#0F0F0F]">
@@ -106,12 +106,12 @@
             </div>
 
             <h1
-              class="font-display text-2xl sm:text-3xl text-[#0F0F0F] leading-tight uppercase"
+              class="font-display text-2xl sm:text-3xl text-[var(--text-main)] break-words leading-tight uppercase"
             >
               {{ product.name }}
             </h1>
 
-            <div class="flex items-center gap-3 font-mono text-xs font-bold">
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs font-bold">
               <div class="flex">
                 <svg
                   v-for="i in 5"
@@ -134,7 +134,7 @@
               class="bg-[#FFE600] border-[3px] p-4 flex items-baseline gap-3 flex-wrap"
               style="border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn); color: #0D0D11;"
             >
-              <span class="font-mono text-3xl font-bold">
+              <span class="font-mono text-2xl sm:text-3xl break-words font-bold">
                 {{
                   formatRupiah(
                     product.discount_price > 0
@@ -157,7 +157,7 @@
 
             <!-- Size Selector (S / M / L / XL) -->
             <div class="pt-1">
-              <div class="flex items-center justify-between mb-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs font-bold uppercase" style="color: var(--text-main);"
                   >SELECT SIZE / EDITION</span
                 >
@@ -175,12 +175,12 @@
                   type="button"
                   @click="selectedSize = size"
                   :class="[
-                    'py-2.5 border-[3px] font-mono text-xs font-bold uppercase transition-all',
+                    'min-h-11 py-2.5 border-[3px] font-mono text-xs font-bold uppercase transition-all',
                     selectedSize === size
-                      ? 'bg-[#FF5D8F] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                      : 'hover:bg-[#FFE600]',
+                      ? 'bg-[#FF5D8F] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FFE600] hover:text-[#0D0D11]',
                   ]"
-                  :style="selectedSize === size ? 'color: #0D0D11; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
+                  style="border-color: var(--border-main);"
                 >
                   {{ size }}
                 </button>
@@ -215,7 +215,7 @@
             </div>
 
             <!-- Availability -->
-            <div class="font-mono text-xs font-bold">
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold [&>span:not(:first-child)]:text-[#0D0D11]">
               <span>STOCK STATUS: </span>
               <span
                 v-if="product.stock > 10"
@@ -238,16 +238,16 @@
             </div>
 
             <!-- Quantity & + BAG -->
-            <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-2">
               <div
-                class="flex items-center border-[3px] shadow-[3px_3px_0px_var(--shadow-btn)]"
+                class="flex self-start items-center border-[3px] shadow-[3px_3px_0px_var(--shadow-btn)]"
                 style="border-color: var(--border-main); background-color: var(--bg-surface);"
               >
                 <button
                   type="button"
                   @click="quantity > 1 ? quantity-- : null"
                   aria-label="Decrease quantity"
-                  class="px-4 py-2.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold transition-colors"
+                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold transition-colors"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   -
@@ -258,14 +258,14 @@
                   min="1"
                   :max="product.stock"
                   aria-label="Quantity"
-                  class="w-16 text-center py-2.5 font-mono text-sm font-bold focus:outline-none"
+                  class="w-16 min-h-11 text-center py-2.5 font-mono text-sm font-bold focus:outline-none"
                   style="color: var(--text-main); background-color: var(--bg-surface);"
                 />
                 <button
                   type="button"
                   @click="quantity < product.stock ? quantity++ : null"
                   aria-label="Increase quantity"
-                  class="px-4 py-2.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold transition-colors"
+                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold transition-colors"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   +
@@ -276,19 +276,19 @@
                 type="button"
                 @click="handleAddToCart"
                 :disabled="product.stock <= 0"
-                class="nb-btn-yellow px-8 py-3 text-xs flex items-center gap-2"
+                class="nb-btn-yellow min-h-11 w-full sm:w-auto px-8 py-3 text-xs flex items-center justify-center gap-2"
               >
-                <span>{{ product.stock <= 0 ? "SOLD OUT" : "+ BAG" }}</span>
+                <span>{{ product.stock <= 0 ? "SOLD OUT" : "ADD TO BAG" }}</span>
               </button>
             </div>
 
             <!-- Wishlist & Share -->
-            <div class="flex items-center gap-3 pt-2">
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <button
                 type="button"
                 @click="toggleWishlist"
                 class="nb-btn-white px-4 py-2 text-xs flex items-center gap-1.5"
-                :class="isWishlisted ? 'bg-[#FF5D8F]' : ''"
+                :class="isWishlisted ? 'bg-[#FF5D8F] text-[#0D0D11]' : ''"
               >
                 <span>{{
                   isWishlisted ? "♥ IN WISHLIST" : "♡ SAVE TO WISHLIST"
@@ -307,16 +307,16 @@
       </div>
 
       <!-- Bottom Tabs -->
-      <div class="mt-12 pt-8 border-t-[3px] border-[#0F0F0F]">
+      <div class="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t-[3px] border-[var(--border-main)]">
         <div class="flex flex-wrap items-center gap-2 mb-6">
           <button
             type="button"
             @click="activeTab = 'desc'"
             :class="[
-              'px-5 py-2.5 border-[3px] border-[#0F0F0F] font-bold text-xs uppercase tracking-wider transition-colors',
+              'min-h-11 px-3 sm:px-5 py-2.5 border-[3px] border-[var(--border-main)] font-bold text-xs uppercase tracking-wider transition-colors',
               activeTab === 'desc'
-                ? 'bg-[#FFE600] shadow-[3px_3px_0px_#0F0F0F]'
-                : 'bg-[#F4F3EE] hover:bg-white',
+                ? 'bg-[#FFE600] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
             Description
@@ -325,10 +325,10 @@
             type="button"
             @click="activeTab = 'info'"
             :class="[
-              'px-5 py-2.5 border-[3px] border-[#0F0F0F] font-bold text-xs uppercase tracking-wider transition-colors',
+              'min-h-11 px-3 sm:px-5 py-2.5 border-[3px] border-[var(--border-main)] font-bold text-xs uppercase tracking-wider transition-colors',
               activeTab === 'info'
-                ? 'bg-[#38BDF8] shadow-[3px_3px_0px_#0F0F0F]'
-                : 'bg-[#F4F3EE] hover:bg-white',
+                ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
             Specs &amp; Sizing
@@ -337,10 +337,10 @@
             type="button"
             @click="activeTab = 'reviews'"
             :class="[
-              'px-5 py-2.5 border-[3px] border-[#0F0F0F] font-bold text-xs uppercase tracking-wider transition-colors',
+              'min-h-11 px-3 sm:px-5 py-2.5 border-[3px] border-[var(--border-main)] font-bold text-xs uppercase tracking-wider transition-colors',
               activeTab === 'reviews'
-                ? 'bg-[#FF5D8F] shadow-[3px_3px_0px_#0F0F0F]'
-                : 'bg-[#F4F3EE] hover:bg-white',
+                ? 'bg-[#FF5D8F] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)]'
+                : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
             Fan Reviews ({{ (product.sold_count || 1) * 2 }})
@@ -348,26 +348,26 @@
         </div>
 
         <div
-          class="bg-[#F4F3EE] border-[3px] border-[#0F0F0F] p-6 text-xs leading-relaxed"
+          class="bg-[var(--bg-muted)] text-[var(--text-main)] border-[3px] border-[var(--border-main)] p-3 sm:p-6 text-xs break-words leading-relaxed"
         >
           <div v-if="activeTab === 'desc'" class="space-y-3">
-            <p class="text-sm font-bold text-[#0F0F0F]">
+            <p class="text-sm font-bold text-[var(--text-main)]">
               {{
                 product.description ||
                 "Official Kessoku Band // STARRY Records merch release."
               }}
             </p>
-            <p class="text-neutral-700">
+            <p class="text-[var(--text-muted)]">
               Produced in limited batches for Kessoku Band live performances at
               Shimokitazawa STARRY.
             </p>
           </div>
 
-          <div v-else-if="activeTab === 'info'">
+          <div v-else-if="activeTab === 'info'" class="nb-table-scroll">
             <table class="w-full max-w-lg border-collapse font-mono text-xs">
               <tbody>
                 <tr class="border-b-2 border-[#0F0F0F]/20">
-                  <td class="py-2 font-bold w-40">SKU</td>
+                  <td class="py-2 pr-3 font-bold w-28 sm:w-40">SKU</td>
                   <td class="py-2">
                     KB-{{ String(product.id).padStart(3, "0") }}
                   </td>
@@ -389,11 +389,11 @@
           </div>
 
           <div v-else-if="activeTab === 'reviews'" class="space-y-4">
-            <div class="bg-white border-[3px] border-[#0F0F0F] p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
+            <div class="bg-[var(--bg-surface)] text-[var(--text-main)] border-[3px] border-[var(--border-main)] p-3 sm:p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex min-w-0 items-center gap-2.5">
                   <div
-                    class="w-8 h-8 bg-[#FF5D8F] border-2 border-[#0F0F0F] text-[#0F0F0F] flex items-center justify-center font-mono font-bold text-xs"
+                    class="w-8 h-8 shrink-0 bg-[#FF5D8F] border-2 border-[#0F0F0F] text-[#0F0F0F] flex items-center justify-center font-mono font-bold text-xs"
                   >
                     K
                   </div>

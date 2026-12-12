@@ -2,7 +2,7 @@
   <div class="space-y-5">
     <!-- Toolbar -->
     <div class="nb-card p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-      <div class="flex-1 min-w-[220px] max-w-md">
+      <div class="w-full sm:flex-1 min-w-0 sm:min-w-[220px] max-w-md">
         <input
           v-model="searchQuery"
           @input="fetchProducts"
@@ -12,7 +12,7 @@
         />
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3">
         <span class="font-mono font-bold text-[var(--text-muted)]">
           TOTAL: <strong class="text-[var(--text-main)]">{{ products.length }} ITEMS</strong>
         </span>
@@ -28,20 +28,20 @@
 
     <!-- Products Table -->
     <div class="nb-card overflow-hidden">
-      <div class="overflow-x-auto text-xs">
-        <table class="w-full text-left border-collapse">
+      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Merch catalog table, scroll horizontally">
+        <table class="w-full min-w-[960px] text-left border-collapse">
           <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
             <tr>
-              <th class="p-4">SKU</th>
+              <th class="p-4 whitespace-nowrap">SKU</th>
               <th class="p-4">Photo</th>
               <th class="p-4">Merch Name</th>
               <th class="p-4">Category</th>
-              <th class="p-4">Price</th>
-              <th class="p-4">Promo</th>
+              <th class="p-4 whitespace-nowrap">Price</th>
+              <th class="p-4 whitespace-nowrap">Promo</th>
               <th class="p-4">Stock</th>
               <th class="p-4">Sold</th>
               <th class="p-4">Featured</th>
-              <th class="p-4 text-right">Actions</th>
+              <th class="p-4 text-right whitespace-nowrap">Actions</th>
             </tr>
           </thead>
           <tbody class="divide-y-2 divide-[var(--border-main)]/20">
@@ -57,10 +57,10 @@
                 <img
                   :src="p.image_url"
                   :alt="p.name"
-                  class="w-12 h-12 object-cover border-2 border-[var(--border-main)] bg-[var(--bg-muted)]"
+                  class="w-12 min-w-12 h-12 object-cover border-2 border-[var(--border-main)] bg-[var(--bg-muted)]"
                 />
               </td>
-              <td class="p-4 max-w-xs">
+              <td class="p-4 min-w-[180px] max-w-xs">
                 <div class="font-bold line-clamp-1">{{ p.name }}</div>
                 <div class="text-[10px] text-[var(--text-muted)] truncate">{{ p.description }}</div>
               </td>
@@ -121,18 +121,19 @@
     <!-- Modal Create / Edit Product -->
     <div
       v-if="modalOpen"
-      class="fixed inset-0 bg-[#0D0D11]/75 z-50 flex items-center justify-center p-4"
+      class="fixed inset-0 bg-[#0D0D11]/75 z-[80] flex items-center justify-center p-4"
       @click.self="modalOpen = false"
     >
-      <div class="nb-card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 text-xs">
-        <div class="flex items-center justify-between pb-3 border-b-[3px] border-[var(--border-main)]">
+      <div class="nb-card nb-modal-panel max-w-lg w-full p-4 sm:p-6 space-y-4 text-xs">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
           <h3 class="font-display text-base uppercase">
             {{ isEdit ? "EDIT MERCH ITEM" : "ADD NEW MERCH" }}
           </h3>
           <button
             type="button"
             @click="modalOpen = false"
-            class="w-8 h-8 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] font-bold"
+            aria-label="Close merch form"
           >
             ✕
           </button>
@@ -151,7 +152,7 @@
             <input v-model="formData.name" type="text" required class="nb-input py-2 text-xs" />
           </div>
 
-          <div class="grid grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block font-mono font-bold uppercase mb-1">Price (Rp)</label>
               <input v-model.number="formData.price" type="number" required min="0" class="nb-input py-2 text-xs font-mono" />
@@ -176,12 +177,12 @@
             <textarea v-model="formData.description" rows="3" class="nb-input py-2 text-xs"></textarea>
           </div>
 
-          <label class="flex items-center gap-2 font-mono font-bold uppercase cursor-pointer">
-            <input type="checkbox" v-model="formData.is_flash_sale" class="w-4 h-4 accent-[#FF5D8F]" />
+          <label class="min-h-11 md:min-h-0 flex items-center gap-2 font-mono font-bold uppercase cursor-pointer">
+            <input type="checkbox" v-model="formData.is_flash_sale" class="w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#FF5D8F]" />
             <span>Highlight as Featured / Headliner Drop</span>
           </label>
 
-          <div class="flex justify-end gap-2.5 pt-2">
+          <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
             <button type="button" @click="modalOpen = false" class="nb-btn-white px-4 py-2 text-xs">
               CANCEL
             </button>

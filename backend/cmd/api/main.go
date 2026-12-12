@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"log"
+	"os"
 
 	"ecommerce-backend/internal/config"
 	"ecommerce-backend/internal/database"
@@ -27,6 +28,11 @@ func main() {
 	corsConfig.AllowHeaders = []string{"Origin", "Content-Type", "Accept", "Authorization"}
 	corsConfig.AllowMethods = []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"}
 	r.Use(cors.New(corsConfig))
+
+	// Static uploads (opsional)
+	if _, err := os.Stat("./uploads"); err == nil {
+		r.Static("/uploads", "./uploads")
+	}
 
 	// Inisialisasi Handler
 	authHandler := handlers.NewAuthHandler(cfg)

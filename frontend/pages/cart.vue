@@ -1,7 +1,7 @@
 <template>
   <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full">
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 font-mono text-xs font-bold mb-6" style="color: var(--text-main);">
+    <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-6" style="color: var(--text-main);">
       <NuxtLink
         to="/"
         class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
@@ -18,7 +18,7 @@
     <!-- Not Logged In -->
     <div
       v-if="!authStore.isAuthenticated"
-      class="nb-card p-12 text-center space-y-4"
+      class="nb-card p-6 sm:p-12 text-center space-y-4"
     >
       <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">AUTH REQUIRED</span>
       <h1 class="font-display text-2xl uppercase">Sign In To View Your Bag</h1>
@@ -37,7 +37,7 @@
     <!-- Empty Cart -->
     <div
       v-else-if="cartStore.items.length === 0"
-      class="nb-card p-12 text-center space-y-4"
+      class="nb-card p-6 sm:p-12 text-center space-y-4"
     >
       <div
         class="w-16 h-16 bg-[#FFE600] border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] flex items-center justify-center mx-auto"
@@ -69,8 +69,8 @@
 
     <!-- Cart Items + Receipt Summary -->
     <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-8 space-y-4">
-        <div class="flex items-center justify-between">
+      <div class="lg:col-span-8 min-w-0 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <h1 class="font-display text-2xl uppercase tracking-tight">
             YOUR BAG ({{ cartStore.totalCount }})
           </h1>
@@ -85,12 +85,12 @@
         <div
           v-for="item in cartStore.items"
           :key="item.id"
-          class="nb-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="nb-card p-3 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
         >
           <div class="flex items-center gap-4 flex-1 min-w-0">
             <NuxtLink
               :to="`/products/${item.product.id}`"
-              class="w-20 h-20 border-[3px] p-1 flex-shrink-0 flex items-center justify-center overflow-hidden"
+              class="w-16 h-16 sm:w-20 sm:h-20 border-[3px] p-1 flex-shrink-0 flex items-center justify-center overflow-hidden"
               style="background-color: var(--bg-muted); border-color: var(--border-main);"
             >
               <img
@@ -131,7 +131,7 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-between sm:justify-end gap-4">
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-3 md:gap-4">
             <div
               class="flex items-center border-[3px] shadow-[2px_2px_0px_var(--shadow-btn)]"
               style="border-color: var(--border-main); background-color: var(--bg-surface);"
@@ -141,7 +141,7 @@
                 @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
                 :disabled="item.quantity <= 1"
                 aria-label="Decrease quantity"
-                class="px-3 py-1.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#FFE600] border-r-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
                 style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
                 -
@@ -154,14 +154,14 @@
                 @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
                 :disabled="item.quantity >= item.product.stock"
                 aria-label="Increase quantity"
-                class="px-3 py-1.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
+                class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#FFE600] border-l-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
                 style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
                 +
               </button>
             </div>
 
-            <div class="text-right min-w-[100px]">
+            <div class="text-right min-w-0 md:min-w-[100px]">
               <span class="font-mono text-sm font-bold block">
                 {{
                   formatRupiah(
@@ -176,7 +176,7 @@
             <button
               type="button"
               @click="cartStore.removeItem(item.id)"
-              class="w-9 h-9 bg-white hover:bg-[#FF4D4D] border-2 border-[#0F0F0F] shadow-[2px_2px_0px_#0F0F0F] flex items-center justify-center font-bold text-xs transition-colors"
+              class="w-11 h-11 md:w-9 md:h-9 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FF4D4D] hover:text-[#0D0D11] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
               title="Remove Item"
               aria-label="Remove item"
             >
@@ -187,9 +187,9 @@
       </div>
 
       <!-- Receipt Summary -->
-      <aside class="lg:col-span-4 nb-card p-6 space-y-5">
+      <aside class="lg:col-span-4 nb-card p-4 sm:p-6 space-y-5">
         <div
-          class="pb-3 border-b-[3px] flex items-center justify-between"
+          class="pb-3 border-b-[3px] flex flex-wrap items-center justify-between gap-2"
           style="border-color: var(--border-main);"
         >
           <h2 class="font-display text-base uppercase" style="color: var(--text-main);">ORDER MANIFEST</h2>
@@ -200,22 +200,22 @@
           class="space-y-2.5 font-mono text-xs border-b-[3px] border-dashed pb-4"
           style="border-color: var(--border-soft); color: var(--text-main);"
         >
-          <div class="flex justify-between">
+          <div class="flex flex-wrap justify-between gap-2">
             <span style="color: var(--text-muted);">TOTAL ITEMS</span>
             <span class="font-bold">{{ cartStore.totalCount }} PCS</span>
           </div>
-          <div class="flex justify-between">
+          <div class="flex flex-wrap justify-between gap-2">
             <span style="color: var(--text-muted);">MERCH SUBTOTAL</span>
             <span class="font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
           </div>
-          <div class="flex justify-between">
+          <div class="flex flex-wrap justify-between gap-2">
             <span style="color: var(--text-muted);">BONUS</span>
             <span class="font-bold" style="color: var(--text-main);">CABLE-TIE WRISTBAND</span>
           </div>
         </div>
 
         <div
-          class="bg-[#FFE600] border-[3px] p-4 flex items-center justify-between"
+          class="bg-[#FFE600] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
           style="color: #0D0D11; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
         >
           <span class="font-display text-xs uppercase">EST. SUBTOTAL</span>

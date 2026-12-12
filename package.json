@@ -1,8 +1,8 @@
 {
-  "name": "shopee-ecommerce-fullstack",
+  "name": "KessokuBand-Merchendise",
   "version": "1.0.0",
   "private": true,
-  "description": "Aplikasi E-Commerce Shopee Praktik Perkuliahan (Golang Gin + Nuxt 3 + Bun + MySQL)",
+  "description": "Aplikasi E-Commerce Praktik Perkuliahan (Golang Gin + Nuxt 3 + Bun + MySQL)",
   "scripts": {
     "dev": "bun run ./scripts/dev-tui.ts",
     "dev:backend": "cd backend && air",
@@ -17,7 +17,7 @@
     "air",
     "nuxt",
     "bun",
-    "shopee"
+    "mysql"
   ],
   "module": "index.ts",
   "type": "module",

@@ -3,7 +3,7 @@
     class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 w-full space-y-6"
   >
     <!-- Breadcrumb -->
-    <nav class="flex items-center gap-2 font-mono text-xs font-bold" style="color: var(--text-main);">
+    <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold" style="color: var(--text-main);">
       <NuxtLink
         to="/"
         class="border-2 px-2.5 py-0.5 hover:bg-[#FFE600] transition-colors"
@@ -27,11 +27,11 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Left Column -->
-      <div class="lg:col-span-8 space-y-6">
+      <div class="lg:col-span-8 min-w-0 space-y-6">
         <!-- 1. Delivery & Shipping Address -->
-        <section class="nb-card p-6">
+        <section class="nb-card p-4 sm:p-6">
           <div
-            class="flex items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[#0F0F0F]"
+            class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
             <span class="nb-sticker bg-[#38BDF8] text-[#0F0F0F]">STEP 01</span>
             <h1 class="font-display text-base sm:text-lg uppercase">
@@ -104,9 +104,9 @@
         </section>
 
         <!-- 2. Shipping Courier Radio Cards -->
-        <section class="nb-card p-6">
+        <section class="nb-card p-4 sm:p-6">
           <div
-            class="flex items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[#0F0F0F]"
+            class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
             <span class="nb-sticker bg-[#FFE600] text-[#0F0F0F]">STEP 02</span>
             <h2 class="font-display text-base sm:text-lg uppercase">
@@ -118,32 +118,32 @@
             <label
               v-for="c in courierOptions"
               :key="c.id"
-              class="flex items-center justify-between p-4 border-[3px] border-[#0F0F0F] cursor-pointer transition-all"
+              class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 sm:p-4 border-[3px] border-[var(--border-main)] cursor-pointer transition-all"
               :class="
                 selectedCourier === c.name
-                  ? 'bg-[#38BDF8] shadow-[4px_4px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-white'
+                  ? 'bg-[#38BDF8] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]'
               "
             >
-              <div class="flex items-center gap-3">
+              <div class="flex min-w-0 items-center gap-3">
                 <input
                   type="radio"
                   name="shipping_courier"
                   v-model="selectedCourier"
                   :value="c.name"
-                  class="w-4 h-4 accent-[#0F0F0F]"
+                  class="w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#0F0F0F]"
                 />
-                <div>
-                  <span class="font-bold text-sm text-[#0F0F0F] block">{{
+                <div class="min-w-0 break-words">
+                  <span class="font-bold text-sm block">{{
                     c.name
                   }}</span>
-                  <span class="font-mono text-[11px] text-[#0F0F0F]/75"
+                  <span class="font-mono text-[11px] opacity-80"
                     >ETA: {{ c.eta }}</span
                   >
                 </div>
               </div>
               <span
-                class="font-mono font-bold text-sm bg-white border-2 border-[#0F0F0F] px-2.5 py-1"
+                class="shrink-0 self-end sm:self-auto font-mono font-bold text-sm bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)] px-2.5 py-1"
               >
                 {{ formatRupiah(c.cost) }}
               </span>
@@ -152,9 +152,9 @@
         </section>
 
         <!-- 3. Payment Method Radio Cards -->
-        <section class="nb-card p-6">
+        <section class="nb-card p-4 sm:p-6">
           <div
-            class="flex items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[#0F0F0F]"
+            class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
             <span class="nb-sticker bg-[#FF5D8F] text-[#0F0F0F]">STEP 03</span>
             <h2 class="font-display text-base sm:text-lg uppercase">
@@ -166,11 +166,11 @@
             <label
               v-for="p in paymentMethods"
               :key="p.id"
-              class="flex items-start gap-3 p-4 border-[3px] border-[#0F0F0F] cursor-pointer transition-all"
+              class="flex items-start gap-3 p-3 sm:p-4 border-[3px] border-[var(--border-main)] cursor-pointer transition-all"
               :class="
                 selectedPayment === p.name
-                  ? 'bg-[#FFE600] shadow-[4px_4px_0px_#0F0F0F]'
-                  : 'bg-[#F4F3EE] hover:bg-white'
+                  ? 'bg-[#FFE600] text-[#0D0D11] shadow-[3px_3px_0px_var(--shadow-btn)] sm:shadow-[4px_4px_0px_var(--shadow-btn)]'
+                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]'
               "
             >
               <input
@@ -178,13 +178,13 @@
                 name="payment_method"
                 v-model="selectedPayment"
                 :value="p.name"
-                class="mt-1 w-4 h-4 accent-[#0F0F0F]"
+                class="mt-1 w-5 h-5 md:w-4 md:h-4 shrink-0 accent-[#0F0F0F]"
               />
-              <div>
-                <span class="font-bold text-sm text-[#0F0F0F] block">{{
+              <div class="min-w-0 break-words">
+                <span class="font-bold text-sm block">{{
                   p.name
                 }}</span>
-                <span class="text-[11px] text-[#0F0F0F]/80 font-medium">{{
+                <span class="text-[11px] opacity-80 font-medium">{{
                   p.desc
                 }}</span>
               </div>
@@ -194,24 +194,24 @@
       </div>
 
       <!-- Right Column -->
-      <aside class="lg:col-span-4 space-y-6">
-        <div class="nb-card p-5">
+      <aside class="lg:col-span-4 min-w-0 space-y-6">
+        <div class="nb-card p-4 sm:p-5">
           <h2
-            class="font-display text-sm uppercase pb-3 mb-3 border-b-[3px] border-[#0F0F0F]"
+            class="font-display text-sm uppercase pb-3 mb-3 border-b-[3px] border-[var(--border-main)]"
           >
             Items Manifest ({{ cartStore.totalCount }})
           </h2>
           <div
-            class="divide-y-2 divide-dashed divide-[#0F0F0F]/30 text-xs max-h-72 overflow-y-auto pr-1"
+            class="divide-y-2 divide-dashed divide-[var(--border-soft)] text-xs max-h-72 overflow-y-auto pr-1"
           >
             <div
               v-for="item in cartStore.items"
               :key="item.id"
-              class="py-3 flex items-center justify-between gap-3"
+              class="py-3 flex flex-wrap items-center justify-between gap-3"
             >
-              <div class="flex items-center gap-3 min-w-0">
+              <div class="flex flex-1 items-center gap-3 min-w-0">
                 <div
-                  class="w-12 h-12 bg-[#F4F3EE] border-2 border-[#0F0F0F] overflow-hidden flex-shrink-0"
+                  class="w-12 h-12 bg-[var(--bg-muted)] border-2 border-[var(--border-main)] overflow-hidden flex-shrink-0"
                 >
                   <img
                     :src="item.product.image_url"
@@ -226,7 +226,7 @@
                 </div>
                 <div class="min-w-0">
                   <p class="font-bold truncate">{{ item.product.name }}</p>
-                  <p class="font-mono text-[11px] text-neutral-600">
+                  <p class="font-mono text-[11px] text-[var(--text-muted)]">
                     {{ item.quantity }} x
                     {{
                       formatRupiah(
@@ -251,9 +251,9 @@
           </div>
         </div>
 
-        <div class="nb-card p-6 space-y-4">
+        <div class="nb-card p-4 sm:p-6 space-y-4">
           <div
-            class="flex items-center justify-between pb-3 border-b-2"
+            class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2"
             style="border-color: var(--border-soft);"
           >
             <h2 class="font-display text-base uppercase" style="color: var(--text-main);">
@@ -266,26 +266,26 @@
             class="space-y-2.5 font-mono text-xs border-b-2 border-dashed pb-4"
             style="border-color: var(--border-soft); color: var(--text-main);"
           >
-            <div class="flex justify-between">
+            <div class="flex flex-wrap justify-between gap-2">
               <span style="color: var(--text-muted);">ITEMS SUBTOTAL</span>
               <span class="font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
             </div>
-            <div class="flex justify-between">
+            <div class="flex flex-wrap justify-between gap-2">
               <span style="color: var(--text-muted);">SHIPPING COST</span>
               <span class="font-bold">{{ formatRupiah(shippingCost) }}</span>
             </div>
-            <div class="flex justify-between">
+            <div class="flex flex-wrap justify-between gap-2">
               <span style="color: var(--text-muted);">SERVICE FEE</span>
               <span class="font-bold">{{ formatRupiah(SERVICE_FEE) }}</span>
             </div>
           </div>
 
           <div
-            class="bg-[#FFE600] border-[3px] p-4 flex items-center justify-between"
+            class="bg-[#FFE600] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
             style="color: #0D0D11; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
           >
             <span class="font-display text-xs uppercase">GRAND TOTAL</span>
-            <span class="font-mono text-2xl font-bold">{{ formatRupiah(grandTotal) }}</span>
+            <span class="font-mono text-xl sm:text-2xl break-words font-bold">{{ formatRupiah(grandTotal) }}</span>
           </div>
 
           <button

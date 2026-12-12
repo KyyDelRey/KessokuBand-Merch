@@ -2,7 +2,7 @@
   <div class="space-y-5">
     <!-- Search Toolbar -->
     <div class="nb-card p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
-      <div class="flex-1 min-w-[220px] max-w-md">
+      <div class="w-full sm:flex-1 min-w-0 sm:min-w-[220px] max-w-md">
         <input
           v-model="searchQuery"
           @input="fetchUsers"
@@ -19,8 +19,8 @@
 
     <!-- Users Table -->
     <div class="nb-card overflow-hidden">
-      <div class="overflow-x-auto text-xs">
-        <table class="w-full text-left border-collapse">
+      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Users table, scroll horizontally">
+        <table class="w-full min-w-[800px] text-left border-collapse">
           <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
             <tr>
               <th class="p-4">ID</th>
@@ -45,8 +45,8 @@
                 </div>
                 <span>{{ u.name }}</span>
               </td>
-              <td class="p-4 font-mono text-[var(--text-muted)]">{{ u.email }}</td>
-              <td class="p-4 font-mono">{{ u.phone || "-" }}</td>
+              <td class="p-4 font-mono text-[var(--text-muted)] whitespace-nowrap">{{ u.email }}</td>
+              <td class="p-4 font-mono whitespace-nowrap">{{ u.phone || "-" }}</td>
               <td class="p-4 max-w-xs truncate" :title="u.address">{{ u.address || "-" }}</td>
               <td class="p-4">
                 <span
@@ -56,7 +56,7 @@
                   {{ u.role }}
                 </span>
               </td>
-              <td class="p-4 font-mono text-[11px] text-[var(--text-muted)]">
+              <td class="p-4 font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
                 {{ formatDate(u.created_at) }}
               </td>
             </tr>

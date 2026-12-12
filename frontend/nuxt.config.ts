@@ -1,6 +1,9 @@
 export default defineNuxtConfig({
   compatibilityDate: "2024-11-01",
   devtools: { enabled: false },
+  experimental: {
+    appManifest: false,
+  },
   modules: ["@nuxtjs/tailwindcss", "@pinia/nuxt"],
   css: ["~/assets/css/main.css"],
   app: {
@@ -39,12 +42,20 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || "http://localhost:8080/api",
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || "/api",
     },
   },
   vite: {
     server: {
-      allowedHosts: [".trycloudflare.com"],
+      allowedHosts: true,
+    },
+  },
+  routeRules: {
+    "/api/**": {
+      proxy: "http://localhost:8080/api/**",
+    },
+    "/uploads/**": {
+      proxy: "http://localhost:8080/uploads/**",
     },
   },
 });

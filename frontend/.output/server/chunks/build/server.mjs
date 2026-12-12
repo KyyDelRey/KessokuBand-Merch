@@ -625,90 +625,90 @@ const _routes = [
   {
     name: "cart",
     path: "/cart",
-    component: () => import('./cart-4pix8lrV.mjs')
+    component: () => import('./cart-H6AhQViG.mjs')
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-D0uBEJGl.mjs')
+    component: () => import('./index-CQVFWmdS.mjs')
   },
   {
     name: "login",
     path: "/login",
     meta: __nuxt_page_meta$7 || {},
-    component: () => import('./login-DGK-YvV9.mjs')
+    component: () => import('./login-xQoypZPG.mjs')
   },
   {
     name: "orders",
     path: "/orders",
-    component: () => import('./orders-BOq6QhSl.mjs')
+    component: () => import('./orders-BvJip_Qe.mjs')
   },
   {
     name: "profile",
     path: "/profile",
-    component: () => import('./profile-BUPZCIZq.mjs')
+    component: () => import('./profile-L0okjw6O.mjs')
   },
   {
     name: "checkout",
     path: "/checkout",
-    component: () => import('./checkout-Dh_PU2Uw.mjs')
+    component: () => import('./checkout-CCJIvNTx.mjs')
   },
   {
     name: "register",
     path: "/register",
     meta: __nuxt_page_meta$6 || {},
-    component: () => import('./register-Cxvpe4YU.mjs')
+    component: () => import('./register-DJ2zCh30.mjs')
   },
   {
     name: "wishlist",
     path: "/wishlist",
-    component: () => import('./wishlist-5TsjZuj0.mjs')
+    component: () => import('./wishlist-XWCOn8hv.mjs')
   },
   {
     name: "admin",
     path: "/admin",
     meta: __nuxt_page_meta$5 || {},
-    component: () => import('./index-CFQ2U-Ku.mjs')
+    component: () => import('./index-C8JcRGOu.mjs')
   },
   {
     name: "products-id",
     path: "/products/:id()",
-    component: () => import('./_id_-DGLCnKBE.mjs')
+    component: () => import('./_id_-lOAE1myG.mjs')
   },
   {
     name: "products",
     path: "/products",
-    component: () => import('./index-BkRyx5hi.mjs')
+    component: () => import('./index-D4Wk2FCg.mjs')
   },
   {
     name: "admin-user",
     path: "/admin/user",
     meta: __nuxt_page_meta$4 || {},
-    component: () => import('./index-DxJKMPMm.mjs')
+    component: () => import('./index-DJKhzN-W.mjs')
   },
   {
     name: "admin-slides",
     path: "/admin/slides",
     meta: __nuxt_page_meta$3 || {},
-    component: () => import('./index--ac1TdDP.mjs')
+    component: () => import('./index-7CkOAIrp.mjs')
   },
   {
     name: "admin-product",
     path: "/admin/product",
     meta: __nuxt_page_meta$2 || {},
-    component: () => import('./index-B8qpTa1_.mjs')
+    component: () => import('./index-BEzWdEZj.mjs')
   },
   {
     name: "admin-kategori",
     path: "/admin/kategori",
     meta: __nuxt_page_meta$1 || {},
-    component: () => import('./index-CYsTPzVH.mjs')
+    component: () => import('./index-U2z7Pfiz.mjs')
   },
   {
     name: "admin-transaksi",
     path: "/admin/transaksi",
     meta: __nuxt_page_meta || {},
-    component: () => import('./index-C6aH-ANk.mjs')
+    component: () => import('./index-5IX5TxKn.mjs')
   }
 ];
 const validate = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
@@ -1156,8 +1156,8 @@ const plugins = [
   components_plugin_z4hgvsiddfKkfXTP6M8M4zG5Cb7sGnDhcryKVM45Di4
 ];
 const layouts = {
-  admin: defineAsyncComponent(() => import('./admin-drepD_oc.mjs').then((m) => m.default || m)),
-  default: defineAsyncComponent(() => import('./default-3d6D8zrK.mjs').then((m) => m.default || m))
+  admin: defineAsyncComponent(() => import('./admin-CF37IkHO.mjs').then((m) => m.default || m)),
+  default: defineAsyncComponent(() => import('./default-DsOm1KQ7.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({
@@ -1475,15 +1475,18 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
       }
     };
     return (_ctx, _push, _parent, _attrs) => {
-      _push(`<div${ssrRenderAttrs(mergeProps({ class: "fixed top-5 right-5 z-[99999] flex flex-col gap-3 max-w-sm w-full px-4 sm:px-0 pointer-events-none" }, _attrs))}><!--[-->`);
+      _push(`<div${ssrRenderAttrs(mergeProps({
+        class: "fixed top-4 left-4 right-4 sm:top-5 sm:left-auto sm:right-5 z-[99999] flex flex-col gap-3 sm:max-w-sm sm:w-full pointer-events-none",
+        "aria-live": "polite"
+      }, _attrs))}><!--[-->`);
       ssrRenderList(unref(toasts), (toast) => {
-        _push(`<div class="pointer-events-auto bg-white border-[3px] border-[#0F0F0F] shadow-[4px_4px_0px_#0F0F0F] flex items-stretch overflow-hidden"><div class="${ssrRenderClass([getAccentBg(toast.type), "w-3 flex-shrink-0 border-r-[3px] border-[#0F0F0F]"])}"></div><div class="flex-1 p-3.5 flex items-start justify-between gap-3"><div>`);
+        _push(`<div class="nb-card pointer-events-auto flex items-stretch overflow-hidden"><div class="${ssrRenderClass([getAccentBg(toast.type), "w-3 flex-shrink-0 border-r-[3px] border-[var(--border-main)]"])}"></div><div class="flex-1 min-w-0 p-3 sm:p-3.5 flex items-start justify-between gap-3"><div class="min-w-0 [overflow-wrap:anywhere]">`);
         if (toast.title) {
-          _push(`<h4 class="font-display text-xs uppercase tracking-wider text-[#0F0F0F] mb-0.5">${ssrInterpolate(toast.title)}</h4>`);
+          _push(`<h4 class="font-display text-xs uppercase tracking-wider text-[var(--text-main)] mb-0.5">${ssrInterpolate(toast.title)}</h4>`);
         } else {
           _push(`<!---->`);
         }
-        _push(`<p class="text-xs font-medium text-[#0F0F0F] whitespace-pre-line leading-snug">${ssrInterpolate(toast.message)}</p></div><button type="button" class="flex-shrink-0 w-6 h-6 border-2 border-[#0F0F0F] bg-[#F4F3EE] hover:bg-[#FF5D8F] flex items-center justify-center font-bold text-xs transition-colors" title="Tutup" aria-label="Close notification"> ✕ </button></div></div>`);
+        _push(`<p class="text-xs font-medium text-[var(--text-main)] whitespace-pre-line leading-snug">${ssrInterpolate(toast.message)}</p></div><button type="button" class="flex-shrink-0 w-11 h-11 md:w-6 md:h-6 border-2 border-[var(--border-main)] bg-[var(--bg-muted)] hover:bg-[#FF5D8F] hover:text-[#0D0D11] flex items-center justify-center font-bold text-xs transition-colors" title="Tutup" aria-label="Close notification"> ✕ </button></div></div>`);
       });
       _push(`<!--]--></div>`);
     };

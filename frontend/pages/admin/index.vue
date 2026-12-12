@@ -12,9 +12,9 @@
             +18.4%
           </span>
         </div>
-        <div class="flex items-end justify-between gap-2">
-          <div>
-            <h2 class="font-mono text-2xl font-bold tracking-tight">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="font-mono text-2xl font-bold tracking-tight [overflow-wrap:anywhere]">
               {{ formatRupiah(stats.total_revenue) }}
             </h2>
             <p class="font-mono text-[10px] text-[var(--text-muted)] mt-1">
@@ -43,7 +43,7 @@
             LIVE
           </span>
         </div>
-        <div class="flex items-end justify-between gap-2">
+        <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="font-mono text-3xl font-bold tracking-tight">
               {{ stats.total_transactions }}
@@ -74,7 +74,7 @@
             ACTIVE
           </span>
         </div>
-        <div class="flex items-end justify-between gap-2">
+        <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="font-mono text-3xl font-bold tracking-tight">
               {{ stats.total_products }}
@@ -105,7 +105,7 @@
             CREW
           </span>
         </div>
-        <div class="flex items-end justify-between gap-2">
+        <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 class="font-mono text-3xl font-bold tracking-tight">
               {{ stats.total_users }}
@@ -130,7 +130,7 @@
     <!-- 2. Middle Charts (8 Left : 4 Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Revenue Trend Area Chart (8 Cols) -->
-      <div class="lg:col-span-8 nb-card p-6 space-y-4">
+      <div class="lg:col-span-8 nb-card p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
           <div>
             <h3 class="font-display text-base uppercase">REVENUE TREND</h3>
@@ -138,7 +138,7 @@
               CURRENT PERIOD VS PREVIOUS DROP CYCLE
             </p>
           </div>
-          <div class="flex items-center gap-4 font-mono text-[10px] font-bold">
+          <div class="flex flex-wrap items-center gap-4 font-mono text-[10px] font-bold">
             <span class="flex items-center gap-1.5">
               <span class="w-3 h-3 bg-[#38BDF8] border border-[var(--border-main)] inline-block"></span>
               CURRENT
@@ -150,8 +150,8 @@
           </div>
         </div>
 
-        <div class="w-full overflow-x-auto">
-          <svg class="w-full min-w-[460px] h-64" viewBox="0 0 640 220" fill="none">
+        <div class="w-full min-w-0">
+          <svg class="w-full h-auto lg:h-64" viewBox="0 0 640 220" fill="none" role="img" aria-label="Revenue trend for the current and previous periods">
             <!-- Horizontal Grid Lines -->
             <line x1="40" y1="30" x2="620" y2="30" stroke="var(--border-main)" stroke-opacity="0.18" stroke-width="1" />
             <line x1="40" y1="80" x2="620" y2="80" stroke="var(--border-main)" stroke-opacity="0.18" stroke-width="1" />
@@ -203,7 +203,7 @@
       </div>
 
       <!-- Sales by Category Donut Chart (4 Cols) -->
-      <div class="lg:col-span-4 nb-card p-6 flex flex-col justify-between space-y-4">
+      <div class="lg:col-span-4 nb-card p-4 sm:p-6 flex flex-col justify-between space-y-4">
         <div class="pb-3 border-b-[3px] border-[var(--border-main)]">
           <h3 class="font-display text-base uppercase">SALES BY CATEGORY</h3>
           <p class="font-mono text-[11px] text-[var(--text-muted)]">
@@ -212,7 +212,7 @@
         </div>
 
         <div class="flex items-center justify-center py-2">
-          <svg class="w-44 h-44" viewBox="0 0 120 120">
+          <svg class="w-full max-w-44 h-auto" viewBox="0 0 120 120" role="img" aria-label="Share of units sold by category">
             <circle
               cx="60"
               cy="60"
@@ -270,7 +270,7 @@
           <div
             v-for="seg in donutSegments"
             :key="seg.name"
-            class="flex items-center justify-between bg-[var(--bg-muted)] border-2 border-[var(--border-main)] px-2.5 py-1.5"
+            class="flex items-center justify-between gap-2 bg-[var(--bg-muted)] border-2 border-[var(--border-main)] px-2.5 py-1.5"
           >
             <div class="flex items-center gap-2 min-w-0">
               <span
@@ -279,7 +279,7 @@
               ></span>
               <span class="font-bold truncate">{{ seg.name }}</span>
             </div>
-            <span class="font-bold">{{ seg.percent }}%</span>
+            <span class="shrink-0 font-bold">{{ seg.percent }}%</span>
           </div>
         </div>
       </div>
@@ -289,7 +289,7 @@
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
       <!-- Recent Orders Table (8 Cols) -->
       <div class="xl:col-span-8 nb-card overflow-hidden">
-        <div class="p-5 border-b-[3px] border-[var(--border-main)] flex items-center justify-between gap-3">
+        <div class="p-4 sm:p-5 border-b-[3px] border-[var(--border-main)] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="font-display text-base uppercase">RECENT ORDERS</h3>
             <p class="font-mono text-[11px] text-[var(--text-muted)]">
@@ -301,15 +301,15 @@
           </NuxtLink>
         </div>
 
-        <div class="overflow-x-auto text-xs">
-          <table class="w-full text-left border-collapse">
+        <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Recent orders table, scroll horizontally">
+          <table class="w-full min-w-[640px] text-left border-collapse">
             <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
               <tr>
-                <th class="p-3.5">Invoice</th>
+                <th class="p-3.5 whitespace-nowrap">Invoice</th>
                 <th class="p-3.5">Customer</th>
-                <th class="p-3.5">Total</th>
-                <th class="p-3.5">Status</th>
-                <th class="p-3.5">Date</th>
+                <th class="p-3.5 whitespace-nowrap">Total</th>
+                <th class="p-3.5 whitespace-nowrap">Status</th>
+                <th class="p-3.5 whitespace-nowrap">Date</th>
               </tr>
             </thead>
             <tbody class="divide-y-2 divide-[var(--border-main)]/20">
@@ -318,18 +318,18 @@
                 :key="t.id"
                 class="hover:bg-[var(--bg-muted)]/50 transition-colors"
               >
-                <td class="p-3.5 font-mono font-bold">{{ t.invoice_number }}</td>
+                <td class="p-3.5 font-mono font-bold whitespace-nowrap">{{ t.invoice_number }}</td>
                 <td class="p-3.5">
                   <div class="font-bold">{{ t.customer_name }}</div>
                   <div class="font-mono text-[10px] text-[var(--text-muted)]">{{ t.customer_phone }}</div>
                 </td>
-                <td class="p-3.5 font-mono font-bold">{{ formatRupiah(t.grand_total) }}</td>
+                <td class="p-3.5 font-mono font-bold whitespace-nowrap">{{ formatRupiah(t.grand_total) }}</td>
                 <td class="p-3.5">
                   <select
                     :value="t.status"
                     @change="(e: any) => updateOrderStatus(t, e.target.value)"
                     aria-label="Order status"
-                    class="border-2 border-[var(--border-main)] font-mono text-[11px] font-bold uppercase px-2 py-1 cursor-pointer focus:outline-none"
+                    class="min-h-11 md:min-h-0 border-2 border-[var(--border-main)] font-mono text-[11px] font-bold uppercase px-2 py-1 cursor-pointer focus:outline-none"
                     :class="getStatusSelectClass(t.status)"
                   >
                     <option value="pending" class="bg-[var(--bg-surface)] text-[var(--text-main)]">pending</option>
@@ -339,7 +339,7 @@
                     <option value="cancelled" class="bg-[var(--bg-surface)] text-[var(--text-main)]">cancelled</option>
                   </select>
                 </td>
-                <td class="p-3.5 font-mono text-[11px] text-[var(--text-muted)]">
+                <td class="p-3.5 font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
                   {{ formatDate(t.created_at) }}
                 </td>
               </tr>
@@ -356,7 +356,7 @@
 
       <!-- Top Merch List (4 Cols) -->
       <div class="xl:col-span-4 nb-card overflow-hidden">
-        <div class="p-5 border-b-[3px] border-[var(--border-main)] flex items-center justify-between gap-3">
+        <div class="p-4 sm:p-5 border-b-[3px] border-[var(--border-main)] flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="font-display text-base uppercase">TOP MERCH</h3>
             <p class="font-mono text-[11px] text-[var(--text-muted)]">
@@ -372,9 +372,9 @@
           <div
             v-for="p in topProducts"
             :key="p.id"
-            class="pt-3 first:pt-0 flex items-center justify-between gap-3 text-xs"
+            class="pt-3 first:pt-0 flex flex-wrap items-center justify-between gap-3 text-xs"
           >
-            <div class="flex items-center gap-3 min-w-0">
+            <div class="flex flex-1 items-center gap-3 min-w-0">
               <img
                 :src="p.image_url"
                 :alt="p.name"
